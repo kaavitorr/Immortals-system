@@ -113,10 +113,15 @@ export default class BaseSaveActivityData extends BaseActivityData {
     const bonus = this.save.dc.bonus ? simplifyBonus(this.save.dc.bonus, rollData) : 0;
 
     let ability;
+    const formula = this.save.dc.formula?.trim();
+    // Existing compendium NPCs and copied features store the previous base DC as a formula.
+    const npcFormula = !this.save.dc.calculation && /^10\s*\+\s*@npcPrincipal$/.test(formula);
     const automatic = ["initial", "spellcasting"].includes(this.save.dc.calculation)
-      || (!this.save.dc.calculation && !this.save.dc.formula?.trim());
-    if (Ruleset.isV2() && ["character", "npc"].includes(this.actor?.type) && automatic)
-      this.save.dc.value = techniqueDifficulty(this.actor, Ruleset).value;
+      || (!this.save.dc.calculation && !formula) || npcFormula;
+    if (Ruleset.isV2() && ["character", "npc"].includes(this.actor?.type) && automatic) {
+      const primaryScore = npcFormula ? rollData.npcPrincipal : undefined;
+      this.save.dc.value = techniqueDifficulty(this.actor, Ruleset, { primaryScore }).value;
+    }
     else if ( this.save.dc.calculation ) ability = this.ability;
     else this.save.dc.value = simplifyBonus(this.save.dc.formula, rollData);
     this.save.dc.value ??= this.actor?.system.abilities?.[ability]?.dc

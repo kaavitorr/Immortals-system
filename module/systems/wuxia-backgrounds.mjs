@@ -47,11 +47,15 @@ export function backgroundDocuments(){
  return [...folders,...backgrounds,...WUXIA_BACKGROUNDS.map(featureDocument),...backgroundEquipmentDocuments()];
 }
 /** Used only by the guarded creation transaction, never by sheet opens or compendium imports. */
-export function backgroundCreationBenefits(actor,background){
+export function backgroundCreationBenefits(actor,background,{includeNativeCurrency=true}={}){
  const rules=background?.flags?.[scope]?.background,updates={};let cultivation=null;
  if(!rules||background.type!=="background"||!WUXIA_BACKGROUNDS.some(entry=>entry.key===rules.key))return {actor:updates,cultivation};
  const initial=Object.values(background.system?.advancement??{}).filter(a=>a.type==="ItemGrant"&&Number(a.level??0)<=1&&a.configuration?.currency);
- const currency=initial.length?initial.reduce((sum,a)=>{for(const [key,value] of Object.entries(grantCurrencyReceipt(a.configuration.currency)))sum[key]=(sum[key]??0)+value;return sum;},{}):{gp:rules.startingGold};
+ const currency={};
+ if(!initial.length)currency.gp=rules.startingGold;
+ else if(includeNativeCurrency)for(const advance of initial){
+  for(const [key,value] of Object.entries(grantCurrencyReceipt(advance.configuration.currency)))currency[key]=(currency[key]??0)+value;
+ }
  for(const [key,value]of Object.entries(currency))if(Number.isFinite(value)&&value>=0)updates["system.currency."+key]=Math.max(0,Number(actor.system?.currency?.[key])||0)+value;
  if(rules.hair)updates["system.details.hair"]=rules.hair;
  const current=actor.system?.cultivation??{},start=rules.startingCultivation;

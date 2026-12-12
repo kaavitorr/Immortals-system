@@ -532,7 +532,6 @@ export default class NPCData extends CreatureTemplate {
       // Lacaio/Normal/Elite/Chefe em Ruleset.maxHitPoints). NPCs não
       // têm Ferimentos. O valor é reclampado a partir do dado-fonte — prepareHitPoints
       // rodou com o max pré-2.0 e amputaria o valor gravado.
-      const estiloCfg = Ruleset.estilo(actor2) ?? { vidaBase: 4, energiaBase: 10 };
       const hpN = this.attributes.hp;
       hpN.max = Ruleset.maxHitPoints(actor2);
       hpN.effectiveMax = Math.max(hpN.max + (hpN.tempmax ?? 0), 0);
@@ -545,19 +544,14 @@ export default class NPCData extends CreatureTemplate {
       this.energy.genMax = 2 * Ruleset.nivel(actor2);
       this.attributes.hd.max = 0;
       this.attributes.hd.value = 0;
-      // CR com o principal do Arquétipo (ou do estilo, quando só ele existe)
-      const arquetipo = npcProfile(actor2, "archetype");
-      const principal = arquetipo
-        ? Ruleset.npcPrincipal(actor2)
-        : (estiloCfg.atributoPrincipal ?? "str");
-      const attrV = (id) => Number(this.abilities?.[id]?.value ?? 1);
+      // CR com o principal usado pela ficha e pelas rolagens do NPC.
       // Bônus de CR de efeitos (Enfurecido/Exposto −2, manipulações etc.): a
       // diferença entre o bônus preparado (com Active Effects) e o da fonte —
       // sem isso, o Enfurecido não derrubaria a CR de nenhuma criatura.
       const bonusCR = Math.trunc(Number(this.attributes.ac.bonus ?? 0)
         - Number(this._source?.attributes?.ac?.bonus ?? 0)) || 0;
       const elementalCR = Ruleset.elementalArmorClassBonus(actor2);
-      prepareLegacy2ArmorClass(actor2, 10 + Math.floor((attrV(principal) + attrV("dex") + attrV("con")) / 3), { bonus: bonusCR + elementalCR, maximum: elementalCR > 0 ? 30 : Infinity });
+      prepareLegacy2ArmorClass(actor2, Ruleset.resistanceClass(actor2), { bonus: bonusCR + elementalCR, maximum: elementalCR > 0 ? 30 : Infinity });
       // Override de CR por efeito (ex.: Inconsciente automático a 0 PV): vence
       // sobre a fórmula. A sobrescrita manual (ficha 2.0) vence sobre ambos.
       if ( Number.isFinite(this.attributes.ac.override) ) {
@@ -573,6 +567,7 @@ export default class NPCData extends CreatureTemplate {
       // de qualquer perfil vence. Soma sobre os valores próprios do NPC
       // (fonte); os cards da ficha mostram o base ao lado do efetivo.
       const taxonomia = npcProfile(actor2, "taxonomy");
+      const arquetipo = npcProfile(actor2, "archetype");
       if ( taxonomia || arquetipo ) {
         this._npcProfileResistanceBase ??= Object.fromEntries(NUMERIC_DAMAGE_TYPES.map(({ key }) => [key, {
           value: Number(this.legacy2.resistances?.[key]?.value) || 0,

@@ -176,9 +176,10 @@ export default class AttackActivity extends ActivityMixin(BaseAttackActivityData
       rollConfig.mastery = masteryOptions?.[0]?.value;
     }
 
-    const rollData = this.getRollData({ roll: { ability: rollConfig.ability, attackMode: rollConfig.attackMode } });
+    const attackAbility = this.legacy2AttackAbility ?? rollConfig.ability;
+    const rollData = this.getRollData({ roll: { ability: attackAbility, attackMode: rollConfig.attackMode } });
     const { advantage, disadvantage } = this.actor ? D20RollModificationField.combineFields(this.actor.system, [
-      `abilities.${rollConfig.ability}.attack.roll`,
+      `abilities.${attackAbility}.attack.roll`,
       "rolls.attack", `rolls.attack.${this.getActionType(rollConfig.attackMode)}`
     ], { rules: { category: "attack", actor: this.actor, item: this.item, rollData } }) : {};
 
@@ -351,16 +352,17 @@ export default class AttackActivity extends ActivityMixin(BaseAttackActivityData
     const mastery = formData?.get("legacy2.mastery") ?? formData?.get("mastery") ?? process.legacy2?.mastery ?? process.mastery;
 
     let { parts, data } = this.getAttackData({ ability, ammunition, attackMode, legacy2: process.legacy2 });
+    const attackAbility = this.legacy2AttackAbility ?? ability;
     const elemental=this._elementalAttackModifiers;
     if(elemental?.attackBonus){parts.push('@elementalAttackBonus');data.elementalAttackBonus=elemental.attackBonus;}
     if(elemental?.advantages){parts.push('@elementalAttackAdvantages');data.elementalAttackAdvantages=elemental.advantages;}
     const { maximum, minimum } = this.actor ? D20RollModificationField.combineFields(this.actor.system, [
-      `abilities.${ability}.attack.roll`,
+      `abilities.${attackAbility}.attack.roll`,
       "rolls.attack", `rolls.attack.${this.getActionType(attackMode)}`
     ], { rules: { category: "attack", actor: this.actor, item: this.item, rollData: data } }) : {};
     const options = CONFIG.Dice.D20Roll.mergeOptions({
       elvenAccuracy: this.actor?.getFlag("Immortals-system", "elvenAccuracy")
-        && CONFIG.DND5E.characterFlags.elvenAccuracy.abilities.includes(ability),
+        && CONFIG.DND5E.characterFlags.elvenAccuracy.abilities.includes(attackAbility),
       maximum,
       minimum
     }, config.options);

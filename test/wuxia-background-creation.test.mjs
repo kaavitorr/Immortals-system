@@ -24,8 +24,20 @@ test("creation grants the selected background feature and PO once, preserving ot
  await Promise.all([commitCreation(f.actor,f.draft,f.catalog,{...f.options,advance:async(_a,p)=>p}),commitCreation(f.actor,f.draft,f.catalog,{...f.options,advance:async(_a,p)=>p})]);assert.equal(count,1);await assert.rejects(commitCreation(f.actor,f.draft,f.catalog,f.options));
 });
 test("the young master's servant starts in stage three with the corresponding HP and Qi",async()=>{
- const f=fixture("servo-do-jovem-mestre"),plan=await prepareCreationCompletion(f.actor,f.draft,f.catalog,f.options);
+ const f=fixture("servo-do-jovem-mestre");
+ f.draft.abilities.str=6;
+ await assert.rejects(prepareCreationCompletion(f.actor,f.draft,f.catalog,f.options),/Treinado/);
+ f.draft.proficiencies.armas.simpleM=1;
+ const plan=await prepareCreationCompletion(f.actor,f.draft,f.catalog,f.options);
  assert.equal(plan.actor["system.cultivation.rank"],1);assert.equal(plan.actor["system.cultivation.stage"],3);assert.equal(plan.actor["system.attributes.hp.value"],35);assert.equal(plan.actor["system.energy.total"]+plan.actor["system.energy.generated"],60);assert.equal(plan.actor["system.currency.gp"],507);
+});
+
+test("a bounty hunter needs a proficiency that actually matches the stock simple-weapon pool", async () => {
+ const f = fixture("cacador-de-recompensas");
+ f.draft.proficiencies.armas.martialM = 1;
+ await assert.rejects(prepareCreationCompletion(f.actor, f.draft, f.catalog, f.options), /Treinado.*Leve/);
+ f.draft.proficiencies.armas.simpleM = 1;
+ assert.ok(await prepareCreationCompletion(f.actor, f.draft, f.catalog, f.options));
 });
 test("the monk starts bald while other origins preserve the chosen hair",async()=>{
  const f=fixture("monge");f.draft.physical.hair="Longo";const plan=await prepareCreationCompletion(f.actor,f.draft,f.catalog,f.options);assert.equal(plan.actor["system.details.hair"],"Careca");

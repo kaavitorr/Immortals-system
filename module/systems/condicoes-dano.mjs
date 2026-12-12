@@ -3,17 +3,18 @@
  * Automação das Condições de Dano (Capítulo 8.3):
  *  - Crítico de 20 natural (ou ativar o Fulgor Negro) com um tipo de dano
  *    dispara uma Salvaguarda no alvo (Constituição; Sabedoria para Entropia
- *    e Confuso) contra CD 10 + atributo principal do atacante.
+ *    e Confuso) contra a CD do atacante.
  *  - Falhando, o alvo recebe a condição associada como efeito com duração em
  *    rodadas (aplicar de novo apenas reseta a duração — não acumula).
  *  - A ação "Remover" (2 ⬢⬢ + Teste de Sabedoria/Medicina) remove antes do
  *    tempo contra a mesma CD da salvaguarda.
  */
 import Ruleset from "./ruleset.mjs";
+import { techniqueDifficulty } from "./legacy2-technique-dc.mjs";
 import { temPeculiaridade } from "./peculiaridades-automacao.mjs";
 import { statusesParaCondicao } from "../applications/actor/jj/conditions.mjs";
 
-/** CD base da salvaguarda: 10 + atributo principal do atacante. */
+/** CD de uma condição sem atacante. */
 const CD_BASE = 10;
 
 /** Tipo de dano (chaves do dnd5e) → condição de dano do Capítulo 8.3. */
@@ -74,11 +75,11 @@ const TTL = 10 * 60 * 1000;
 export function registrarGatilhoDano(alvo, { tipos = [], atacante = null, fulgor = false } = {}) {
   const id = alvo?.id ?? alvo?.uuid;
   if ( !id ) return;
-  const chave = Ruleset.atributoPrincipal?.(atacante) ?? "str";
-  const valor = Number(atacante?.system?.abilities?.[chave]?.value ?? 0);
+  const cd = Ruleset.isV2() ? techniqueDifficulty(atacante, Ruleset).value
+    : CD_BASE + Number(atacante?.system?.abilities?.[Ruleset.atributoPrincipal(atacante)]?.value ?? 0);
   _gatilhos.set(id, {
     tipos: tipos.map(t => String(t).toLowerCase()),
-    cd: CD_BASE + valor,
+    cd,
     atacante: atacante?.name ?? "?", atacanteUuid: atacante?.uuid ?? null, fulgor: !!fulgor,
     expira: Date.now() + TTL
   });

@@ -14,7 +14,7 @@ export function buildCreationTree(draft, style, catalog, { category, focus, sear
   const query = normalize(search);
   const nodes = layout.nos.map(node => {
     const picked = draft.specializations.includes(node.nome);
-    const evaluation = evaluateCreationSpecialization(draft, style, node);
+    const evaluation = evaluateCreationSpecialization(draft, style, node, draft.specializations, catalog);
     const canChoose = !!style && creationPodeEscolher(draft, style, node, catalog);
     const estado = picked ? "adquirido" : canChoose ? "disponivel" : "bloqueado";
     const reason = evaluation.pendencias.map(pending => pending.texto).join("; ")
@@ -27,7 +27,7 @@ export function buildCreationTree(draft, style, catalog, { category, focus, sear
       dica: picked ? "Selecionada na criação" : reason || "Disponível", reason };
   });
   const byName = new Map(nodes.map(node => [node.nome, node]));
-  const preview = creationActor(draft, style);
+  const preview = creationActor(draft, style, draft.specializations, catalog);
   return { creationMode: true, busy, search,
     mapa: { ...layout, nos: nodes, linhas: layout.linhas.map(line => ({ ...line, estado: byName.get(line.para)?.estado,
       destaque: line.de === focus || line.para === focus })) },

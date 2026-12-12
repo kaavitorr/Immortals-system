@@ -124,6 +124,10 @@
 .jj2c-footer { display:flex; align-items:center; justify-content:space-between; gap:20px; flex:none; padding:13px 26px; border-top:1px solid #a67bda55; background:#15111b; }
 .jj2c-footer-note { color:var(--jj2c-muted); font-size:12px; }
 .jj2c-footer-note ul { margin:0; padding:0 0 0 16px; color:var(--jj2c-gold); }
+@media (max-width:520px) {
+  .jj2c-footer { flex-wrap:wrap; }
+  .jj2c-footer .jj2c-footer-note:has([data-creation-errors]:not([hidden])) { display:block; max-width:none; flex-basis:100%; }
+}
 .jj2c-footer-actions { display:flex; align-items:center; gap:8px; flex:none; }
 .jj2-character-creation .jj2c-footer-actions button { min-height:38px; padding:9px 15px; font:italic 700 14px/1.1 JJ2Condensed,sans-serif; text-transform:uppercase; }
 .jj2-character-creation .jj2c-primary-action { color:var(--jj2c-ink); background:var(--jj2c-gold); border-color:var(--jj2c-gold); clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px); }
@@ -162,6 +166,9 @@
 /* ── Origens agrupadas por tipo (Anomalia, Clã, origens únicas) ───────────── */
 .jj2c-species-title { margin: 10px 0 4px; padding: 5px 8px; border-inline-start: 3px solid var(--jj2c-gold); background: #1e1827; color: var(--jj2c-gold); font: 700 12px/1.2 JJ2Condensed, sans-serif; text-transform: uppercase; letter-spacing: .5px; }
 .jj2c-species-title:first-child { margin-top: 0; }
+@media (max-width:760px) {
+  .jj2c-origin-list .jj2c-list > :is(.jj2c-species-title,.jj2c-empty) { grid-column:1 / -1; }
+}
 
 /* ── Defeitos agrupados por custo (1/3/5 pontos) ──────────────────────────── */
 .jj2c-points-title { margin: 4px 0 2px; padding: 4px 8px; border-inline-start: 3px solid var(--jj2c-gold); background: #1e1827; color: var(--jj2c-gold); font: 700 11px/1.2 JJ2Condensed, sans-serif; text-transform: uppercase; letter-spacing: .5px; }

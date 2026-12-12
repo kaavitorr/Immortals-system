@@ -53,7 +53,7 @@ class PreviewBoundary {
     this.system.attributes.hp.effectiveMax=100;
     this.system.energy.max=this.data.items.some(d=>d.name==="Energia ampliada")?40:20;
     const list=this.data.items.map(source=>{
-      const item={id:source._id,type:source.type,system:source.system??{},hasAdvancement:false,actor:this,advancement:{byLevel:{}}};
+      const item={id:source._id,type:source.type,flags:source.flags,system:source.system??{},hasAdvancement:false,actor:this,advancement:{byLevel:{}}};
       for(const def of this.definitions.filter(d=>d.item===source._id)) {
         item.hasAdvancement=true;
         const advancement={...def,id:def.id,item,configuration:def.configuration??{},constructor:{metadata:{apps:{flow:FlowBoundary}}},
@@ -133,6 +133,23 @@ test("only mandatory grants are already handled; optional grants and multiple si
   const flows=creationAdvancementFlows(manager);
   assert.deepEqual(flows.map(s=>s.flow.advancement.id),["optional","mixed","size"]);
   assert.equal(await flows.at(-1).flow.getAutomaticApplicationValue(),false);
+});
+
+test("species choices use the projected cultivation level while ordinary advancements stay at level one", () => {
+  const actor = empty();
+  actor.definitions = [
+    { item: "origin", id: "attributes", type: "AbilityScoreImprovement", level: 0 },
+    { item: "origin", id: "variant", type: "ItemChoice", level: 0 },
+    { item: "origin", id: "at-start", type: "ItemChoice", level: 3 },
+    { item: "origin", id: "after-start", type: "ItemChoice", level: 4 },
+    { item: "style", id: "future-class", type: "ItemChoice", level: 3 }
+  ];
+  const manager = new NativeManager(actor);
+  manager.clone.updateSource({ items: plan().create });
+  const flows = creationAdvancementFlows(manager, { startingLevel: 3, nativeSpeciesRules: true });
+  assert.deepEqual(flows.map(({ flow, level }) => [flow.advancement.id, flow.level, level]), [
+    ["attributes", 0, 3], ["variant", 0, 3], ["at-start", 3, 3]
+  ]);
 });
 
 test("legacy pool references are redirected before the native picker sees the item",async()=>{

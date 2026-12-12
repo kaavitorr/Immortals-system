@@ -5,6 +5,7 @@ class ApplicationBoundary {
   static _maxZ=100;
   constructor(options={}) { this.options=options;this.id=options.id??"creation";this.element={querySelectorAll:()=>[]}; }
   async _prepareContext(){return {};}
+  _onRender(){}
   async render(){this.renders=(this.renders??0)+1;return this;}
   async close(){this.closed=true;return this;}
 }
@@ -24,6 +25,39 @@ test("closing directly captures unblurred inputs and resumes the same local draf
   assert.equal(a.name,"Inicial");
   const resumed=new Creation(a);assert.equal(resumed.draft.name,"Nome editado");
 });
+test("unblurred physical fields and the current step survive reload in the same world, user, and tab", async t => {
+  const originalStorage = Object.getOwnPropertyDescriptor(globalThis, "sessionStorage");
+  const values = new Map();
+  Object.defineProperty(globalThis, "sessionStorage", { configurable: true, value: {
+    getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value), removeItem: key => values.delete(key)
+  } });
+  game.world = { id: "wuxia" };
+  t.after(() => {
+    delete game.world;
+    if (originalStorage) Object.defineProperty(globalThis, "sessionStorage", originalStorage);
+    else delete globalThis.sessionStorage;
+  });
+
+  const app = new Creation(actor("persistent-draft"));
+  app.draft.step = 2;
+  const events = new Map();
+  const field = { dataset: { creationField: "physical.hair" }, value: "", addEventListener: (name, fn) => events.set(name, fn) };
+  app.element = { style: {}, querySelector: () => null, querySelectorAll: selector => selector === "[data-creation-field]" ? [field] : [] };
+  app._onRender({}, {});
+  field.value = "Preto";
+  events.get("input")();
+  assert.equal(app.renders, undefined);
+
+  const resumed = new Creation(actor("persistent-draft"));
+  assert.equal(resumed.draft.step, 2);
+  assert.equal(resumed.draft.physical.hair, "Preto");
+  game.world.id = "different-world";
+  assert.equal(new Creation(actor("persistent-draft")).draft.physical.hair, "");
+  game.world.id = "wuxia";
+  await resumed.close({ completed: true });
+  assert.equal(new Creation(actor("persistent-draft")).draft.step, 0);
+  assert.equal(values.size, 0);
+});
 test("a pending finish cannot be closed halfway through its native transaction",async()=>{
   const app=new Creation(actor("busy"));app.busy=true;
   await app.close();assert.equal(app.closed,undefined);
@@ -41,13 +75,66 @@ test("native image picker and portrait copying edit the draft while actor images
 });
 test("customization keeps Defeitos unique and rejects the removed Jujutsu groups",async()=>{
   const app=new Creation(actor("customization"));app.catalog={customization:Object.fromEntries(Object.keys(app.draft.customization).map(k=>[k,[]]))};
-  const doc={uuid:"Item.custom",name:"Característica",type:"feat"};
+  const doc={uuid:"Item.custom",name:"Defeito de teste",type:"feat",folder:{name:"Defeitos"}};
   await app.addCustomization(doc,"jj-flaws");await app.addCustomization(doc,"jj-flaws");
   for(const id of ["jj-peculiarities","jj-variant-penalties","jj-legendary-modifiers"]) {
     await app.addCustomization(doc,id);
     assert.equal(app.draft.customization[id],undefined);
   }
   assert.deepEqual(app.draft.customization["jj-flaws"],[doc.uuid]);
+});
+
+test("the Defeitos picker only lists classified items and never imports a talent returned by it", async t => {
+  const app = new Creation(actor("defect-picker"));
+  const flaw = { uuid: "Compendium.world.defeitos.Item.f1", type: "feat", name: "Defeito", folder: { name: "Defeitos" } };
+  const talent = { uuid: "Compendium.world.talentos.Item.t1", type: "feat", name: "Talento", flags: { "Immortals-system": { talentoQi: { id: "t1" } } } };
+  app.catalog = { customization: { "jj-flaws": [flaw] } };
+  const old = [game.dnd5e, globalThis.fromUuid, globalThis.ui];
+  t.after(() => { [game.dnd5e, globalThis.fromUuid, globalThis.ui] = old; });
+  const warn = t.mock.fn(), error = t.mock.fn();
+  globalThis.ui = { notifications: { warn, error } };
+  globalThis.fromUuid = async () => talent;
+  game.dnd5e = { applications: { CompendiumBrowser: { selectOne: async ({ filters }) => {
+    assert.deepEqual(filters.locked.arbitrary, [{ k: "uuid", o: "in", v: [flaw.uuid] }]);
+    return talent.uuid;
+  } } } };
+  const target = { dataset: { category: "jj-flaws" } };
+  await Creation.onBrowseCustomization.call(app, {}, target);
+  assert.deepEqual(app.draft.customization["jj-flaws"], []);
+  assert.equal(warn.mock.callCount(), 1);
+  assert.deepEqual(app.catalog.customization["jj-flaws"], [flaw]);
+
+  t.mock.method(console, "warn", () => {});
+  game.dnd5e.applications.CompendiumBrowser.selectOne = async () => { throw new Error("Falha de teste"); };
+  await Creation.onBrowseCustomization.call(app, {}, target);
+  assert.equal(error.mock.callCount(), 1);
+});
+
+test("the async drop captures unblurred physical input, and an already closed creator ignores it", async t => {
+  const app = new Creation(actor("defect-drop"));
+  const flaw = { uuid: "Compendium.world.defeitos.Item.f1", type: "feat", name: "Defeito", folder: { name: "Defeitos" } };
+  app.catalog = { customization: { "jj-flaws": [] } };
+  const old = globalThis.fromUuid;
+  const editor = foundry.applications.ux.TextEditor.implementation;
+  const oldDrag = editor.getDragEventData;
+  t.after(() => { globalThis.fromUuid = old; editor.getDragEventData = oldDrag; });
+  editor.getDragEventData = () => ({ type: "Item", uuid: flaw.uuid });
+  const field = { dataset: { creationField: "physical.hair" }, value: "" };
+  app.element.querySelectorAll = () => [field];
+  const zone = { classList: { remove() {} }, dataset: { creationDrop: "jj-flaws" } };
+  let resolve;
+  globalThis.fromUuid = () => new Promise(accept => { resolve = accept; });
+  const first = app.onDrop({ preventDefault() {} }, zone);
+  field.value = "Preto";
+  resolve(flaw);
+  await first;
+  assert.equal(app.draft.physical.hair, "Preto");
+  assert.deepEqual(app.draft.customization["jj-flaws"], [flaw.uuid]);
+  const second = app.onDrop({ preventDefault() {} }, zone);
+  app.creationClosed = true;
+  resolve({ ...flaw, uuid: "Compendium.world.defeitos.Item.f2" });
+  await second;
+  assert.deepEqual(app.draft.customization["jj-flaws"], [flaw.uuid]);
 });
 
 // Exercise the actual Finish handler, with the completion service as its boundary.
@@ -98,16 +185,32 @@ test("the embedded tree uses the creator's local choices and inspects future and
   assert.equal(app.actor.items.length,0);
 });
 
-test("the actual Wuxia creator starts with Cultivador and uses optional native backgrounds",async()=>{
-  const bg={uuid:"Item.scholar",name:"Estudioso",type:"background",system:{description:{value:"História"}}};
-  game.items=[bg];game.packs=new Map();game.settings.get=(_scope,key)=>key==="rulesetVersion"?"2.0":key==="regraSalvaguarda"?true:{};
+test("the actual Wuxia creator can select and clear a species and an optional background independently",async()=>{
+  const bg=new class {
+    get uuid(){return "Item.scholar";}
+    get name(){return "Estudioso";}
+    get img(){return "estudioso.webp";}
+    get type(){return "background";}
+    get system(){return {description:{value:"História"}};}
+  }();
+  const race = { uuid: "Item.demonio", name: "Demônio", img: "demonio.webp", type: "race", flags: { "Immortals-system": { species: { key: "demonio" } } } };
+  game.items=[bg,race];game.packs=new Map();game.settings.get=(_scope,key)=>key==="rulesetVersion"?"2.0":key==="regraSalvaguarda"?true:{};
   const app=new Creation(actor("wuxia-context"));app.draft.abilities={str:4,dex:3,con:3,int:2,wis:2,cha:2};
   let context=await app._prepareContext({});assert.equal(context.style.name,"Cultivador");assert.equal(context.canAdvance,true);
-  assert.equal(context.noBackground,true);assert.equal(context.speciesGroups[0].cards.length,24);assert(context.speciesGroups[0].cards.some(i=>i.uuid===bg.uuid));
-  Creation.DEFAULT_OPTIONS.actions.background.call(app,{}, {dataset:{uuid:bg.uuid}});context=await app._prepareContext({});
-  assert.equal(app.draft.background,bg.uuid);assert.equal(context.species.name,"Estudioso");assert.equal(context.noBackground,false);
+  assert.equal(context.noBackground,true);assert.equal(context.backgroundCards.length,24);
+  const card=context.backgroundCards.find(i=>i.uuid===bg.uuid);
+  assert.deepEqual(card,{uuid:bg.uuid,name:bg.name,img:bg.img,selected:false});
+  Creation.DEFAULT_OPTIONS.actions.background.call(app,{}, {dataset:{uuid:card.uuid}});context=await app._prepareContext({});
+  assert.equal(app.draft.background,bg.uuid);assert.equal(context.background.name,"Estudioso");assert.equal(context.noBackground,false);
+  const speciesCard = context.speciesGroups[0].cards.find(item => item.uuid === race.uuid);
+  assert.ok(speciesCard && !speciesCard.selected);
+  await Creation.DEFAULT_OPTIONS.actions.species.call(app, {}, { dataset: { uuid: speciesCard.uuid } });
+  context = await app._prepareContext({});
+  assert.equal(context.species.name, "Demônio");
+  assert.equal(context.background.name, "Estudioso");
   Creation.DEFAULT_OPTIONS.actions.style.call(app,{}, {dataset:{uuid:"Item.lutador"}});assert.equal(app.draft.style,"Immortals.Cultivador");
   Creation.DEFAULT_OPTIONS.actions.background.call(app,{}, {dataset:{uuid:""}});assert.equal(app.draft.background,null);
+  assert.equal(app.draft.species, race.uuid);
 });
 
 test("creator stops attribute increases at sixteen and permits redistribution",async()=>{
@@ -121,4 +224,67 @@ test("creator stops attribute increases at sixteen and permits redistribution",a
   context=await app._prepareContext({});assert.equal(context.attributesRemaining,1);
   Creation.onAbility.call(app,{}, {dataset:{key:"str",delta:"1"}});assert.equal(app.draft.abilities.str,5);
   context=await app._prepareContext({});assert.equal(context.attributesRemaining,0);assert.equal(context.canAdvance,true);
+});
+
+test("a selected antecedent does not hide the missing attribute requirement",async()=>{
+  game.items=[];game.packs=new Map();game.settings.get=(_scope,key)=>key==="rulesetVersion"?"2.0":key==="regraSalvaguarda"?true:{};
+  const app=new Creation(actor("visible-validation"));
+  await app._prepareContext({});
+  app.draft.background=app.catalog.backgrounds[0].uuid;
+  const context=await app._prepareContext({});
+  assert.equal(context.canAdvance,false);
+  assert(context.errors.some(error=>error.step===0&&error.message.includes("16 pontos de atributo")));
+});
+
+test("typing the final attribute enables the next step before blur and preserves focus",async t=>{
+  game.items=[];game.packs=new Map();game.settings.get=(_scope,key)=>key==="rulesetVersion"?"2.0":key==="regraSalvaguarda"?true:{};
+  const app=new Creation(actor("live-attribute"));
+  app.draft.abilities={str:4,dex:3,con:3,int:2,wis:2,cha:1};
+  const initial=await app._prepareContext({});
+  assert.equal(initial.canAdvance,false);
+  const listeners=new Map(),field={dataset:{creationField:"abilities.cha"},value:"1",
+    addEventListener(type,handler){listeners.set(type,handler);}};
+  const previousActive=document.activeElement;
+  document.activeElement=field;
+  t.after(()=>{document.activeElement=previousActive;});
+  const advance={disabled:true},remaining={},spent={},hint={hidden:true},errors={replaceChildren(...items){this.items=items;}};
+  const decrease={dataset:{key:"cha",delta:"-1"},disabled:true};
+  const hooks={"[data-creation-advance]":advance,"[data-creation-errors]":errors,"[data-creation-hint]":hint,
+    "[data-attributes-spent]":spent,"[data-attributes-remaining]":remaining};
+  app.element={style:{},querySelectorAll:selector=>selector==="[data-creation-field]"?[field]
+    :selector==='[data-action="ability"]'?[decrease]:[],querySelector:selector=>hooks[selector]};
+  app._onRender(initial,{});
+  field.value="";
+  listeners.get("input")();
+  assert.equal(field.value,"");
+  assert.equal(advance.disabled,true);
+  assert.match(errors.items[0].textContent,/16 pontos de atributo/);
+  field.value="2";
+  listeners.get("input")();
+  assert.equal(app.draft.abilities.cha,2);
+  assert.equal(advance.disabled,false);
+  assert.equal(remaining.textContent,0);
+  assert.equal(spent.textContent,16);
+  assert.equal(decrease.disabled,false);
+  assert.equal(errors.hidden,true);
+  assert.equal(hint.hidden,false);
+  assert.equal(document.activeElement,field);
+  assert.equal(app.renders,undefined);
+  assert.equal(app.actor.items.length,0);
+});
+
+test("an over-budget attribute allocation can be corrected with consecutive decreases",async()=>{
+  game.items=[];game.packs=new Map();game.settings.get=(_scope,key)=>key==="rulesetVersion"?"2.0":key==="regraSalvaguarda"?true:{};
+  const app=new Creation(actor("attribute-overage"));
+  app.draft.abilities={str:6,dex:3,con:3,int:2,wis:2,cha:2};
+  const initial=await app._prepareContext({});
+  assert.equal(initial.attributesRemaining,-2);
+  assert.equal(initial.canAdvance,false);
+  const decrease={dataset:{key:"str",delta:"-1"}};
+  Creation.onAbility.call(app,{},decrease);
+  assert.equal(app.draft.abilities.str,5);
+  Creation.onAbility.call(app,{},decrease);
+  const context=await app._prepareContext({});
+  assert.equal(context.attributesRemaining,0);
+  assert.equal(context.canAdvance,true);
 });

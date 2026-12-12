@@ -53,7 +53,8 @@ function fixture({ level = 4, cancel = false, selectedAbility } = {}) {
     }
   } };
   async function apply(type) {
-    registrarGatilhoDano(actor, { tipos: [type], atacante: { name: "Atacante", system: { abilities: { str: { value: 3 } } } } });
+    registrarGatilhoDano(actor, { tipos: [type], atacante: { name: "Atacante",
+      system: { abilities: { str: { value: 3 }, con: { value: 3 } } } } });
     return aplicarCondicaoPorDano(actor, { tiposAplicados: [type] });
   }
   return { actor, effects, records, apply };

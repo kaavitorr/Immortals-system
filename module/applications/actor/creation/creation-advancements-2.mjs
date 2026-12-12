@@ -1,12 +1,20 @@
+/** The native lineage advances to the projected beginning of cultivation; classes still start at level one. */
+export function initialAdvancementLimit(item, startingLevel = 1) {
+  return item.type === "race" || item.flags?.["Immortals-system"]?.speciesFeature
+    ? Math.min(30, Math.max(1, Number(startingLevel) || 1)) : 1;
+}
+
 /** The creator already allocates the initial attributes and uses the 2.0 resource formulas. */
-export function creationAdvancementFlows(manager) {
+export function creationAdvancementFlows(manager, { startingLevel = 1, nativeSpeciesRules = false } = {}) {
   const flows = [];
-  for (const item of manager.clone.items) for (const level of [0, 1]) {
-    for (const flow of manager.constructor.flowsForLevel(item, level)) {
+  for (const item of manager.clone.items) {
+    const maximum = initialAdvancementLimit(item, startingLevel);
+    for (let level = 0; level <= maximum; level++) for (const flow of manager.constructor.flowsForLevel(item, level)) {
       const advancement = flow.advancement;
       const type = advancement.type ?? advancement.constructor.typeName;
       if (["race", "class"].includes(item.type) && ["AbilityScoreImprovement", "HitPoints"].includes(type)
-        && !item.flags?.["Immortals-system"]?.species) continue;
+        && !item.flags?.["Immortals-system"]?.species
+        && !(nativeSpeciesRules && item.type === "race" && type === "AbilityScoreImprovement")) continue;
       // Mandatory grants have already been resolved, including their own advancements.
       if (type === "ItemGrant" && !advancement.configuration.optional
         && !advancement.configuration.items.some(grant => grant.optional)
@@ -16,19 +24,20 @@ export function creationAdvancementFlows(manager) {
         const sizes = Array.from(advancement.configuration.sizes);
         return sizes.length > 1 ? false : { size: sizes[0] ?? "med" };
       };
-      flows.push({ type: "forward", flow, level: 1 });
+      flows.push({ type: "forward", flow, level: maximum });
     }
   }
   return flows;
 }
 
 /** Canonicalize legacy compendium links so the native choice UI can resolve them too. */
-async function resolveInitialPools(plan, resolve) {
-  for (const item of plan.create) for (const advancement of Object.values(item.system?.advancement ?? {})) {
+async function resolveInitialPools(plan, resolve, startingLevel) {
+  for (const item of [...plan.create, ...(plan.item ?? [])]) for (const advancement of Object.values(item.system?.advancement ?? {})) {
     const config = advancement.configuration ?? {};
+    const limit = initialAdvancementLimit(item, startingLevel);
     const initial = advancement.type === "ItemChoice"
-      ? [0, 1].some(level => Number(config.choices?.[level]?.count ?? 0) > 0)
-      : Number(advancement.level ?? 0) <= 1;
+      ? Object.entries(config.choices ?? {}).some(([level, choice]) => Number(level) <= limit && Number(choice?.count ?? choice) > 0)
+      : Number(advancement.level ?? 0) <= limit;
     if (!initial || !["ItemGrant", "ItemChoice"].includes(advancement.type)) continue;
     for (const entry of config.items ?? config.pool ?? []) {
       if (!entry.uuid) continue;
@@ -80,10 +89,10 @@ export function creationPlanFromPreview(preview, existingItemIds = new Set()) {
  * Closing the manager discards its preview; the creator can then be resumed.
  */
 export async function collectCreationAdvancements(actor, plan, {
-  resolve = globalThis.fromUuid, Manager
+  resolve = globalThis.fromUuid, Manager, startingLevel = 1, nativeSpeciesRules = false
 } = {}) {
   const existingItemIds = new Set(Array.from(actor.items ?? []).map(item => item.id ?? item._id));
-  await resolveInitialPools(plan, resolve);
+  await resolveInitialPools(plan, resolve, startingLevel);
   Manager ??= (await import("../../advancement/advancement-manager.mjs")).default;
   let finish;
   const result = new Promise(resolve => { finish = resolve; });
@@ -103,7 +112,7 @@ export async function collectCreationAdvancements(actor, plan, {
   for(const item of [...(plan.item??[]),...plan.create])existing.set(item._id,item);
   manager.clone.updateSource({ ...plan.actor, items: [...existing.values()] });
   manager.clone.reset();
-  manager.steps = creationAdvancementFlows(manager);
+  manager.steps = creationAdvancementFlows(manager, { startingLevel, nativeSpeciesRules });
   if (!manager.steps.length) return creationPlanFromPreview(manager.clone, existingItemIds);
   await manager.render({ force: true });
   return result;

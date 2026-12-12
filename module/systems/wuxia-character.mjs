@@ -21,11 +21,23 @@ export function hasOnlyCultivatorClass(actor) {
     && Number(item.system?.levels ?? 1) === 1) && (actor.items?.size ?? actor.items?.length ?? 0) <= 1;
 }
 
+const imported = stats => !!(stats?.compendiumSource || stats?.duplicateSource);
+
+function isWorldCreationActor(actor) {
+  return actor?.type === "character" && actor.isOwner && !actor.limited && !actor.pack && !actor.compendium
+    && !actor.isToken && !imported(actor._stats) && !imported(actor._source?._stats);
+}
+
+/** The sheet, automatic opener and final write share the same eligibility. */
+export function canStartCreation(actor) {
+  return isWorldCreationActor(actor) && hasOnlyCultivatorClass(actor)
+    && !actor.getFlag?.(SCOPE, "creation2")?.completed;
+}
+
 /** Seed source data before persistence; never modify imported or duplicated characters. */
 export function seedCultivatorClass(actor, data, options, userId) {
-  if (actor.type !== "character" || !actor.isOwner || userId !== game.user.id || typeof actor.updateSource !== "function"
-    || data._stats?.compendiumSource || data._stats?.duplicateSource || actor._stats?.compendiumSource || actor._stats?.duplicateSource
-    || options.fromCompendium || options.keepId || options.noHook) return;
+  if (!isWorldCreationActor(actor) || userId !== game.user.id || typeof actor.updateSource !== "function"
+    || imported(data._stats) || options.pack || options.fromCompendium || options.keepId || options.noHook) return;
   const items = data.items ?? actor._source?.items ?? [];
   if (items.some(item => item.type === "class")) return;
   const cls = cultivatorClassData();

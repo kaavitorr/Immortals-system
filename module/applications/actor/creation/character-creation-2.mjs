@@ -1,11 +1,11 @@
-import { INITIAL_ATTRIBUTE_POINTS } from "../../../systems/legacy2-attribute-budget.mjs";
-import { CULTIVATOR_UUID, hasOnlyCultivatorClass } from "../../../systems/wuxia-character.mjs";
+import { CULTIVATOR_UUID, canStartCreation } from "../../../systems/wuxia-character.mjs";
 import Ruleset from "../../../systems/ruleset.mjs";
-import { CREATION_STEPS, ABILITY_KEYS, creationDraft, creationBudgets, styleRules, rankSpent,
-  chooseCreationStyle, chooseCreationPath, creationPathOptions, creationSpecializationSlots, creationPrimaryOptions, creationSpecializationScope, allocateCreationRank, toggleCreationSpecialization, evaluateCreationSpecialization, creationSpeciesGroups, validateCreation, speciesAtributosAdicionais,
+import { CREATION_STEPS, ABILITY_KEYS, creationBudgets, styleRules, rankSpent,
+  chooseCreationStyle, chooseCreationPath, creationPathOptions, creationSpecializationSlots, creationPrimaryOptions, creationSpecializationScope, allocateCreationRank, toggleCreationSpecialization, evaluateCreationSpecialization, creationSpeciesGroups, validateCreation, creationOrigins, creationCultivation,
   PENALIDADE_VITAL_NOME, penalidadeVitalUuid } from "./creation-model-2.mjs";
-import { loadCreationCatalog, resolveCreationDocument } from "./creation-catalog-2.mjs";
+import { creationCustomizationCategory, loadCreationCatalog, resolveCreationDocument } from "./creation-catalog-2.mjs";
 import { commitCreation } from "./creation-completion-2.mjs";
+import { restoreCreationDraft, saveCreationDraft, clearCreationDraft } from "./creation-draft-storage-2.mjs";
 import { CUSTOMIZATION_SECTIONS } from "../jj/legacy2-customization.mjs";
 const limiteDaSecao = (category) => CUSTOMIZATION_SECTIONS.find(s => s.id === category)?.max ?? Infinity;
 import { SKILL_GROUPS } from "../jj/legacy2-sheet.mjs";
@@ -15,7 +15,7 @@ import { buildCreationTree } from "./creation-tree-2.mjs";
 import { SkillTreeViewport } from "../jj/skill-tree-viewport-2.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
-const openApps = new Map(), drafts = new WeakMap();
+const openApps = new Map();
 const labels = { str: "Força", dex: "Agilidade", con: "Constituição", int: "Intelecto", wis: "Sabedoria", cha: "Presença" };
 const normalize = value => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
@@ -44,7 +44,8 @@ export default class JujutsuCharacterCreation extends HandlebarsApplicationMixin
   constructor(actor, options = {}) {
     super({ ...options, id: `jj2-character-creation-${actor.id}` });
     this.actor = actor;
-    this.draft = structuredClone(drafts.get(actor) ?? creationDraft(actor));
+    this.draft = restoreCreationDraft(actor);
+    this.creationClosed = false;
     this.catalog = null; this.category = null; this.focus = null; this.search = ""; this.errors = []; this.busy = false;
     this.mapView = new SkillTreeViewport();
     for (const href of ["systems/Immortals-system/less/jujutsu-skill-tree-2.css", "systems/Immortals-system/less/character-creation-2.css"]) {
@@ -54,7 +55,19 @@ export default class JujutsuCharacterCreation extends HandlebarsApplicationMixin
     }
   }
 
+  render(...args) {
+    if (this.draft && !this.creationClosed) saveCreationDraft(this.actor, this.draft);
+    return super.render(...args);
+  }
+
   get style() { return this.catalog?.styles.find(doc => doc.uuid === this.draft.style); }
+
+  get attributeBudget() { return creationBudgets(this.style, this.draft.caminho, this.draft, this.catalog).attributes; }
+
+  canChangeAbility(key, delta, remaining) {
+    const value = this.draft.abilities[key] + delta;
+    return !this.busy && Number.isInteger(value) && value >= 1 && value <= 6 && (delta < 0 || remaining >= delta);
+  }
 
   captureInputs() {
     for (const field of this.element?.querySelectorAll("[data-creation-field]") ?? []) {
@@ -65,15 +78,48 @@ export default class JujutsuCharacterCreation extends HandlebarsApplicationMixin
     }
   }
 
+  refreshInputValidation() {
+    const errors = validateCreation(this.draft, this.catalog, this.draft.step);
+    const advance = this.element.querySelector("[data-creation-advance]");
+    if (advance) advance.disabled = this.busy || errors.length > 0;
+
+    const list = this.element.querySelector("[data-creation-errors]");
+    const hint = this.element.querySelector("[data-creation-hint]");
+    if (list && hint) {
+      list.replaceChildren(...errors.map(({ message }) => {
+        const item = document.createElement("li");
+        item.textContent = message;
+        return item;
+      }));
+      list.hidden = !errors.length;
+      hint.hidden = !!errors.length;
+    }
+    if (this.draft.step !== 0) return;
+
+    const spent = rankSpent(this.draft.abilities);
+    const remaining = this.attributeBudget - spent;
+    const spentLabel = this.element.querySelector("[data-attributes-spent]");
+    const remainingLabel = this.element.querySelector("[data-attributes-remaining]");
+    if (spentLabel) spentLabel.textContent = spent;
+    if (remainingLabel) remainingLabel.textContent = remaining;
+    for (const button of this.element.querySelectorAll('[data-action="ability"]')) {
+      button.disabled = !this.canChangeAbility(button.dataset.key, Number(button.dataset.delta), remaining);
+    }
+  }
+
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     this.catalog ??= await loadCreationCatalog();
     if (this.catalog.wuxia && this.draft.style !== CULTIVATOR_UUID) chooseCreationStyle(this.draft, this.catalog.styles[0]);
-    const draft = this.draft, catalog = this.catalog, style = this.style, budget = creationBudgets(style, draft.caminho);
-    const slots = creationSpecializationSlots(style, draft.caminho);
+    const draft = this.draft, catalog = this.catalog, style = this.style, budget = creationBudgets(style, draft.caminho, draft, catalog);
+    const slots = creationSpecializationSlots(style, draft.caminho, catalog.wuxia ? budget.specializations : undefined);
     const text = normalize(this.search), matches = doc => !text || normalize(doc.name ?? doc.nome).includes(text);
-    const species = catalog.wuxia ? catalog.backgrounds.find(doc => doc.uuid === draft.background)
-      : catalog.species.find(doc => doc.uuid === draft.species);
+    const { background, species } = creationOrigins(draft, catalog);
+    const cultivation = creationCultivation(draft, catalog);
+    const cards = (docs, selection) => docs.map(doc => ({ uuid: doc.uuid, name: doc.name, img: doc.img, selected: doc.uuid === selection }));
+    const speciesGroups = catalog.wuxia
+      ? [{ tipo: "Espécies", cards: cards((catalog.species ?? []).filter(matches), draft.species) }]
+      : creationSpeciesGroups(catalog.species, matches).map(group => ({ ...group, cards: cards(group.cards, draft.species) }));
     const categories = catalog.graph.categorias ?? [];
     this.category ??= categories[0]?.nome;
     const tree = buildCreationTree(draft, style, catalog, { category: this.category, focus: this.focus,
@@ -83,7 +129,9 @@ export default class JujutsuCharacterCreation extends HandlebarsApplicationMixin
     const renderDescription = async doc => doc ? foundry.applications.ux.TextEditor.implementation.enrichHTML(
       doc.descricao ?? doc.system?.description?.value ?? "", { secrets: this.actor.isOwner, relativeTo: this.actor,
         rollData: this.actor.getRollData?.() ?? {} }) : "";
-    const [speciesHTML, detailHTML] = await Promise.all([renderDescription(species), renderDescription(selected ?? style)]);
+    const [speciesHTML, backgroundHTML, detailHTML] = await Promise.all([
+      renderDescription(species), renderDescription(background), renderDescription(selected ?? style)
+    ]);
     tree.selecionadoHtml = selected ? detailHTML : "";
     tree.styleDetail = style;tree.styleHTML = selected ? "" : detailHTML;
     this.tree = tree;
@@ -95,24 +143,24 @@ export default class JujutsuCharacterCreation extends HandlebarsApplicationMixin
       rows: rows.map(([key, label, icon]) => { const rank = draft.proficiencies[category][key]; return { key, label, icon, rank,
         rankLabel: Ruleset.rankLabel(rank), dots: [0,1,2,3,4].map(value => ({ value, selected: value === rank,
           filled: value > 0 && value <= rank, disabled: this.busy || (value > rank && value - rank > remainingFor(category)) })) }; }) });
-    const orcamentoAtributos = INITIAL_ATTRIBUTE_POINTS + speciesAtributosAdicionais(species);
+    const orcamentoAtributos = budget.attributes;
+    const attributesSpent = rankSpent(draft.abilities);
+    const attributesRemaining = orcamentoAtributos - attributesSpent;
     const errors = validateCreation(draft, catalog, draft.step);
-    Object.assign(context, { rootId: this.id, draft, busy: this.busy, errors: this.errors, search: this.search,
+    Object.assign(context, { rootId: this.id, draft, busy: this.busy, errors: this.errors.length ? this.errors : errors, search: this.search,
       stepOrigin: draft.step === 0, stepStyle: draft.step === 1, stepPersonalization: draft.step === 2,
       steps: CREATION_STEPS.map((step, index) => ({ ...step, index, number: index + 1, active: draft.step === index, completed: draft.step > index })),
       canAdvance: !this.busy && !errors.length, canBack: !this.busy && draft.step > 0,
-      speciesGroups: (catalog.wuxia
-        ? [{ tipo: "Antecedentes", cards: catalog.backgrounds.filter(matches) }]
-        : creationSpeciesGroups(catalog.species, matches))
-        .map(grupo => ({ ...grupo, cards: grupo.cards.map(card => ({ ...card, selected: card.uuid === (catalog.wuxia ? draft.background : draft.species) })) })),
-      noBackground: !draft.background,
-      species, speciesHTML,
+      speciesGroups, backgroundCards: cards((catalog.backgrounds ?? []).filter(matches), draft.background),
+      hasBackgrounds: catalog.wuxia, noSpecies: !draft.species, noBackground: !draft.background,
+      species, speciesHTML, background, backgroundHTML, cultivation,
       abilities: ABILITY_KEYS.map(key => ({ key, label: labels[key], icon: key, abbreviation: {str:"FOR",dex:"AGI",con:"CON",int:"INT",wis:"SAB",cha:"PRE"}[key],
-        value: draft.abilities[key], decreaseDisabled: this.busy || draft.abilities[key] <= 1,
-        increaseDisabled: this.busy || draft.abilities[key] >= 6 || rankSpent(draft.abilities) >= orcamentoAtributos })),
-      attributesSpent: rankSpent(draft.abilities), attributesRemaining: orcamentoAtributos - rankSpent(draft.abilities),
+        value: draft.abilities[key], decreaseDisabled: !this.canChangeAbility(key, -1, attributesRemaining),
+        increaseDisabled: !this.canChangeAbility(key, 1, attributesRemaining) })),
+      attributesSpent, attributesRemaining,
       orcamentoAtributos,
       sharedProficiency: budget.sharedProficiency || 0, proficiencyRemaining: (budget.sharedProficiency || 0)-sharedSpent,
+      hasRequiredWeaponChoice: [draft.background, draft.species, draft.style].some(uuid => catalog.weaponChoices?.has(uuid)),
       styleCards: catalog.styles.map(doc => ({ uuid: doc.uuid, name: doc.name, img: doc.img, selected: doc.uuid === draft.style,
         ...styleRules(doc), points: creationBudgets(doc) })), style, budget,
       specializationScope: creationSpecializationScope(style),
@@ -172,14 +220,37 @@ export default class JujutsuCharacterCreation extends HandlebarsApplicationMixin
   _onRender(context, options) {
     super._onRender(context, options);
     if (!this._mounted) { this.element.style.zIndex = String(++ApplicationV2._maxZ); this._mounted = true; }
-    this.element.querySelectorAll("[data-creation-field]").forEach(field => field.addEventListener("change", () => {
-      if (this.busy) return; this.captureInputs();
-      if (field.dataset.creationField.startsWith("abilities.") || ["primary", "name"].includes(field.dataset.creationField)) this.render();
-    }));
+    this.element.querySelectorAll("[data-creation-field]").forEach(field => {
+      const key = field.dataset.creationField;
+      const live = key.startsWith("abilities.") || key === "name";
+      field.addEventListener(key === "primary" ? "change" : "input", () => {
+        if (this.busy || this.creationClosed) return;
+        this.captureInputs();
+        if (key === "primary") {
+          this.errors = [];
+          this.render();
+          return;
+        }
+        saveCreationDraft(this.actor, this.draft);
+        if (live) {
+          this.errors = [];
+          this.refreshInputValidation();
+        }
+      });
+    });
     const search = this.element.querySelector("[data-creation-search]");
     search?.addEventListener("input", () => { this.search = search.value; clearTimeout(this._searchTimer);
       this._searchTimer = setTimeout(async () => {
-        this.captureInputs();await this.render();
+        const focused = document.activeElement === search;
+        const step = this.draft.step;
+        const selection = focused ? [search.selectionStart, search.selectionEnd] : null;
+        this.captureInputs();
+        await this.render();
+        if (focused && this.draft.step === step) {
+          const current = this.element?.querySelector("[data-creation-search]");
+          if (document.activeElement === document.body) current?.focus({preventScroll: true});
+          if (current && document.activeElement === current && selection) current.setSelectionRange(...selection);
+        }
         const match = this.tree?.mapa.nos.find(node => node.searchMatch);
         if (this.draft.step === 1 && match) this.mapView.focus(match.nome);
       }, 180); });
@@ -199,6 +270,7 @@ export default class JujutsuCharacterCreation extends HandlebarsApplicationMixin
     this.captureInputs();
     this.errors = index > this.draft.step ? validateCreation(this.draft, this.catalog, index - 1) : [];
     if (this.errors.length) { this.render(); return; }
+    clearTimeout(this._searchTimer);
     this.draft.step = index; this.search = ""; this.render();
   }
   static onStep(event,target) { this.changeStep(Number(target.dataset.step)); }
@@ -211,7 +283,15 @@ export default class JujutsuCharacterCreation extends HandlebarsApplicationMixin
     if (uuid && !this.catalog.backgrounds.some(doc => doc.uuid === uuid && doc.type === "background")) return;
     this.captureInputs();this.draft.background=uuid;this.errors=[];this.render();
   }
-  static onSpecies(event,target) { if(this.busy)return;this.captureInputs();this.draft.species=target.dataset.uuid;this.errors=[];this.render(); }
+  static onSpecies(event, target) {
+    if (this.busy) return;
+    const uuid = target.dataset.uuid || null;
+    if (uuid && !this.catalog.species?.some(doc => doc.uuid === uuid && doc.type === "race")) return;
+    this.captureInputs();
+    this.draft.species = uuid;
+    this.errors = [];
+    return this.render();
+  }
   static onStyle(event,target) {
     if(this.busy)return;this.captureInputs();const style=this.catalog.styles.find(doc=>doc.uuid===target.dataset.uuid);if(!style)return;
     chooseCreationStyle(this.draft,style);this.errors=[];this.focus=null;
@@ -221,14 +301,18 @@ export default class JujutsuCharacterCreation extends HandlebarsApplicationMixin
   static onPath(event,target) {
     if(this.busy)return;this.captureInputs();chooseCreationPath(this.draft,target.dataset.caminho||null);this.errors=[];this.render();
   }
-  static onAbility(event,target) { if(this.busy)return;this.captureInputs();const key=target.dataset.key;if(!ABILITY_KEYS.includes(key))return;
-    const delta=Number(target.dataset.delta),value=this.draft.abilities[key]+delta;
-    const teto=INITIAL_ATTRIBUTE_POINTS+speciesAtributosAdicionais(this.catalog?.wuxia
-      ? this.catalog.backgrounds.find(doc=>doc.uuid===this.draft.background)
-      : this.catalog?.species?.find(doc=>doc.uuid===this.draft.species));
-    if(![-1,1].includes(delta)||value<1||value>6||rankSpent(this.draft.abilities)+delta>teto)return;
-    this.draft.abilities[key]=value;this.errors=[];this.render(); }
-  static onRank(event,target) { if(this.busy)return;this.captureInputs();if(allocateCreationRank(this.draft,this.style,target.dataset.category,target.dataset.key,Number(target.dataset.rank))){this.errors=[];this.render();} }
+  static onAbility(event, target) {
+    if (this.busy) return;
+    this.captureInputs();
+    const { key } = target.dataset;
+    const delta = Number(target.dataset.delta);
+    const remaining = this.attributeBudget - rankSpent(this.draft.abilities);
+    if (!ABILITY_KEYS.includes(key) || ![-1, 1].includes(delta) || !this.canChangeAbility(key, delta, remaining)) return;
+    this.draft.abilities[key] += delta;
+    this.errors = [];
+    this.render();
+  }
+  static onRank(event,target) { if(this.busy)return;this.captureInputs();if(allocateCreationRank(this.draft,this.style,target.dataset.category,target.dataset.key,Number(target.dataset.rank),this.catalog)){this.errors=[];this.render();} }
   static onSpecialization(event,target) { if(this.busy)return;this.captureInputs();const node=this.catalog.graph.porNome.get(target.dataset.name ?? target.dataset.nome);
     if(toggleCreationSpecialization(this.draft,this.style,node,this.catalog)){this.errors=[];this.focus=node.nome;this.render();} }
   static onCategory(event,target) { if(this.busy)return;this.captureInputs();this.category=target.dataset.category ?? target.dataset.categoria;this.search="";this.focus=null;this.render(); }
@@ -242,17 +326,24 @@ export default class JujutsuCharacterCreation extends HandlebarsApplicationMixin
   static onZoomOut() { this.mapView.zoomAt(this.mapView.zoom / 1.2); }
   static onMapFit() { this.mapView.fit(); }
   static onMapReset() { this.mapView.reset(); }
-  static async onCustomization(event,target) { if(this.busy)return;this.captureInputs();const items=this.draft.customization[target.dataset.category];if(!items)return;
-    const index=items.indexOf(target.dataset.uuid);
-    if(index>=0){items.splice(index,1);
-      delete this.draft.customizacaoNomes?.[target.dataset.uuid];
-      // Ao retirar a penalidade de Vida/Energia, limpa a escolha do lado.
-      if(target.dataset.category==="jj-variant-penalties"&&target.dataset.uuid===penalidadeVitalUuid(this.catalog))this.draft.penalidadeVital=null;
-    } else {
-      const doc=this.catalog.customization[target.dataset.category]?.find(item=>item.uuid===target.dataset.uuid);
-      if(doc)await this.addCustomization(doc,target.dataset.category);
+  static async onCustomization(event, target) {
+    if (this.busy || this.creationClosed) return;
+    const { category, uuid } = target.dataset;
+    const items = this.draft.customization[category];
+    if (!items) return;
+    const index = items.indexOf(uuid);
+    if (index < 0) {
+      const doc = this.catalog.customization[category]?.find(item => item.uuid === uuid);
+      if (doc) return this.addCustomization(doc, category);
+      return;
     }
-    this.errors=[];this.render(); }
+    this.captureInputs();
+    items.splice(index, 1);
+    delete this.draft.customizacaoNomes?.[uuid];
+    if (category === "jj-variant-penalties" && uuid === penalidadeVitalUuid(this.catalog)) this.draft.penalidadeVital = null;
+    this.errors = [];
+    return this.render();
+  }
 
   /** Escolha do lado da penalidade variante Vida −2 / Energia Base −4. */
   onPenalidadeVital(event, target) {
@@ -263,32 +354,70 @@ export default class JujutsuCharacterCreation extends HandlebarsApplicationMixin
   }
 
   async addCustomization(doc, category) {
-    if(this.busy||doc?.type!=="feat"||!this.draft.customization[category])return;
-    if(!this.catalog.customization[category].some(item=>item.uuid===doc.uuid))this.catalog.customization[category].push(doc);
-    const items=this.draft.customization[category];
-    if(!items.includes(doc.uuid)&&items.length<limiteDaSecao(category)){
-      for(const [key,choices] of Object.entries(this.draft.customization)){
-        const restantes=choices.filter(uuid=>uuid!==doc.uuid);
-        if(restantes.length===choices.length)continue;
-        delete this.draft.customizacaoNomes?.[doc.uuid];
-        this.draft.customization[key]=restantes;
-      }
-      items.push(doc.uuid);
-      // Nomes para automações do draft (ex.: bypass do Receptáculo Destinado).
-      this.draft.customizacaoNomes[doc.uuid]=doc.name;
+    if (this.busy || this.creationClosed) return;
+    const items = this.draft.customization[category];
+    const catalog = this.catalog.customization[category];
+    if (!items || !catalog) return;
+    if (!doc?.uuid || doc.testUserPermission?.(game.user, "OBSERVER") === false) {
+      ui.notifications.warn("Este item não está mais disponível para seleção.");
+      return;
     }
-    this.render();
+    if (creationCustomizationCategory(doc) !== category) {
+      ui.notifications.warn("Escolha um item classificado como Defeito.");
+      return;
+    }
+    if (items.includes(doc.uuid)) return;
+    const limit = limiteDaSecao(category);
+    if (items.length >= limit) {
+      ui.notifications.warn(`A criação permite até ${limit} Defeitos.`);
+      return;
+    }
+    // Inputs may have changed while the picker was open or the compendium was loading.
+    this.captureInputs();
+    if (!catalog.some(item => item.uuid === doc.uuid)) catalog.push(doc);
+    items.push(doc.uuid);
+    this.draft.customizacaoNomes[doc.uuid] = doc.name;
+    this.errors = [];
+    return this.render();
   }
-  static async onBrowseCustomization(event,target) {
-    if(this.busy)return;this.captureInputs();
-    const uuid=await game.dnd5e.applications.CompendiumBrowser.selectOne({filters:{locked:{types:new Set(["feat"])}}});
-    if(uuid)await this.addCustomization(await resolveCreationDocument(uuid),target.dataset.category);
+  static async onBrowseCustomization(event, target) {
+    if (this.busy || this.creationClosed) return;
+    const { category } = target.dataset;
+    const allowed = (this.catalog.customization[category] ?? []).map(item => item.uuid).filter(uuid => uuid?.startsWith("Compendium."));
+    if (!allowed.length) {
+      ui.notifications.warn("Nenhum Defeito de compêndio está disponível. Os Defeitos do mundo aparecem nesta etapa.");
+      return;
+    }
+    try {
+      const uuid = await game.dnd5e.applications.CompendiumBrowser.selectOne({ filters: { locked: {
+        types: new Set(["feat"]), arbitrary: [{ k: "uuid", o: "in", v: allowed }]
+      } } });
+      if (uuid && !this.creationClosed) await this.addCustomization(await resolveCreationDocument(uuid), category);
+    } catch (error) {
+      if (!this.creationClosed) ui.notifications.error("Não foi possível abrir ou ler o seletor de Defeitos. Tente novamente.");
+      console.warn("Immortals Legacy | Falha no seletor de Defeitos.", error);
+    }
   }
-  async onDrop(event,zone) { event.preventDefault();zone.classList.remove("drag-hover");if(this.busy)return;
-    this.captureInputs();const data=foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
-    if(data.type!=="Item"||!data.uuid)return;await this.addCustomization(await resolveCreationDocument(data.uuid),zone.dataset.creationDrop); }
+  async onDrop(event, zone) {
+    event.preventDefault();
+    zone.classList.remove("drag-hover");
+    if (this.busy || this.creationClosed) return;
+    const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
+    if (data.type !== "Item" || !data.uuid) {
+      ui.notifications.warn("Arraste um item classificado como Defeito.");
+      return;
+    }
+    try {
+      await this.addCustomization(await resolveCreationDocument(data.uuid), zone.dataset.creationDrop);
+    } catch (error) {
+      if (!this.creationClosed) ui.notifications.error("Não foi possível ler o Defeito arrastado. Tente novamente.");
+      console.warn("Immortals Legacy | Falha ao adicionar Defeito arrastado.", error);
+    }
+  }
   pickImage(field) { if(this.busy)return;this.captureInputs();const Picker=foundry.applications.apps.FilePicker.implementation;
-    new Picker({type:"image",current:this.draft[field],callback:path=>{if(!this.busy){this.draft[field]=path;this.render();}}}).browse(); }
+    new Picker({type:"image",current:this.draft[field],callback:path=>{if(!this.busy&&!this.creationClosed){
+      this.captureInputs();this.draft[field]=path;this.render();
+    }}}).browse(); }
   static onProfile() { this.pickImage("img"); }
   static onToken() { this.pickImage("tokenImg"); }
   static onCopyPortrait() { if(this.busy)return;this.captureInputs();this.draft.tokenImg=this.draft.img;this.render(); }
@@ -310,9 +439,10 @@ export default class JujutsuCharacterCreation extends HandlebarsApplicationMixin
   async close(options={}) {
     if(this.busy&&!options.completed)return this;
     if(!options.completed)this.captureInputs();
+    this.creationClosed = true;
     clearTimeout(this._searchTimer);
     this.mapView.destroy();
-    if(options.completed)drafts.delete(this.actor);else drafts.set(this.actor,structuredClone(this.draft));
+    if(options.completed)clearCreationDraft(this.actor);else saveCreationDraft(this.actor,this.draft);
     await super.close(options);openApps.delete(this.actor.id);
     if(!options.completed)this.actor.sheet?.render({force:true});
     return this;
@@ -321,8 +451,7 @@ export default class JujutsuCharacterCreation extends HandlebarsApplicationMixin
 }
 
 export function openCharacterCreation(actor) {
-  if(!Ruleset.isV2()||!actor?.isOwner||actor.type!=="character"||actor.getFlag("Immortals-system","creation2")?.completed)return;
-  if(!hasOnlyCultivatorClass(actor)){ui.notifications.warn("A ficha já possui itens. A criação está disponível para personagens novos.");return;}
+  if (!Ruleset.isV2() || !canStartCreation(actor)) return;
   const existing=openApps.get(actor.id);
   if(existing){existing.bringToFront();existing.element?.focus();return existing;}
   const app=new JujutsuCharacterCreation(actor);openApps.set(actor.id,app);

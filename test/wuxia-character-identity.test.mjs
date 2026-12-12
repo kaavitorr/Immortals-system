@@ -3,6 +3,7 @@ import { test } from "node:test";
 globalThis.document={querySelector:()=>true};
 globalThis.foundry={applications:{api:{ApplicationV2:class{},HandlebarsApplicationMixin:C=>C}},utils:{randomID:()=>"class00000000001"}};
 const {registerCreationHooks}=await import("../module/applications/actor/creation/creation-hooks-2.mjs");
+const {openCharacterCreation}=await import("../module/applications/actor/creation/character-creation-2.mjs");
 const {creationDraft,validateCreation,shouldOpenCreation}=await import("../module/applications/actor/creation/creation-model-2.mjs");
 const {loadCreationCatalog}=await import("../module/applications/actor/creation/creation-catalog-2.mjs");
 const {prepareCreationCompletion}=await import("../module/applications/actor/creation/creation-completion-2.mjs");
@@ -19,10 +20,10 @@ test("a new character draft already selects Cultivador without requiring an orig
   assert.equal(draft.style,CLASS_UUID);assert.equal(draft.primary,"str");assert.equal(draft.background,null);
   assert.deepEqual(validateCreation(draft,catalog),[]);
 });
-test("the creator offers one built-in class and real backgrounds, never Jujutsu styles or races",async()=>{
-  const bg={uuid:"Item.scholar",name:"Estudioso",type:"background"};
-  const catalog=await choices([bg,{uuid:"Item.race",name:"Linhagem",type:"race"},{uuid:"Item.fighter",name:"Lutador",type:"class",flags:{"Immortals-system":{legacy2:{}}}}]);
-  assert.deepEqual(catalog.styles.map(i=>i.name),["Cultivador"]);assert.equal(catalog.backgrounds.length,24);assert(catalog.backgrounds.includes(bg));assert.equal(catalog.backgrounds.filter(d=>d.flags?.["Immortals-system"]?.background).length,23);assert.deepEqual(catalog.species,[]);
+test("the creator offers only Cultivador alongside native backgrounds and world species",async()=>{
+  const bg={uuid:"Item.scholar",name:"Estudioso",type:"background"}, species={uuid:"Item.race",name:"Linhagem",type:"race"};
+  const catalog=await choices([bg,species,{uuid:"Item.fighter",name:"Lutador",type:"class",flags:{"Immortals-system":{legacy2:{}}}}]);
+  assert.deepEqual(catalog.styles.map(i=>i.name),["Cultivador"]);assert.equal(catalog.backgrounds.length,24);assert(catalog.backgrounds.includes(bg));assert.equal(catalog.backgrounds.filter(d=>d.flags?.["Immortals-system"]?.background).length,23);assert.deepEqual(catalog.species,[species]);
 });
 test("backgrounds from visible Item packs are available without reading hidden packs",async()=>{
   const bg={uuid:"Compendium.world.bg.Item.scholar",name:"Estudioso",type:"background"};let hiddenReads=0;
@@ -47,6 +48,30 @@ test("default insertion leaves NPCs, imports, clones, and remote creates untouch
   for(const [change,data,options,user] of [[{type:"npc"},{},{},"me"],[{}, {_stats:{compendiumSource:"Actor.import"}}, {},"me"],[{}, {},{keepId:true},"me"],[{}, {},{},"other"]]){
     const a=Object.assign(actor(),change);handlers.get("preCreateActor")(a,data,options,user);assert.deepEqual(a.items,[]);
   }
+});
+test("the automatic and manual creator both leave imported characters, duplicates, and compendium sources alone", () => {
+  world();
+  const embedded = { ...identity.cultivatorClassData(), id: "cultivator" };
+  const handlers = new Map(), opened = [];
+  registerCreationHooks({on: (key, fn) => handlers.set(key, fn)}, a => opened.push(a));
+  const cases = [
+    {_stats: {compendiumSource: "Compendium.world.modelos.Actor.template"}},
+    {_stats: {duplicateSource: "Actor.original"}},
+    {pack: "world.modelos"},
+    {isToken: true}
+  ];
+  for (const source of cases) {
+    const existing = Object.assign(actor([embedded]), source);
+    const options = {renderSheet: true};
+    handlers.get("preCreateActor")(existing, {}, options, "me");
+    handlers.get("createActor")(existing, options, "me");
+    assert.equal(options.renderSheet, true);
+    assert.equal(openCharacterCreation(existing), undefined);
+  }
+  const emptyModel = Object.assign(actor(), {pack: "world.modelos"});
+  handlers.get("preCreateActor")(emptyModel, {}, {}, "me");
+  assert.equal(emptyModel.items.length, 0);
+  assert.deepEqual(opened, []);
 });
 test("completion creates Cultivador without resolving or creating a race when no background was chosen",async()=>{
   const a=actor(),catalog=await choices(),draft=draftFor(a);let id=0;

@@ -715,18 +715,21 @@ export default class CompendiumBrowser extends Application5e {
    * @protected
    */
   async _renderResults() {
-    let rendered = [];
     const { documentClass } = this.currentFilters;
-    const results = await this.#results;
-    this.#results = results;
+    const pending = this.#results;
+    const results = await pending;
+    if ( pending !== this.#results || !this.element ) return false;
+    const list = this.element.querySelector('[data-application-part="results"] .item-list');
+    const status = this.element.querySelector(".results-loading");
     const batchEnd = Math.min(this.constructor.BATCHING.SIZE, results.length);
-    for ( let i = 0; i < batchEnd; i++ ) {
-      rendered.push(this._renderResult(results[i], documentClass));
-    }
-    this.element.querySelector(".results-loading").hidden = true;
-    this.element.querySelector('[data-application-part="results"] .item-list')
-      .replaceChildren(...(await Promise.all(rendered)));
+    const rendered = await Promise.all(results.slice(0, batchEnd).map(result => this._renderResult(result, documentClass)));
+    if ( pending !== this.#results || !list || !this.element?.contains(list) ) return false;
+    this.#results = results;
+    status.hidden = !!results.length;
+    if ( !results.length ) status.textContent = "Nenhum resultado disponível nos compêndios consultados.";
+    list.replaceChildren(...rendered);
     this.#resultIndex = batchEnd;
+    return true;
   }
 
   /* -------------------------------------------- */
@@ -806,8 +809,17 @@ export default class CompendiumBrowser extends Application5e {
   /** @inheritDoc */
   _attachPartListeners(partId, htmlElement, options) {
     super._attachPartListeners(partId, htmlElement, options);
-    if ( partId === "results" ) this._renderResults().then(() => {
-      if ( options.isFirstRender || options.changedTab ) this._renderSourceFilters();
+    if ( partId === "results" ) this._renderResults().then(rendered => {
+      if ( rendered && (options.isFirstRender || options.changedTab) ) return this._renderSourceFilters();
+    }).catch(error => {
+      console.error("Immortals Legacy | Falha ao carregar resultados do compêndio.", error);
+      if ( !this.element?.contains(htmlElement) ) return;
+      const status = htmlElement.querySelector(".results-loading");
+      if ( status ) {
+        status.textContent = "Não foi possível carregar os resultados. Altere os filtros ou reabra o seletor para tentar novamente.";
+        status.hidden = false;
+        status.setAttribute("role", "alert");
+      }
     });
     else if ( partId === "types" ) this.#adjustCheckboxStates(htmlElement);
   }
@@ -1131,6 +1143,7 @@ export default class CompendiumBrowser extends Application5e {
 
     // Do not attempt to index derived fields as this will throw an error server-side.
     indexFields.delete("system.source.slug");
+    indexFields.delete("uuid");
 
     // Collate compendium sources.
     const sources = CompendiumBrowserSettingsConfig.collateSources();
@@ -1147,26 +1160,27 @@ export default class CompendiumBrowser extends Application5e {
         && sources.has(p.collection)
 
         // If types are set and specified in compendium flag, only include those that include the correct types
-        && (!types.size || !p.metadata.flags.JujutsuLegacy?.types || new Set(p.metadata.flags.JujutsuLegacy.types).intersects(types)))
+        && (!types.size || !p.metadata.flags?.JujutsuLegacy?.types || new Set(p.metadata.flags.JujutsuLegacy.types).intersects(types)))
 
       // Generate an index based on the needed fields
-      .map(async p => await Promise.all((await p.getIndex({ fields: Array.from(indexFields) }))
-
-        // Derive source values
-        .map(i => {
-          const source = foundry.utils.getProperty(i, "system.source");
-          if ( (foundry.utils.getType(source) === "Object") && i.uuid ) SourceField.prepareData.call(source, i.uuid);
-          if ( i.system && ("identifier" in i.system) ) i.system.identifier ||= formatIdentifier(i.name);
-          return i;
-        })
-
-        // Remove any documents that don't match the specified types or the provided filters
-        .filter(i =>
-          (!types.size || (types.has(i.type)
-            && (!p.metadata.flags.JujutsuLegacy?.types || p.metadata.flags.JujutsuLegacy.types.includes(i.type))))
-            && (!filters.length || Filter.performCheck(i, filters))
-        )
-      ));
+      .map(async p => {
+        try {
+          const entries = await p.getIndex({ fields: Array.from(indexFields) });
+          return entries.map(i => {
+            const source = foundry.utils.getProperty(i, "system.source");
+            if ( (foundry.utils.getType(source) === "Object") && i.uuid ) SourceField.prepareData.call(source, i.uuid);
+            if ( i.system && ("identifier" in i.system) ) i.system.identifier ||= formatIdentifier(i.name);
+            return i;
+          }).filter(i =>
+            (!types.size || (types.has(i.type)
+              && (!p.metadata.flags?.JujutsuLegacy?.types || p.metadata.flags.JujutsuLegacy.types.includes(i.type))))
+              && Filter.performCheck(i, filters)
+          );
+        } catch (error) {
+          console.warn(`Immortals Legacy | Não foi possível consultar o compêndio ${p.collection}.`, error);
+          return [];
+        }
+      });
 
     // Wait for everything to finish loading and flatten the arrays
     documents = (await Promise.all(documents)).flat();
@@ -1196,12 +1210,12 @@ export default class CompendiumBrowser extends Application5e {
    * @returns {Promise<Set<string>|null>}
    */
   static async select(options={}, renderOptions={}) {
-    return new Promise(resolve => {
+    return new Promise((resolve, reject) => {
       const browser = new CompendiumBrowser(options);
       browser.addEventListener("close", () => {
         resolve(browser.selected?.size ? browser.selected : null);
       }, { once: true });
-      browser.render({ force: true, ...renderOptions });
+      browser.render({ force: true, ...renderOptions }).catch(reject);
     });
   }
 

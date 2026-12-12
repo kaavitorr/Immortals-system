@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import Ruleset from "../module/systems/ruleset.mjs";
 import { carregarGrafo } from "../module/systems/especializacoes-2.mjs";
+import { backgroundDocuments } from "../module/systems/wuxia-backgrounds.mjs";
+import { speciesDocuments } from "../module/systems/wuxia-species.mjs";
+import { cultivatorDefinition } from "../module/systems/wuxia-character.mjs";
 globalThis.game = { settings: { get: () => "2.0" } };
 globalThis.CONFIG = { JUJUTSU: { trainingPoints: { criacao: 4 } } };
 const creation = await import("../module/applications/actor/creation/creation-model-2.mjs").catch(() => ({}));
@@ -110,4 +113,54 @@ test("creation validates sixteen total attribute points and preserves explicit e
   draft.abilities.str=3;assert(creation.validateCreation(draft,catalog,0).some(e=>e.step===0));
   const extra={...species,flags:{"Immortals-system":{atributosAdicionais:2}}};
   draft.abilities.str=6;assert.deepEqual(creation.validateCreation(draft,{...catalog,species:[extra]},0),[]);
+});
+
+test("the Servo starts with the sheet's stage-three budgets and qualifies for a level-three talent", () => {
+  const background = backgroundDocuments().find(doc => doc.flags?.["Immortals-system"]?.background?.key === "servo-do-jovem-mestre");
+  background.uuid = "Item.servo";
+  const cultivator = cultivatorDefinition(), draft = creation.creationDraft(actor);
+  draft.background = background.uuid;
+  draft.abilities = { str: 6, dex: 3, con: 3, int: 2, wis: 2, cha: 2 };
+  const talent = { nome: "Talento de estágio três", requisitos: ["3º nível de personagem"] };
+  const catalog = { wuxia: true, species: [], backgrounds: [background], styles: [cultivator],
+    graph: { porNome: new Map([[talent.nome, talent]]) }, customization: { "jj-flaws": [] },
+    weaponChoices: new Map([[background.uuid, [{ title: "Arma inicial", count: 1,
+      items: [{ type: "weapon", system: { type: { value: "martialM" } } }] }]]]) };
+  const projection = creation.creationActor(draft, cultivator, [], catalog);
+  assert.equal(Ruleset.nivel(projection), 3);
+  const budgets = creation.creationBudgets(cultivator, null, draft, catalog);
+  assert.equal(budgets.attributes, 18);
+  assert.equal(budgets.sharedProficiency, Ruleset.trainingPointsTotal(projection));
+  assert.equal(budgets.sharedProficiency, 7);
+  assert.equal(budgets.specializations, 3);
+  assert(creation.toggleCreationSpecialization(draft, cultivator, talent, catalog));
+  assert(creation.allocateCreationRank(draft, cultivator, "skills", "ath", 4, catalog));
+  assert(creation.allocateCreationRank(draft, cultivator, "skills", "acr", 2, catalog));
+  assert(creation.validateCreation(draft, catalog).some(error => error.step === 2 && error.message.includes("Treinado")));
+  assert(creation.allocateCreationRank(draft, cultivator, "armas", "martialM", 1, catalog));
+  assert.deepEqual(creation.validateCreation(draft, catalog), []);
+  draft.background = null;
+  assert(creation.allocateCreationRank(draft, cultivator, "skills", "acr", 1, catalog), "allows successive reductions while overspent");
+});
+
+test("species and background coexist and the native Demônio adjustment is counted only once", () => {
+  const demon = speciesDocuments().find(doc => doc.flags?.["Immortals-system"]?.species?.key === "demonio");
+  demon.uuid = "Item.demonio";
+  const background = { uuid: "Item.aprendiz", type: "background", flags: { "Immortals-system": { atributosAdicionais: 1 } } };
+  const cultivator = cultivatorDefinition(), draft = creation.creationDraft(actor);
+  draft.species = demon.uuid;
+  draft.background = background.uuid;
+  draft.abilities = { str: 5, dex: 3, con: 3, int: 2, wis: 2, cha: 2 };
+  const catalog = { wuxia: true, species: [demon], backgrounds: [background], styles: [cultivator],
+    graph: { porNome: new Map() }, customization: { "jj-flaws": [] } };
+  assert.deepEqual(creation.creationOrigins(draft, catalog), { species: demon, background });
+  assert.equal(creation.creationBudgets(cultivator, null, draft, catalog).attributes, 17);
+  assert.deepEqual(creation.validateCreation(draft, catalog), []);
+  const adjustment = Object.values(demon.system.advancement).find(advancement => advancement.type === "AbilityScoreImprovement");
+  adjustment.value = { type: "asi", assignments: { str: 2 } };
+  const finalized = creation.creationActor(draft, cultivator, [], catalog);
+  finalized.system.abilities.str.value += 2;
+  assert.equal(Ruleset.atributosAdicionais(finalized), 3);
+  assert.equal(16 + Ruleset.atributosAdicionais(finalized), 19);
+  assert.equal(creation.rankSpent(Object.fromEntries(Object.entries(finalized.system.abilities).map(([key, score]) => [key, score.value]))), 19);
 });

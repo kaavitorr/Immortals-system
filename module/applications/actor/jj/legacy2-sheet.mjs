@@ -3,7 +3,7 @@ import {EnergySystem} from "../../../systems/energy.mjs";
 import { WUXIA_TAB_IMAGES } from "../../../systems/wuxia-tab-art.mjs";
 import { hitPointsPresentation } from "./legacy2-hit-points.mjs";
 import { INITIAL_ATTRIBUTE_POINTS } from "../../../systems/legacy2-attribute-budget.mjs";
-import { hasOnlyCultivatorClass } from "../../../systems/wuxia-character.mjs";
+import { canStartCreation } from "../../../systems/wuxia-character.mjs";
 /** Presentation data for the 2.0 sheet. No Foundry globals or document mutations. */
 import { WEAPON_GROUPS, weaponGroupRank, actorWeaponGroupRank } from "../../../systems/legacy2-proficiencies.mjs";
 import { ALTERNATIVE_SAVES, alternativeSavesEnabled, alternativeSaveData } from "../../../systems/legacy2-alternative-saves.mjs";
@@ -206,9 +206,9 @@ export function buildLegacy2Context(actor, config, ruleset) {
   const deslocamentoVoo = Math.max(0, Number(movement.speeds?.fly) || 0);
   return {
     techniqueDC: { ...techniqueDC,
-      tooltip: `10 + ${abilityConfig[techniqueDC.ability]?.label ?? techniqueDC.ability} (${techniqueDC.attribute}) = ${techniqueDC.value}` },
-    creationPending: actor.type === "character" && actor.isOwner && hasOnlyCultivatorClass(actor)
-      && !actor.getFlag?.("Immortals-system", "creation2")?.completed,
+      tooltip: `10 + (${abilityConfig[techniqueDC.ability]?.label ?? techniqueDC.ability} (${techniqueDC.attribute})`
+        + ` + ${abilityConfig.con?.label ?? "Constituição"} (${techniqueDC.constitution})) ÷ 2 = ${techniqueDC.value}` },
+    creationPending: canStartCreation(actor),
     engagement: engagementValue(actor),
     engagementBase: actor._source?.system?.legacy2?.engagement ?? baseEngagement(actor),
     species: legacy2Species(actor),

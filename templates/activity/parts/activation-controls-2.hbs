@@ -1,6 +1,6 @@
 <div class="jj2-activation-controls">
   {{#if jj2.abilityOptions.length}}
-  <div class="jj2-activation-field"><label for="{{rootId}}-ability">Atributo de ataque</label>
+  <div class="jj2-activation-field"><label for="{{rootId}}-ability">{{#if jj2.halfAttackAttribute}}Atributo de dano{{else}}Atributo de ataque{{/if}}</label>
     <select id="{{rootId}}-ability" name="legacy2.ability">{{selectOptions jj2.abilityOptions selected=jj2.ability valueAttr="value" labelAttr="label"}}</select></div>
   {{/if}}
   {{#if jj2.attackModeOptions.length}}
@@ -86,7 +86,7 @@
   </section>
   {{/if}}
   <div class="jj2-activation-breakdown">
-    <div {{#if jj2.halfAttackAttribute}}data-tooltip="Atributo dividido por 2, arredondado para baixo"{{/if}}><span class="jj2-stat-seal">{{jj2.abilityValue}}</span><strong>{{#if jj2.halfAttackAttribute}}Atributo ÷ 2{{else}}Atributo{{/if}}</strong><small>{{jj2.abilityLabel}}</small></div>
+    <div {{#if jj2.halfAttackAttribute}}data-tooltip="Atributo principal dividido por 2, arredondado para baixo"{{/if}}><span class="jj2-stat-seal">{{jj2.abilityValue}}</span><strong>{{#if jj2.halfAttackAttribute}}Atributo principal ÷ 2{{else}}Atributo{{/if}}</strong><small>{{jj2.abilityLabel}}</small></div>
     <div><input class="jj2-stat-seal" type="number" id="{{rootId}}-bonus" name="legacy2.bonus" value="{{jj2.bonus}}" step="1" aria-label="Bônus adicional"><label for="{{rootId}}-bonus">Bônus</label><small title="A base é aplicada automaticamente. O campo acima adiciona um bônus situacional.">Base aplicada: {{jj2.bonusLabel}}</small></div>
     <div><span class="jj2-stat-seal">{{jj2.skillValueLabel}}</span><strong>Perícia</strong><small>Proficiência</small></div>
   </div>

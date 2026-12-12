@@ -60,6 +60,14 @@ test("unequipping armor restores the default formula even when the armor was wor
   prepare(actor); assert.equal(actor.system.attributes.ac.value, Ruleset.resistanceClass(actor));
 });
 
+test("an NPC with only a taxonomy uses its displayed principal for unarmored defense", () => {
+  const actor = fixture("npc");
+  actor.items.push({ type: "taxonomy", system: { pesos: { str: 1, dex: 5 } } });
+  assert.equal(Ruleset.npcPrincipal(actor), "dex");
+  prepare(actor);
+  assert.equal(actor.system.attributes.ac.value, 16);
+});
+
 test("the chosen attribute's optional limit applies to its whole value and magical base is counted once", () => {
   for (const type of ["character", "npc"]) {
     const actor = fixture(type), item = armor(actor, { base: 8, ability: "str", limit: 3 });

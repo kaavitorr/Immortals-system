@@ -312,9 +312,9 @@
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-budget-meter > span { background: var(--iw-gold); }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-tabs-nav {
   position: absolute; grid-column: auto; grid-row: auto; z-index: 0;
-  top: calc(var(--iw-attributes-height) + var(--iw-row-gap)); left: calc(100% + 8px); right: auto; bottom: auto;
-  width: calc(var(--iw-tabs-rail) + 4px); height: calc(100% - var(--iw-attributes-height) - var(--iw-row-gap));
-  min-height: 0; max-height: none; box-sizing: border-box; padding: 2px 3px 2px 0; margin: 0;
+  top: 0; left: calc(100% + 8px); right: auto; bottom: auto;
+  width: calc(var(--iw-tabs-rail) + 4px); height: 100%;
+  min-height: 0; max-height: none; box-sizing: border-box; padding: 0 3px 2px 0; margin: 0;
   justify-content: flex-start; gap: 3px; background: transparent; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin;
 }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-tabs-nav > .item {

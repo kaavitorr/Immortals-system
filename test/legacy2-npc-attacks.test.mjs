@@ -10,7 +10,8 @@ globalThis.CONFIG={DND5E:{abilities:{str:{label:"Força"},dex:{label:"Agilidade"
 const attributes=await import("../module/systems/legacy2-npc-attributes.mjs").catch(()=>({}));
 const source=readFileSync(new URL("../module/data/activity/attack-data.mjs",import.meta.url),"utf8");
 const body=source.match(/getAttackData\(\{ ability, ammunition, attackMode, situational, legacy2 \}=\{\}\) \{([\s\S]*?)\n  \}/)[1];
-const Attack=new Function("Ruleset","D20RollModificationField","flanqueamentoDoAtaque","acertoSeisOlhos",`return class {getAttackData({ability,ammunition,attackMode,situational,legacy2}={}) {${body}}}`)(Ruleset,{combineFields:()=>({bonus:3})},()=>({graus:0,nomeAlvo:null}),acertoSeisOlhos);
+const abilityGetter=source.match(/get legacy2AttackAbility\(\) \{([\s\S]*?)\n  \}/)[0];
+const Attack=new Function("Ruleset","D20RollModificationField","flanqueamentoDoAtaque","acertoSeisOlhos",`return class {${abilityGetter} getAttackData({ability,ammunition,attackMode,situational,legacy2}={}) {${body}}}`)(Ruleset,{combineFields:()=>({bonus:3})},()=>({graus:0,nomeAlvo:null}),acertoSeisOlhos);
 globalThis.foundry={utils:{setProperty:(data,key,value)=>{data[key]=value;}}};
 const nativeParts=readFileSync(new URL("../module/dice/basic-roll.mjs",import.meta.url),"utf8").match(/static constructParts\(parts, data=\{\}\) \{([\s\S]*?)\n  \}/)[1];
 CONFIG.Dice={BasicRoll:{constructParts:new Function("parts","data",nativeParts)}};
@@ -19,38 +20,41 @@ function fixture(type="npc") {
  const actor={type,items,system:{details:{level:5},legacy2:{nd:"5",armas:{natural:2}},abilities:{str:{value:12,mod:1},dex:{value:6,mod:-2}},energy:{generated:10,total:100}},itemTypes:{class:[]},getFlag(){},addConditionRollReduction(){}};
  const item={type:"weapon",name:"Picada Lethal",actor,system:{type:{value:"natural"},magicalBonus:2,magicAvailable:true}};
  const attack=Object.assign(new Attack(),{type:"attack",actor,item,attack:{flat:true,bonus:7,ability:"str"},damage:{parts:[{}]}});
- attack.getActionType=()=>"mwak";attack.getRollData=({roll})=>({abilities:actor.system.abilities,roll:{ability:roll.ability??"str"},mod:99});
+ attack.getActionType=()=>"mwak";attack.getRollData=({roll})=>({abilities:actor.system.abilities,roll:{ability:roll.ability==="none"?null:roll.ability??"str"},mod:99});
  return {actor,attack};
 }
-test("2.0 NPC legacy flat weapon attacks include half the selected attribute, rank and other bonuses once",()=>{
+test("2.0 NPC legacy flat weapon attacks include half the principal attribute, rank and other bonuses once",()=>{
  const {attack}=fixture(),data=attack.getAttackData({ability:"str",legacy2:{vantagens:2,desvantagens:1}});
  assert.equal(data.data.mod,6);assert.equal(data.data.legacyRank,1);assert.equal(data.data.bonus,7);assert.equal(data.data.ruleBonus,3);assert.equal(data.data.weaponMagic,2);assert.equal(data.data.legacyAdv,1);
  assert.deepEqual(data.parts,["@mod","@legacyRank","@legacyAdv","@bonus","@weaponMagic","@ruleBonus"]);assert(!data.parts.includes("@prof"));
- const changed=attack.getAttackData({ability:"dex"});assert.equal(changed.data.mod,3);
+ const changed=attack.getAttackData({ability:"dex"});assert.equal(changed.data.mod,6);
 });
-test("NPC activation cards agree with actual attack parts and refresh when the selected attribute changes",()=>{
+test("NPC activation cards display the principal attack attribute separately from the damage choice",()=>{
  const {attack}=fixture(),view=activationContext(attack,{ability:"str",bonus:4,vantagens:2,desvantagens:1});
  assert.equal(view.abilityValue,6);assert.equal(view.skillValue,1);assert.equal(view.bonusLabel,"7 + 2 + 3");assert.equal(view.bonus,4);assert.equal(view.advantageBonus,1);
  assert.equal(view.halfAttackAttribute,true);
- assert.equal(activationContext(attack,{ability:"dex"}).abilityValue,3);
+ const changed=activationContext(attack,{ability:"dex"});
+ assert.equal(changed.ability,"dex");assert.equal(changed.abilityValue,6);assert.equal(changed.abilityLabel,CONFIG.DND5E.abilities.str.label);
 });
-test("NPC activation starts from the attack's configured attribute",()=>{
+test("NPC damage options keep the activity's configured attribute",()=>{
  const {attack}=fixture();attack.attack.ability="dex";
- assert.equal(activationContext(attack).abilityValue,3);assert.equal(activationContext(attack).ability,"dex");
+ assert.equal(activationContext(attack).abilityValue,6);assert.equal(activationContext(attack).ability,"dex");
 });
-test("direct NPC attack data uses the configured attribute even when the old flat getter supplies none",()=>{
+test("direct NPC attack data uses the principal even when the old flat getter supplies none",()=>{
  const {attack,actor}=fixture();attack.attack.ability="dex";
  attack.getRollData=({roll})=>({abilities:actor.system.abilities,roll:{ability:roll.ability??null},mod:99});
- assert.equal(attack.getAttackData().data.mod,3);
+ assert.equal(attack.getAttackData().data.mod,6);
 });
 test("the native roll builder preserves NPC attack terms and adds situational bonus exactly once",()=>{
  const native=readFileSync(new URL("../module/documents/activity/attack.mjs",import.meta.url),"utf8").match(/_buildAttackConfig\(process, config, formData, index\) \{([\s\S]*?)\n  \}/)[1];
- const Builder=new Function("Ruleset","activationChoices","D20RollModificationField",`return class extends Object {_buildAttackConfig(process,config,formData,index){${native}}}`)(Ruleset,activationChoices,{combineFields:()=>({})});
+ let effectPaths;
+ const Builder=new Function("Attack","Ruleset","activationChoices","D20RollModificationField",`return class extends Attack {_buildAttackConfig(process,config,formData,index){${native}}}`)(Attack,Ruleset,activationChoices,{combineFields:(_source,paths)=>{effectPaths=paths;return {};}});
  CONFIG.Dice.D20Roll={mergeOptions:(a,b)=>({...a,...b}),ADV_MODE:{NORMAL:0}};
- const {attack}=fixture(),doc=Object.assign(new Builder(),attack);doc.getAttackData=attack.getAttackData.bind(attack);
- const roll={options:{advantage:true}},process={ability:"str"};doc._buildAttackConfig(process,roll,new Map([["legacy2.bonus","4"],["legacy2.vantagens","2"],["legacy2.desvantagens","1"]]),0);
+ const {attack}=fixture(),doc=Object.assign(new Builder(),attack);
+ const roll={options:{advantage:true}},process={ability:"dex"};doc._buildAttackConfig(process,roll,new Map([["legacy2.bonus","4"],["legacy2.vantagens","2"],["legacy2.desvantagens","1"]]),0);
  assert.equal(roll.data.mod,6);assert.equal(roll.data.bonus,7);assert.equal(roll.data.jj2ManualBonus,4);assert.equal(roll.parts.filter(p=>p==="@jj2ManualBonus").length,1);
  assert.equal(roll.options.advantage,false);assert.equal(roll.data.legacyAdv,1);
+ assert.equal(roll.options.ability,"dex");assert.equal(roll.data.roll.ability,"str");assert.equal(effectPaths[0],"abilities.str.attack.roll");
 });
 test("default player and NPC weapons use their principal attribute, halve odd values down and keep every additional bonus",()=>{
  CONFIG.DND5E.abilities.wis={label:"Sabedoria"};
@@ -67,10 +71,27 @@ test("default player and NPC weapons use their principal attribute, halve odd va
   assert.equal(actor.system.abilities.wis.value,11,"full attributes remain available to damage and other rolls");
  }
 });
-test("spell attacks retain their full attribute instead of inheriting the weapon-only divisor",()=>{
- const {attack}=fixture();attack.item.type="spell";attack.attack.flat=false;
- assert.equal(attack.getAttackData({ability:"str"}).data.mod,12);
- assert.equal(activationContext(attack,{ability:"str"}).halfAttackAttribute,false);
+test("spell and feature attacks use half the principal for players and NPCs despite old configured attributes",()=>{
+ CONFIG.DND5E.abilities.wis={label:"Sabedoria"};
+ for (const actorType of ["character","npc"]) for (const itemType of ["spell","feat"]) {
+  const {actor,attack}=fixture(actorType);
+  attack.item.type=itemType;attack.attack.flat=false;attack.attack.ability="spellcasting";
+  actor.system.abilities.wis={value:11,mod:0};
+  if(actorType==="character")actor.itemTypes.class=[{getFlag:()=>({atributoPrincipal:"wis"})}];
+  else actor.items.push({id:"archetype",type:"archetype",system:{pesos:{wis:12}}});
+  const data=attack.getAttackData({ability:"dex"}).data;
+  const view=activationContext(attack,{ability:"dex"});
+  assert.equal(data.mod,5);assert.equal(data.roll.ability,"wis");
+  assert.equal(view.ability,"dex");assert.equal(view.abilityLabel,"Sabedoria");
+  assert.equal(view.abilityValue,5);assert.equal(view.halfAttackAttribute,true);
+ }
+});
+test("activities with an explicitly absent attack attribute still omit the attribute term",()=>{
+ const {attack}=fixture("character");attack.attack.flat=false;attack.attack.ability="none";
+ const roll=attack.getAttackData({ability:"dex"});
+ const view=activationContext(attack,{ability:"dex"});
+ assert.equal(roll.data.roll.ability,null);assert(!roll.parts.includes("@mod"));
+ assert.equal(view.abilityValue,0);assert.equal(view.abilityLabel,"Sem atributo");assert.equal(view.halfAttackAttribute,false);
 });
 test("direct chat attacks offer the principal first even when it is outside the weapon's old native attribute list",()=>{
  const source=readFileSync(new URL("../module/documents/activity/attack.mjs",import.meta.url),"utf8");

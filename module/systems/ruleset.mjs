@@ -12,7 +12,7 @@ import {bodyBenefits,bodyWoundRecovery,bodyAttackAdvantages,stepBodyWeaponDamage
 import {essenceState} from "./beast-essence-rules.mjs";
 import {cultivationRank, cultivationRankBenefits, rankDamageAdjustment} from "./cultivation-rank-benefits.mjs";
 import { isCultivator, cultivatorProgression } from "./cultivator-rules.mjs";
-import { INITIAL_ATTRIBUTE_POINTS } from "./legacy2-attribute-budget.mjs";
+import { INITIAL_ATTRIBUTE_POINTS, declaredOriginAttributePoints, originAttributeBudget } from "./legacy2-attribute-budget.mjs";
 import { weaponGroupRank, actorWeaponGroupRank, npcAttackProficiencyRank, proficienciaPorDefeitos } from "./legacy2-proficiencies.mjs";
 import { extrasAtributosEstado, npcAttributeDistribution, npcNd, npcProfile, npcProficiencyRank } from "./legacy2-npc-profiles.mjs";
 import { npcClassification } from "./legacy2-npc-classification.mjs";
@@ -227,7 +227,7 @@ export default class Ruleset {
     return npcAttributeDistribution(actor)?.values ?? null;
   }
 
-  /** Atributo principal do NPC (maior peso do Arquétipo) para o CR. */
+  /** Atributo principal do NPC, do arquétipo, da taxonomia ou da classe. */
   static npcPrincipal(actor) {
     const arq = npcProfile(actor, "archetype") ?? npcProfile(actor, "taxonomy");
     const pesos = arq?.pesos ?? {};
@@ -238,7 +238,7 @@ export default class Ruleset {
         if ( Number(peso || 0) > melhor ) { melhor = Number(peso || 0); principal = key; }
       }
     }
-    return principal ?? "str";
+    return principal ?? this.atributoPrincipal(actor);
   }
 
   /* ── Ranks por contexto (2.0) ─────────────────────────────────────────── */
@@ -284,8 +284,12 @@ export default class Ruleset {
    * race) — somam ao orçamento de atributos na criação e na ficha.
    */
   static atributosAdicionais(actor) {
-    return (actor?.itemTypes?.race ?? []).reduce((soma, r) =>
-      soma + (Number(r.getFlag?.("Immortals-system", "atributosAdicionais")) || 0), 0);
+    const species = actor?.itemTypes?.race ?? [];
+    if (!this.isV2()) return species.reduce((total, item) => total + declaredOriginAttributePoints(item), 0);
+    const active = actor?.system?.details?.background;
+    const background = active?.type === "background" ? active : actor?.itemTypes?.background?.[0];
+    return [...species, background]
+      .reduce((total, item) => total + originAttributeBudget(item), 0);
   }
 
   /**
@@ -513,11 +517,8 @@ export default class Ruleset {
    * 10 + floor((atributoPrincipal do estilo + AGI + CON) / 3).
    */
   static resistanceClass(actor) {
-    const principal = this.atributoPrincipal(actor);
+    const principal = actor?.type === "npc" ? this.npcPrincipal(actor) : this.atributoPrincipal(actor);
     const attr = (id) => Number(actor?.system?.abilities?.[id]?.value ?? 1);
-    // Regra do Cap. 5: principal Agilidade soma AGI + AGI + CON.
-    const agi = attr("dex") + ((principal === "dex") ? attr("dex") : 0);
-    const pri = (principal === "dex") ? 0 : attr(principal);
-    return 10 + Math.floor((pri + agi + attr("con")) / 3);
+    return 10 + Math.floor((attr(principal) + attr("dex") + attr("con")) / 3);
   }
 }

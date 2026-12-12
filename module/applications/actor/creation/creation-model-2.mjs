@@ -1,13 +1,16 @@
-import { INITIAL_ATTRIBUTE_POINTS } from "../../../systems/legacy2-attribute-budget.mjs";
-import { CULTIVATOR_UUID, hasOnlyCultivatorClass } from "../../../systems/wuxia-character.mjs";
+import { INITIAL_ATTRIBUTE_POINTS, declaredOriginAttributePoints, originAttributeBudget } from "../../../systems/legacy2-attribute-budget.mjs";
+import { CULTIVATOR_UUID, canStartCreation } from "../../../systems/wuxia-character.mjs";
+import { cultivatorProgression } from "../../../systems/cultivator-rules.mjs";
+import { backgroundCreationBenefits } from "../../../systems/wuxia-backgrounds.mjs";
 import { avaliarNo, bloqueioDeEstilo } from "../../../systems/especializacoes-2.mjs";
 import { WEAPON_GROUPS } from "../../../systems/legacy2-proficiencies.mjs";
 import { SKILL_GROUPS } from "../jj/legacy2-sheet.mjs";
 import { CUSTOMIZATION_SECTIONS, MAX_DEFEITOS } from "../jj/legacy2-customization.mjs";
 import { ALTERNATIVE_SAVES, alternativeSavesEnabled } from "../../../systems/legacy2-alternative-saves.mjs";
+import { creationWeaponChoiceErrors } from "./creation-weapon-choices-2.mjs";
 
 export const ABILITY_KEYS = ["str", "dex", "con", "int", "wis", "cha"];
-export const CREATION_STEPS = [{ id: "origin", label: "Antecedente e Atributos", icon: "str" },
+export const CREATION_STEPS = [{ id: "origin", label: "Origem e Atributos", icon: "str" },
   { id: "style", label: "Cultivo e Talentos de Qi", icon: "tree" },
   { id: "personalization", label: "Personalização", icon: "personalization" }];
 export const CREATION_RANK_KEYS = { get saves() { return alternativeSavesEnabled() ? ALTERNATIVE_SAVES.map(save => save.key) : ABILITY_KEYS; }, armas: WEAPON_GROUPS.map(g => g.key),
@@ -79,16 +82,42 @@ export function creationDraft(actor) {
     physical: Object.fromEntries(["height", "hair", "weight", "gender", "skin", "age"].map(key => [key, ""])) };
 }
 
-export function creationBudgets(style, caminho = null) {
+export function creationOrigins(draft, catalog) {
+  const background = catalog?.wuxia && catalog.backgrounds?.find(doc => doc.uuid === draft?.background);
+  const species = catalog?.species?.find(doc => doc.uuid === draft?.species);
+  return { background: background || null, species: species ?? null };
+}
+
+export function creationCultivation(draft, catalog) {
+  const cultivation = { rank: 1, stage: 1, bodyCultivation: 0, soulCultivation: 0, ...draft?.cultivation };
+  const { background } = creationOrigins(draft, catalog);
+  const start = background ? backgroundCreationBenefits({ system: { cultivation } }, background,
+    { includeNativeCurrency: false }).cultivation : null;
+  return { ...cultivation, ...start };
+}
+
+function creationProgression(draft, catalog) {
+  if (catalog?.wuxia) return cultivatorProgression({ system: { cultivation: creationCultivation(draft, catalog) } });
+  return null;
+}
+
+export function creationBudgets(style, caminho = null, draft, catalog) {
   const flags = styleRules(style), points = flags.proficiencias ?? {};
-  return { ...(flags.pontosProficiencia?{sharedProficiency:Number(flags.pontosProficiencia)}:{}), attributes: INITIAL_ATTRIBUTE_POINTS, attributeMax: 6, specializations: creationSpecializationSlots(style, caminho).total,
+  const progression = creationProgression(draft, catalog);
+  const { background, species } = creationOrigins(draft, catalog);
+  const extra = progression ? originAttributeBudget(background, { pendingLevel: 1 })
+    + originAttributeBudget(species, { pendingLevel: progression.level }) : declaredOriginAttributePoints(species);
+  const attributes = INITIAL_ATTRIBUTE_POINTS + (progression ? progression.level - 1 : 0) + extra;
+  const shared = progression?.proficiency ?? flags.pontosProficiencia;
+  return { ...(shared ? { sharedProficiency: Number(shared) } : {}), attributes, attributeMax: 6,
+    specializations: creationSpecializationSlots(style, caminho, progression?.talents).total,
     armas: integer(points.armas), saves: integer(points.salvaguardas), skills: integer(points.pericias) };
 }
 
 /** Slots de especialização da criação, divididos em grupos restritos. */
-export function creationSpecializationSlots(style, caminho = null) {
+export function creationSpecializationSlots(style, caminho = null, talentBudget) {
   const escopo = creationSpecializationScope(style);
-  const grupos = [{ id: "base", quantidade: integer(styleRules(style).espIniciais),
+  const grupos = [{ id: "base", quantidade: integer(talentBudget ?? styleRules(style).espIniciais),
     rotulo: styleRules(style).talentosQi ? "Talentos de Qi" : escopo ?? "Especializações", categorias: escopo ? [escopoCategoria(escopo)] : null, nomes: null }];
   // Restringido: escolhe entre Proezas Físicas e Habilidades Especiais — a
   // restrição de caminhos bloqueados (bloqueioDeEstilo) filtra o resto.
@@ -178,37 +207,40 @@ export function creationSpeciesGroups(species, matches = () => true) {
     .map(([tipo, cards]) => ({ tipo, cards: cards.sort((a, b) => a.name.localeCompare(b.name, "pt-BR")) }));
 }
 
-export function allocateCreationRank(draft, style, category, key, rank) {
+export function allocateCreationRank(draft, style, category, key, rank, catalog) {
   if (!CREATION_RANK_KEYS[category]?.includes(key) || !Number.isInteger(rank) || rank < 0 || rank > 4) return false;
   const group = draft.proficiencies[category];
-  const budget=creationBudgets(style);
+  const budget=creationBudgets(style, draft.caminho, draft, catalog);
   const spent=budget.sharedProficiency ? Object.values(draft.proficiencies).reduce((sum,values)=>sum+rankSpent(values),0) : rankSpent(group);
-  if (spent-group[key]+rank > (budget.sharedProficiency || budget[category])) return false;
+  if (rank > group[key] && spent-group[key]+rank > (budget.sharedProficiency || budget[category])) return false;
   group[key] = rank;
   return true;
 }
 
 export function shouldOpenCreation(actor, options = {}, userId, currentUserId, enabled) {
-  return !!enabled && userId === currentUserId && actor?.type === "character" && actor.isOwner
-    && hasOnlyCultivatorClass(actor) && !actor.getFlag?.("Immortals-system", "creation2")?.completed
-    && !actor._stats?.compendiumSource && !actor._stats?.duplicateSource
-    && !options.fromCompendium && !options.keepId && !options.noHook;
+  return !!enabled && userId === currentUserId && canStartCreation(actor)
+    && !options.pack && !options.fromCompendium && !options.keepId && !options.noHook;
 }
 
 /** A draft actor lets the existing specialization engine evaluate choices without creating documents. */
-export function creationActor(draft, style, learned = draft.specializations) {
+export function creationActor(draft, style, learned = draft.specializations, catalog) {
   const rules = styleRules(style);
-  return { name: draft.name, type: "character", system: { details: { level: 1 }, cultivation:{rank:1,stage:1,bodyCultivation:0,soulCultivation:0,...draft.cultivation}, abilities: Object.fromEntries(ABILITY_KEYS.map(key => [key, { value: draft.abilities[key] }])),
+  const { background, species } = creationOrigins(draft, catalog);
+  const asItem = item => !item || typeof item.getFlag === "function" ? item
+    : { ...item, getFlag: (scope, key) => item.flags?.[scope]?.[key] };
+  const race = asItem(species), origin = asItem(background);
+  return { name: draft.name, type: "character", system: { details: { level: 1 }, cultivation: creationCultivation(draft, catalog), abilities: Object.fromEntries(ABILITY_KEYS.map(key => [key, { value: draft.abilities[key] }])),
     legacy2: { ...draft.proficiencies,
       ...(alternativeSavesEnabled() ? { alternativeSaves: { ...draft.proficiencies.saves }, saves: {} } : {}),
       principalEscolhido: draft.primary } },
-    itemTypes: { class: [{ name: style?.name, system: { identifier: style?.system?.identifier }, getFlag: () => rules }] }, items: [],
+    itemTypes: { class: [{ type: "class", name: style?.name, system: { identifier: style?.system?.identifier }, getFlag: () => rules }],
+      race: race ? [race] : [], background: origin ? [origin] : [] }, items: [origin, race].filter(Boolean),
     flags: { "Immortals-system": { modLendarioNomes: Object.values(draft.customizacaoNomes ?? {}) } },
     getFlag: (scope, key) => key === "especializacoes" ? learned : undefined };
 }
 
-export function evaluateCreationSpecialization(draft, style, node, learned = draft.specializations) {
-  const slots = creationSpecializationSlots(style, draft.caminho);
+export function evaluateCreationSpecialization(draft, style, node, learned = draft.specializations, catalog) {
+  const slots = creationSpecializationSlots(style, draft.caminho, creationProgression(draft, catalog)?.talents);
   const bloqueio = bloqueioDeEstilo(style, node);
   if ( bloqueio )
     return { estado: "bloqueado", pendencias: [{ texto: bloqueio }], informativos: [] };
@@ -218,16 +250,16 @@ export function evaluateCreationSpecialization(draft, style, node, learned = dra
       : `Seu Estilo concede habilidades de ${slots.grupos.map(grupo => grupo.rotulo).join(" e ")}.`;
     return { estado: "bloqueado", pendencias: [{ texto }], informativos: [] };
   }
-  return avaliarNo(creationActor(draft, style, learned), node);
+  return avaliarNo(creationActor(draft, style, learned, catalog), node);
 }
 
 /** Whether the node can be picked right now: scope, engine availability and free slots in its group. */
 export function creationPodeEscolher(draft, style, node, catalog) {
   if (!node) return false;
   if (draft.specializations.includes(node.nome)) return true;
-  const slots = creationSpecializationSlots(style, draft.caminho);
+  const slots = creationSpecializationSlots(style, draft.caminho, creationProgression(draft, catalog)?.talents);
   if (draft.specializations.length >= slots.total) return false;
-  if (evaluateCreationSpecialization(draft, style, node).estado !== "disponivel") return false;
+  if (evaluateCreationSpecialization(draft, style, node, draft.specializations, catalog).estado !== "disponivel") return false;
   return cabemNosGrupos(slots.grupos, [...draft.specializations, node.nome], catalog);
 }
 
@@ -238,7 +270,7 @@ export function toggleCreationSpecialization(draft, style, node, catalog) {
     const remaining = draft.specializations.filter(name => name !== node.nome), valid = [];
     for (const name of remaining) {
       const candidate = catalog.graph.porNome.get(name);
-      if (candidate && evaluateCreationSpecialization(draft, style, candidate, valid).estado === "disponivel") valid.push(name);
+      if (candidate && evaluateCreationSpecialization(draft, style, candidate, valid, catalog).estado === "disponivel") valid.push(name);
     }
     draft.specializations = valid;
     return true;
@@ -248,42 +280,36 @@ export function toggleCreationSpecialization(draft, style, node, catalog) {
   return true;
 }
 
-/** Atributos adicionais concedidos por uma Origem (flag viva no item race). */
-export function speciesAtributosAdicionais(species) {
-  return Number(species?.getFlag?.("Immortals-system", "atributosAdicionais")
-    ?? species?.flags?.["Immortals-system"]?.atributosAdicionais ?? 0) || 0;
-}
-
 export function validateCreation(draft, catalog, throughStep = 2) {
   const errors = [], fail = (step, message) => errors.push({ step, message });
-  const species = catalog.wuxia ? catalog.backgrounds.find(doc => doc.uuid === draft.background)
-    : catalog.species.find(doc => doc.uuid === draft.species);
+  const { background, species } = creationOrigins(draft, catalog);
   const style = catalog.styles.find(doc => doc.uuid === draft.style);
   if (catalog.wuxia) {
-    if (draft.background && species?.type !== "background") fail(0, "Escolha um Antecedente disponível.");
+    if (draft.background && background?.type !== "background") fail(0, "Escolha um Antecedente disponível ou retire a seleção.");
+    if (draft.species && species?.type !== "race") fail(0, "Escolha uma Espécie disponível ou retire a seleção.");
   } else if (!species) fail(0, "Escolha sua Origem de Poder.");
-  const orcamentoAtributos = INITIAL_ATTRIBUTE_POINTS + speciesAtributosAdicionais(species);
-  if (ABILITY_KEYS.some(key => !Number.isInteger(draft.abilities[key]) || draft.abilities[key] < 1 || draft.abilities[key] > 6)
-    || rankSpent(draft.abilities) !== orcamentoAtributos) fail(0, orcamentoAtributos === INITIAL_ATTRIBUTE_POINTS
-      ? `Distribua ${INITIAL_ATTRIBUTE_POINTS} pontos de atributo, com valores de 1 a 6.`
-      : `Distribua ${orcamentoAtributos} pontos de atributo (${INITIAL_ATTRIBUTE_POINTS} + ${orcamentoAtributos - INITIAL_ATTRIBUTE_POINTS} ${catalog.wuxia ? "do Antecedente" : "da Origem"}), com valores de 1 a 6.`);
+  const budget = creationBudgets(style, draft.caminho, draft, catalog);
+  if (ABILITY_KEYS.some(key => !Number.isInteger(draft.abilities[key]) || draft.abilities[key] < 1 || draft.abilities[key] > budget.attributeMax)
+    || rankSpent(draft.abilities) !== budget.attributes)
+    fail(0, `Distribua ${budget.attributes} pontos de atributo, com valores de 1 a ${budget.attributeMax}.`);
   if (throughStep >= 1) {
     if (catalog.wuxia && draft.style !== CULTIVATOR_UUID) fail(1, "A classe do personagem é Cultivador.");
     else if (!style) fail(1, "Confira a classe Cultivador.");
-    const budget = creationBudgets(style), allowed = creationPrimaryOptions(style);
+    const allowed = creationPrimaryOptions(style);
     if (style && !allowed.includes(draft.primary)) fail(1, "Escolha um atributo principal diferente de Constituição.");
     const caminhos = creationPathOptions(style);
     if (style && caminhos.length && !caminhos.some(caminho => caminho.id === draft.caminho))
       fail(1, `Escolha o caminho do seu Estilo: ${caminhos.map(caminho => caminho.label).join(" ou ")}.`);
-    const slots = creationSpecializationSlots(style, draft.caminho);
+    const slots = creationSpecializationSlots(style, draft.caminho, creationProgression(draft, catalog)?.talents);
     if ((styleRules(style).talentosQi ? draft.specializations.length > slots.total : draft.specializations.length !== slots.total) || new Set(draft.specializations).size !== draft.specializations.length)
-      fail(1, `Escolha ${slots.total} habilidades de Especialização.`);
+      fail(1, styleRules(style).talentosQi ? `Você pode escolher até ${slots.total} Talento(s) de Qi.`
+        : `Escolha ${slots.total} habilidades de Especialização.`);
     else if (!cabemNosGrupos(slots.grupos, draft.specializations, catalog))
       fail(1, `Distribua suas escolhas entre os grupos do Estilo: ${slots.grupos.map(grupo => `${grupo.quantidade} de ${grupo.rotulo}`).join(" e ")}.`);
     const learned = [];
     for (const name of draft.specializations) {
       const node = catalog.graph?.porNome.get(name);
-      if (!node || evaluateCreationSpecialization(draft, style, node, learned).estado !== "disponivel") fail(1, `Confira os requisitos de ${name}.`);
+      if (!node || evaluateCreationSpecialization(draft, style, node, learned, catalog).estado !== "disponivel") fail(1, `Confira os requisitos de ${name}.`);
       learned.push(name);
     }
   }
@@ -292,12 +318,14 @@ export function validateCreation(draft, catalog, throughStep = 2) {
     for (const [category, keys] of Object.entries(CREATION_RANK_KEYS)) {
       const group = draft.proficiencies[category];
       if (keys.some(key => !Number.isInteger(group?.[key]) || group[key] < 0 || group[key] > 4)
-        || Object.keys(group ?? {}).some(key => !keys.includes(key)) || (!creationBudgets(style).sharedProficiency && rankSpent(group) !== creationBudgets(style)[category]))
+        || Object.keys(group ?? {}).some(key => !keys.includes(key)) || (!budget.sharedProficiency && rankSpent(group) !== budget[category]))
         fail(2, `Distribua os pontos de ${ { saves: "Salvaguardas", armas: "Armas", skills: "Perícias" }[category] } do seu Estilo.`);
     }
-    const sharedBudget=creationBudgets(style).sharedProficiency;
+    const sharedBudget=budget.sharedProficiency;
     if(sharedBudget && Object.values(draft.proficiencies).reduce((sum,group)=>sum+rankSpent(group),0)>sharedBudget)
       fail(2,"Você pode distribuir até "+sharedBudget+" Pontos de Proficiência entre os três grupos.");
+    for (const message of creationWeaponChoiceErrors(draft, catalog, creationActor(draft, style, draft.specializations, catalog)))
+      fail(2, message);
     const customSources = new Set();
     for (const section of CUSTOMIZATION_SECTIONS) {
       const selected = draft.customization[section.id] ?? [];

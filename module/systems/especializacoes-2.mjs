@@ -63,7 +63,15 @@ const normalizeChoices=values=>[...new Set((Array.isArray(values)?values:[]).map
 export async function carregarGrafo() {
   const systemPack=game.packs?.get?.("Immortals-system.geral"),legacyPack=!systemPack?game.packs?.get?.(PACK):null;
   _qiGraphMode=!!systemPack||!legacyPack;
-  const live=await (systemPack??legacyPack)?.getDocuments?.()??[];
+  const source = systemPack ?? legacyPack;
+  let live = [];
+  if (source?.visible !== false) {
+    try { live = await source?.getDocuments?.() ?? []; }
+    catch (error) {
+      console.warn(`Immortals Legacy | Não foi possível ler os talentos de ${source.collection}.`, error);
+      _qiGraphMode = true;
+    }
+  } else _qiGraphMode = true;
   const builtins=_qiGraphMode?qiTalentCompendiumDocuments().filter(doc=>doc.type==='feat'):[];
   const identity=doc=>doc.flags?.['Immortals-system']?.talentoQi?.id??doc.name;
   const byName=new Map(builtins.map(doc=>[identity(doc),doc]));

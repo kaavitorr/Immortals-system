@@ -155,7 +155,7 @@ export default class AttributesFields {
       senses: new SensesField(),
       spell: new SchemaField({
         attack: new NumberField({ integer: true }),
-        dc: new NumberField({ integer: true }),
+        dc: new NumberField(),
         mod: new NumberField({ integer: true })
       }, { persisted: false }),
       spellcasting: new StringField({ required: true, blank: true, label: "DND5E.SpellAbility" }),

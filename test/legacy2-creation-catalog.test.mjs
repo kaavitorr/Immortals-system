@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import * as Filter from "../module/filter.mjs";
 const catalog = await import("../module/applications/actor/creation/creation-catalog-2.mjs").catch(()=>({}));
 test("creation classifies real customization feats by saved section or compendium folder",()=>{
   assert.equal(typeof catalog.creationCustomizationCategory,"function");
@@ -47,4 +49,95 @@ test("creation ignores retired categories in saved flags and legacy compendium f
   const result=await catalog.loadCreationCatalog();
   assert.deepEqual(Object.keys(result.customization),["jj-flaws"]);
   assert.deepEqual(result.customization["jj-flaws"],[]);
+});
+
+test("native backgrounds and flaws survive unrelated pack or item failures", async t => {
+  t.mock.method(console, "warn", () => {});
+  const background = { _id: "known", uuid: "Compendium.Immortals-system.geral.Item.known", type: "background", name: "Antecedente do mundo" };
+  const flaw = { _id: "flaw", uuid: "Compendium.Immortals-system.geral.Item.flaw", type: "feat", name: "Defeito do mundo", folder: "defeitos" };
+  const hiddenIndex = t.mock.fn();
+  const pack = { documentName: "Item", collection: "Immortals-system.geral",
+    folders: new Map([["defeitos", { name: "Defeitos" }]]),
+    async getIndex() { return new Map([["known", background], ["flaw", flaw], ["broken", { _id: "broken", type: "background" }]]); },
+    async getDocument(id) { if (id === "broken") throw new Error("Corrupted item"); return id === "known" ? background : flaw; },
+    async getDocuments() { throw new Error("Corrupted bulk read"); }
+  };
+  globalThis.game = { packs: new Map([[pack.collection, pack], ["bad.pack", { documentName: "Item", collection: "bad.pack",
+    async getIndex() { throw new Error("Pack offline"); } }], ["secret.pack", { documentName: "Item", visible: false,
+    getIndex: hiddenIndex }]]), items: [], settings: { get: () => ({}) } };
+  const result = await catalog.loadCreationCatalog();
+  assert.ok(result.backgrounds.includes(background));
+  assert.equal(result.backgrounds.length, 24);
+  assert.deepEqual(result.customization["jj-flaws"], [flaw]);
+  assert.equal(result.graph.porNome.size, 67);
+  assert.equal(hiddenIndex.mock.callCount(), 0);
+});
+
+test("a missing legacy alias is reported as an unavailable compendium item", async () => {
+  globalThis.fromUuid = async () => { throw new Error("Unknown compendium"); };
+  assert.equal(await catalog.resolveCreationDocument("Compendium.legacy.pack.Item.missing"), null);
+});
+
+test("nested Defeitos remain eligible while conflicting talent or species flags take precedence", () => {
+  const folders = new Map([
+    ["defects", { name: "Defeitos" }], ["three", { name: "3 Pontos", folder: "defects" }]
+  ]);
+  const flaw = { type: "feat", folder: "three" };
+  assert.equal(catalog.creationCustomizationCategory(flaw, folders), "jj-flaws");
+  assert.equal(catalog.creationCustomizationCategory({ type: "feat", folder: { name: "3 Pontos", folder: folders.get("defects") } }), "jj-flaws");
+  for (const flag of ["talentoQi", "especializacao", "speciesFeature"]) {
+    const invalid = { ...flaw, flags: { "Immortals-system": { [flag]: true, featureSection: "jj-flaws" } } };
+    assert.equal(catalog.creationCustomizationCategory(invalid, folders), null);
+  }
+});
+
+test("the catalog exposes real species and nested defects from the native pack without restoring legacy origins", async () => {
+  const native = { _id: "demon", uuid: "Compendium.Immortals-system.geral.Item.demon", type: "race", name: "Demônio" };
+  const nested = { _id: "f1", uuid: "Compendium.Immortals-system.geral.Item.f1", type: "feat", name: "Desvantagem física", folder: "three" };
+  const legacy = { _id: "old", uuid: "Compendium.jujutsu-compendium.geral-2-0.Item.old", type: "race", name: "Anomalia - Antiga" };
+  const importedOrigin = { ...legacy, uuid: "Item.origin", _stats: { compendiumSource: legacy.uuid } };
+  const customSpecies = { uuid: "Item.homebrew", type: "race", name: "Espécie do mundo" };
+  const pack = (collection, docs) => ({ collection, visible: true, documentName: "Item",
+    folders: new Map([["three", { name: "3 Pontos", folder: "defects" }], ["defects", { name: "Defeitos" }]]),
+    getIndex: async () => docs, getDocument: async id => docs.find(doc => doc._id === id), getDocuments: async () => docs });
+  globalThis.game = { packs: new Map([
+    ["Immortals-system.geral", pack("Immortals-system.geral", [native, nested])],
+    ["jujutsu-compendium.geral-2-0", pack("jujutsu-compendium.geral-2-0", [legacy])]
+  ]), items: [customSpecies, importedOrigin], settings: { get: () => ({}) } };
+  const loaded = await catalog.loadCreationCatalog();
+  assert.deepEqual(loaded.species, [native, customSpecies]);
+  assert.deepEqual(loaded.customization["jj-flaws"], [nested]);
+});
+
+const browserSource = readFileSync(new URL("../module/applications/compendium-browser.mjs", import.meta.url), "utf8");
+const browserMethod = name => browserSource.match(new RegExp(`^  static async ${name}\\([\\s\\S]+?^  }`, "m"))[0];
+
+test("the native compendium browser keeps healthy results and never requests the derived UUID from a pack", async t => {
+  t.mock.method(console, "warn", () => {});
+  const item = { _id: "f1", uuid: "Compendium.world.defeitos.Item.f1", type: "feat", name: "Defeito" };
+  const pack = (collection, getIndex) => ({ collection, visible: true, metadata: { type: "Item" }, getIndex });
+  const packs = [pack("world.broken", async () => { throw new Error("Bad index"); }),
+    pack("world.defeitos", async ({ fields }) => {
+      assert.ok(!fields.includes("uuid"));
+      return [item, { ...item, uuid: "Compendium.world.defeitos.Item.f2" }];
+    })];
+  const oldFoundry = globalThis.foundry;
+  globalThis.foundry = { utils: { getProperty: (obj, path) => path.split(".").reduce((value, key) => value?.[key], obj),
+    getType: value => Array.isArray(value) ? "Array" : "Undefined" } };
+  t.after(() => { globalThis.foundry = oldFoundry; });
+  const fetch = new Function("game", "foundry", "Filter", "CompendiumBrowserSettingsConfig",
+    `return class {${browserMethod("fetch")}}.fetch`)(
+    { packs, i18n: { lang: "pt-BR" } }, globalThis.foundry, Filter, { collateSources: () => new Set(packs.map(p => p.collection)) }
+  );
+  const result = await fetch({ metadata: { name: "Item" } }, { types: new Set(["feat"]), filters: [{ k: "uuid", o: "in", v: [item.uuid] }] });
+  assert.deepEqual(result, [item]);
+});
+
+test("the native picker rejects when its initial render fails instead of waiting forever for close", async () => {
+  const failing = class {
+    addEventListener() {}
+    async render() { throw new Error("Não foi possível renderizar o seletor"); }
+  };
+  const select = new Function("CompendiumBrowser", `return class {${browserMethod("select")}}.select`)(failing);
+  await assert.rejects(select(), /Não foi possível renderizar/);
 });

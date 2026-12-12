@@ -34,7 +34,7 @@ export function buildNpc2Context(actor, config, ruleset, npcConfig = {}) {
   data.abilities = data.abilities.map(ability => ({ ...ability,
     value: actor.system.abilities[ability.key]?.value ?? ability.value,
     sourceValue: npc2AbilityValue(actor.system.abilities[ability.key]?._source?.value ?? ability.value, actor, ability.key),
-    principal: ability.key === (archetype ? ruleset.npcPrincipal(actor) : ruleset.atributoPrincipal(actor)) }));
+    principal: ability.key === data.techniqueDC.ability }));
   delete data.atributos;
   delete data.wounds;
   const nature = npcNature(actor);

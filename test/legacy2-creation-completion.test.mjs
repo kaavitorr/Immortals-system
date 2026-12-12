@@ -178,3 +178,110 @@ test("the initial plan transfers refinement from the reserve and starts Restring
 });
 
 test('Qi talents selected at creation retain managed identity and the Qi feature section for later synchronization',async()=>{const f=fixture(),chosenStyle=structuredClone(style);chosenStyle.flags['Immortals-system'].legacy2.espIniciais=1;const {qiTalentDocument}=await import('../module/systems/qi-talents-content.mjs'),talent=qiTalentDocument('gestos-flecha-e-linha');talent.uuid='Compendium.test.Item.gestures';f.catalog.styles=[chosenStyle];f.catalog.graph.porNome.set(talent.name,{nome:talent.name,id:'gestos-flecha-e-linha',qiTalent:true,uuid:talent.uuid,categoria:'Habilidades de Qi',caminho:'Controle de Qi',requisitos:[]});f.draft.specializations=[talent.name];const plan=await completion.prepareCreationCompletion(f.actor,f.draft,f.catalog,{resolve:async uuid=>uuid===style.uuid?chosenStyle:uuid===species.uuid?species:talent,idFactory:f.idFactory});const owned=plan.create.find(d=>d.name===talent.name);assert(owned);assert.equal(owned.flags['Immortals-system'].qiTalentManaged,true);assert.equal(owned.flags['Immortals-system'].qiTalentId,'gestos-flecha-e-linha');assert.equal(owned.flags['Immortals-system'].featureSection,'jj-talents');});
+test("an imported background credits initial currency and leaves future grants unapplied", async () => {
+  const f = fixture();
+  const uuid = "Compendium.world.antecedentes.Item.origincustom0001";
+  const currencyGrant = (level, gp) => ({ type: "ItemGrant", level, configuration: { items: [], currency: { gp } } });
+  const background = { uuid, type: "background", name: "Antecedente do mundo",
+    system: { advancement: { initial: currencyGrant(0, 12), future: currencyGrant(3, 20) } } };
+  const { CULTIVATOR_UUID, cultivatorDefinition } = await import("../module/systems/wuxia-character.mjs");
+  Object.assign(f.draft, { species: null, background: uuid, style: CULTIVATOR_UUID, primary: "str" });
+  const catalog = { ...f.catalog, wuxia: true, backgrounds: [background], styles: [cultivatorDefinition()] };
+  f.actor.system.currency = { gp: 7, sp: 4 };
+  const plan = await completion.prepareCreationCompletion(f.actor, f.draft, catalog, {
+    resolve: async source => source === uuid ? background : null, idFactory: f.idFactory
+  });
+  const saved = plan.create.find(item => item.type === "background");
+  assert.equal(plan.actor["system.currency.gp"], 19);
+  assert.equal(plan.actor["system.currency.sp"], undefined);
+  assert.deepEqual(saved.system.advancement.initial.value.currency, { gp: 12 });
+  assert.equal(saved.system.advancement.future.value.currency, undefined);
+  assert.equal(plan.actor["system.details.background"], saved._id);
+  assert.equal(f.actor.system.currency.gp, 7);
+});
+
+test("starting equipment merges quantities within a grant and keeps independent advancement receipts", async () => {
+  const f = fixture();
+  const origin = structuredClone(species);
+  const potion = { uuid: "Item.potion", name: "Poção de cura", type: "consumable", system: { quantity: 1 } };
+  const grant = (quantities) => ({
+    type: "ItemGrant", level: 0, configuration: { items: quantities.map(quantity => ({ uuid: potion.uuid, quantity })) }
+  });
+  origin.system.advancement = { equipment: grant([1, 1]), supplies: grant([3]) };
+  const plan = await completion.prepareCreationCompletion(f.actor, f.draft, f.catalog, {
+    resolve: async uuid => [origin, style, potion].find(item => item.uuid === uuid), idFactory: f.idFactory
+  });
+  const race = plan.create.find(item => item.type === "race");
+  const receipts = race.system.advancement;
+  const [first] = Object.keys(receipts.equipment.value.added);
+  const [second] = Object.keys(receipts.supplies.value.added);
+  const inventory = plan.create.filter(item => item.type === "consumable");
+  assert.notEqual(first, second);
+  assert.deepEqual(inventory.map(item => [item._id, item.system.quantity]), [[first, 2], [second, 3]]);
+  for (const [item, receipt] of [[inventory[0], "equipment"], [inventory[1], "supplies"]]) {
+    assert.equal(item.flags["Immortals-system"].advancementOrigin, race._id + "." + receipt);
+    assert.deepEqual(receipts[receipt].value.added, { [item._id]: potion.uuid });
+  }
+});
+
+test("Wuxia creation preserves both a stock species and a selected background in the native batch", async () => {
+  const f = fixture();
+  const { CULTIVATOR_UUID, cultivatorDefinition } = await import("../module/systems/wuxia-character.mjs");
+  const { speciesDocuments } = await import("../module/systems/wuxia-species.mjs");
+  const { backgroundDocuments } = await import("../module/systems/wuxia-backgrounds.mjs");
+  const sources = new Map([...speciesDocuments(), ...backgroundDocuments()].map(doc => {
+    const uuid = "Compendium.Immortals-system.geral.Item." + doc._id;
+    return [uuid, { ...doc, uuid }];
+  }));
+  const demon = [...sources.values()].find(doc => doc.flags?.["Immortals-system"]?.species?.key === "demonio");
+  const background = [...sources.values()].find(doc => doc.flags?.["Immortals-system"]?.background?.key === "aprendiz-marcial");
+  const adjustment = Object.values(demon.system.advancement).find(advancement => advancement.type === "AbilityScoreImprovement");
+  adjustment.value = { type: "asi", assignments: { str: 2 } };
+  Object.assign(f.draft, { species: demon.uuid, background: background.uuid, style: CULTIVATOR_UUID });
+  const catalog = { ...f.catalog, wuxia: true, species: [demon], backgrounds: [background], styles: [cultivatorDefinition()] };
+  const plan = await completion.prepareCreationCompletion(f.actor, f.draft, catalog, {
+    resolve: async ref => sources.get(ref), idFactory: f.idFactory
+  });
+  const raceItem = plan.create.find(item => item.type === "race");
+  const backgroundItem = plan.create.find(item => item.type === "background");
+  const variations = Object.values(raceItem.system.advancement).find(advancement => advancement.type === "ItemChoice");
+  assert.equal(plan.actor["system.details.race"], raceItem._id);
+  assert.equal(plan.actor["system.details.background"], backgroundItem._id);
+  assert.equal(plan.actor["flags.Immortals-system.creation2"].species, demon.uuid);
+  assert.equal(plan.actor["flags.Immortals-system.creation2"].background, background.uuid);
+  assert.equal(plan.actor["system.attributes.hp.value"], 35);
+  assert.equal(plan.actor["system.abilities.str.value"], 6);
+  assert.equal(raceItem.system.advancement[adjustment._id].configuration.points, 2);
+  assert.deepEqual(raceItem.system.advancement[adjustment._id].value, {});
+  assert.equal(variations.configuration.choices[0].count, 1);
+  assert.deepEqual(variations.value.added, {});
+  assert.equal(plan.create.filter(item => item.type === "feat").length, 5);
+});
+
+test("a Defeito edited into a combat feature after catalog loading is rejected before writing", async () => {
+  const f = fixture();
+  const { CULTIVATOR_UUID, cultivatorDefinition } = await import("../module/systems/wuxia-character.mjs");
+  const flaw = { uuid: "Item.flaw", name: "Defeito do mundo", type: "feat",
+    flags: { "Immortals-system": { featureSection: "jj-flaws" } } };
+  Object.assign(f.draft, { species: null, style: CULTIVATOR_UUID });
+  f.draft.customization["jj-flaws"] = [flaw.uuid];
+  const catalog = { ...f.catalog, wuxia: true, species: [], backgrounds: [], styles: [cultivatorDefinition()],
+    customization: { "jj-flaws": [flaw] } };
+  const altered = structuredClone(flaw);
+  altered.flags["Immortals-system"].featureSection = "jj-combat";
+  await assert.rejects(completion.prepareCreationCompletion(f.actor, f.draft, catalog, {
+    resolve: async uuid => uuid === flaw.uuid ? altered : null, idFactory: f.idFactory
+  }), /Defeito válido/);
+  assert.deepEqual(f.actor.items, []);
+});
+
+test("completion detects an actor update made while the native choice preview was open", async () => {
+  const f = fixture();
+  f.actor._stats = { modifiedTime: 100 };
+  f.actor.performBulkUpdate = () => assert.fail("The concurrent edit must not be overwritten");
+  const options = { resolve: f.resolve, idFactory: f.idFactory, advance: async (_actor, plan) => {
+    f.actor._stats.modifiedTime = 101;
+    return plan;
+  } };
+  await assert.rejects(completion.commitCreation(f.actor, f.draft, f.catalog, options), /ficha foi alterada/);
+});

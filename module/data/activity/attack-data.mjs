@@ -67,6 +67,13 @@ export default class BaseAttackActivityData extends BaseActivityData {
     this.attack.abilities.first());
   }
 
+  /** The 2.0 attack attribute is independent of the attribute used for damage. */
+  get legacy2AttackAbility() {
+    if ( !Ruleset.isV2() || !this.actor || (this.attack.flat && this.actor.type !== "npc") ) return undefined;
+    if ( this.attack.ability === "none" ) return "none";
+    return this.actor.type === "npc" ? Ruleset.npcPrincipal(this.actor) : Ruleset.atributoPrincipal(this.actor);
+  }
+
   /* -------------------------------------------- */
 
   /** @override */
@@ -279,18 +286,11 @@ export default class BaseAttackActivityData extends BaseActivityData {
    * @returns {{ data: object, parts: string[] }}
    */
   getAttackData({ ability, ammunition, attackMode, situational, legacy2 }={}) {
-    const npc = Ruleset.isV2() && this.actor?.type === "npc";
-    const halfWeaponAttribute = Ruleset.isV2() && this.item.type === "weapon";
-    if (halfWeaponAttribute && !ability && !this.attack.ability) {
-      ability = npc ? Ruleset.npcPrincipal(this.actor) : Ruleset.atributoPrincipal(this.actor);
-    }
-    if (npc && !CONFIG.DND5E.abilities?.[ability]) {
-      const configured = this.attack.ability || this.ability;
-      ability = CONFIG.DND5E.abilities?.[configured] ? configured : Ruleset.npcPrincipal(this.actor);
-    }
-    const rollData = this.getRollData({ roll: { ability, attackMode } });
+    const v2 = Ruleset.isV2();
+    const npc = v2 && this.actor?.type === "npc";
+    const rollData = this.getRollData({ roll: { ability: this.legacy2AttackAbility ?? ability, attackMode } });
     // Imported NPC fixed bonuses remain an additional bonus in 2.0; they
-    // cannot bypass the selected attribute, weapon rank or active effects.
+    // cannot bypass the principal attribute, weapon rank or active effects.
     if ( this.attack.flat && !npc ) return CONFIG.Dice.BasicRoll.constructParts({
       toHit: this.attack.bonus, ...(Ruleset.isV2() ? { legacyAdv: Ruleset.advantagePart({...legacy2,vantagens:Number(legacy2?.vantagens??0)+Ruleset.bodyAttackAdvantages(this.actor)}) } : {})
     }, rollData);
@@ -302,9 +302,9 @@ export default class BaseAttackActivityData extends BaseActivityData {
       "rolls.attack", `rolls.attack.${this.getActionType(attackMode)}`
     ], { rules: { category: "attack", actor: this.actor, item: this.item, rollData } }) : {};
     let flanqueamento = { graus: 0, nomeAlvo: null };
-    const { parts, data } = Ruleset.isV2()
+    const { parts, data } = v2
       ? (() => {
-          // 2.0: armas usam metade do atributo (arredondada para baixo)
+          // 2.0: ataques usam metade do atributo principal (arredondada para baixo)
           // + degrau da arma; as vantagens
           // empilháveis do dialog (condições + flanqueamento) entram como
           // bônus fixo ±1 por grau.
@@ -321,7 +321,7 @@ export default class BaseAttackActivityData extends BaseActivityData {
           const attributeValue = (rollData.roll.ability && rollData.abilities)
             ? (rollData.abilities[rollData.roll.ability]?.value ?? 0) : null;
           const resultado = CONFIG.Dice.BasicRoll.constructParts({
-            mod: halfWeaponAttribute && attributeValue !== null ? Math.floor(attributeValue / 2) : attributeValue,
+            mod: attributeValue === null ? null : Math.floor(attributeValue / 2),
             legacyRank: Ruleset.rankPartArma(this.actor, this.item),
             legacyAdv: Ruleset.advantagePart(advCfg),
             bonus: this.attack.bonus,
@@ -354,7 +354,7 @@ export default class BaseAttackActivityData extends BaseActivityData {
 
   /** Native effect/rule advantage becomes an initial editable counter in 2.0. */
   getLegacy2AdvantageDefaults({ ability, attackMode } = {}) {
-    const rollData = this.getRollData({ roll: { ability, attackMode } });
+    const rollData = this.getRollData({ roll: { ability: this.legacy2AttackAbility ?? ability, attackMode } });
     const { advantage, disadvantage } = this.actor ? D20RollModificationField.combineFields(this.actor.system, [
       `abilities.${rollData.roll.ability}.attack.roll`, "rolls.attack", `rolls.attack.${this.getActionType(attackMode)}`
     ], { rules: { category: "attack", actor: this.actor, item: this.item, rollData } }) : {};
