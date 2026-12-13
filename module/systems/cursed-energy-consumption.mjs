@@ -1,6 +1,6 @@
 /**
  * cursed-energy-consumption.mjs
- * JujutsuLegacy — Branch 5.3.x
+ * Immortals-system — Branch 5.3.x
  *
  * Carregado diretamente pelo Foundry via system.json → esmodules.
  * NÃO precisa de build / Rollup. NÃO importa nada de outros módulos.
@@ -157,4 +157,4 @@ Hooks.on("dnd5e.activityConsumption", (activity, usageConfig, messageConfig, upd
   }
 });
 
-console.log("JujutsuLegacy | cursed-energy-consumption.mjs carregado ✓");
+console.log("Immortals-system | cursed-energy-consumption.mjs carregado ✓");

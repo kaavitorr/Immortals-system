@@ -1,3 +1,4 @@
+import { migrateSystemFlags } from "../systems/system-flags.mjs";
 import aggregateDamageRolls from "../dice/aggregate-damage-rolls.mjs";
 import TargetsField from "../data/chat-message/fields/targets-field.mjs";
 import ContextMenu5e from "../applications/context-menu.mjs";
@@ -33,7 +34,7 @@ export default class ChatMessage5e extends ChatMessage {
    */
   get canApplyDamage() {
     if ( this.system?.canApplyDamage === false ) return false;
-    const type = this.flags.JujutsuLegacy?.roll?.type;
+    const type = this.flags["Immortals-system"]?.roll?.type;
     if ( type && (type !== "damage") ) return false;
     return this.isRoll && this.isContentVisible && !!canvas.tokens?.controlled.length;
   }
@@ -58,8 +59,8 @@ export default class ChatMessage5e extends ChatMessage {
    * @type {boolean}
    */
   get canSelectTargets() {
-    if ( (this.type !== "attack") && !this.flags.JujutsuLegacy?.roll ) return false;
-    if ( this.flags.JujutsuLegacy?.roll && (this.flags.JujutsuLegacy.roll.type !== "attack") ) return false;
+    if ( (this.type !== "attack") && !this.flags["Immortals-system"]?.roll ) return false;
+    if ( this.flags["Immortals-system"]?.roll && (this.flags["Immortals-system"].roll.type !== "attack") ) return false;
     return this.isRoll && this.isContentVisible;
   }
 
@@ -101,9 +102,9 @@ export default class ChatMessage5e extends ChatMessage {
   /* -------------------------------------------- */
 
   /** @inheritDoc */
-  static migrateData(source) {
-    source = super.migrateData(source);
-    for ( const scope of ["dnd5e", "JujutsuLegacy"] ) {
+  static migrateData(source, options) {
+    source = super.migrateData(migrateSystemFlags(source), options);
+    for ( const scope of ["dnd5e", "Immortals-system"] ) {
       const legacy = source.flags?.[scope];
       if ( !legacy ) continue;
 

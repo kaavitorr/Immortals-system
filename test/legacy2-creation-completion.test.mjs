@@ -97,11 +97,11 @@ test("initial grants record native advancement ownership and retain nested grant
   const plan=await completion.prepareCreationCompletion(f.actor,f.draft,f.catalog,{idFactory:f.idFactory,resolve:async uuid=>[origin,combat,benefit,weapon].find(d=>d.uuid===uuid)});
   const race=plan.create.find(d=>d.type==="race"),feat=plan.create.find(d=>d.type==="feat"),gear=plan.create.find(d=>d.type==="weapon"),cls=plan.create.find(d=>d.type==="class");
   assert.deepEqual(race.system.advancement.originGrant.value.added,{[feat._id]:benefit.uuid});
-  for(const scope of ["Immortals-system","JujutsuLegacy"]){
-    assert.equal(feat.flags[scope].advancementOrigin,`${race._id}.originGrant`);
-    assert.equal(gear.flags[scope].advancementOrigin,`${feat._id}.nested`);
-    assert.equal(gear.flags[scope].advancementRoot,`${race._id}.originGrant`);
-  }
+  assert(plan.create.every(item => !item.flags.JujutsuLegacy));
+  const scope = "Immortals-system";
+  assert.equal(feat.flags[scope].advancementOrigin,`${race._id}.originGrant`);
+  assert.equal(gear.flags[scope].advancementOrigin,`${feat._id}.nested`);
+  assert.equal(gear.flags[scope].advancementRoot,`${race._id}.originGrant`);
   assert.equal(plan.actor["system.details.originalClass"],cls._id);
   assert.equal(gear.system.activities.attack.type,"attack");assert.equal(gear.effects.length,1);
   assert.equal(plan.create.length,4);

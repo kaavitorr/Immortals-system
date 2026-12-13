@@ -42,7 +42,7 @@ import { reducaoCustoSeisOlhos } from "../../../systems/seis-olhos.mjs";
 
 function _paPayer(actor) {
   const flags = actor?.flags ?? {};
-  const summon = flags.JujutsuLegacy?.summon ?? flags["Immortals-system"]?.summon;
+  const summon = flags["Immortals-system"]?.summon;
   if ( !summon?.origin || summon.consumeSummoner !== true ) return actor;
   let doc = null;
   try { doc = fromUuidSync(summon.origin); } catch { doc = null; }

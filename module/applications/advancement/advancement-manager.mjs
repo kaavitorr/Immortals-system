@@ -1,5 +1,5 @@
 import {isCultivator,cultivatorProgression} from "../../systems/cultivator-rules.mjs";
-import {advancementCompletionError,advancementCleanupLevel} from "../../systems/advancement-grants.mjs";
+import {advancementCompletionError,advancementCleanupLevel,grantSourceId} from "../../systems/advancement-grants.mjs";
 import Advancement from "../../documents/advancement/advancement.mjs";
 import { log } from "../../utils.mjs";
 import Application5e from "../api/application.mjs";
@@ -76,6 +76,9 @@ export default class AdvancementManager extends Application5e {
    * @type {boolean}
    */
   #advancing = false;
+
+  /** Keep navigation exclusive until the next interactive step is ready. */
+  #processing = false;
 
   /* -------------------------------------------- */
 
@@ -560,7 +563,7 @@ export default class AdvancementManager extends Application5e {
     }
 
     if ( this.step?.flow instanceof dnd5e.applications.advancement.AdvancementFlowV2 ) {
-      this.#preEmbeddedItems = Array.from(this.clone.items);
+      this.#preEmbeddedItems ??= Array.from(this.clone.items);
       const flow = this.step.flow;
       if ( flow.retainedData && !this.step.error ) await flow.advancement.restore(flow.level, flow.retainedData);
       else await flow.advancement.apply(flow.level, {}, { initial: true });
@@ -640,9 +643,19 @@ export default class AdvancementManager extends Application5e {
    * @param {HTMLElement} target  Button that was clicked.
    */
   static async #process(event, target) {
+    if ( this.#processing || this.#advancing || !this.step ) return;
+    this.#processing = true;
     target.disabled = true;
-    this.element.querySelector(".error")?.classList.remove("error");
     try {
+      this.element.querySelector(".error")?.classList.remove("error");
+      const flow = this.step.flow;
+      // A failed render can leave the previous buttons attached to a step without a form.
+      // Remount the current step without submitting, skipping it or touching the real actor.
+      if ( !this.step.automatic && (flow instanceof dnd5e.applications.advancement.AdvancementFlowV2)
+        && (flow.options?.tag === "form") && !flow.form?.isConnected ) {
+        await this.render(true);
+        return;
+      }
       switch ( target.dataset.action ) {
         case "restart":
           if ( this.previousStep ) await this.#restart(event);
@@ -661,6 +674,7 @@ export default class AdvancementManager extends Application5e {
           break;
       }
     } finally {
+      this.#processing = false;
       target.disabled = false;
     }
   }
@@ -687,7 +701,8 @@ export default class AdvancementManager extends Application5e {
         // Apply changes based on step type
         if ( (type === "delete") && this.step.item ) {
           if ( this.step.flow?.retainedData?.retainedItems ) {
-            this.step.flow.retainedData.retainedItems[this.step.item.flags.JujutsuLegacy?.sourceId] = this.step.item.toObject();
+            const uuid = grantSourceId(this.step.item) ?? this.step.item.uuid;
+            if ( uuid ) this.step.flow.retainedData.retainedItems[uuid] = this.step.item.toObject();
           }
           this.clone.items.delete(this.step.item.id);
         } else if ( (type === "delete") && this.step.advancement ) {
@@ -846,8 +861,8 @@ export default class AdvancementManager extends Application5e {
     }
 
     if ( !render ) return;
-    if ( this.step ) this.render(true, { direction: "backward" });
-    else this.close({ skipConfirmation: true });
+    if ( this.step ) await this.render(true, { direction: "backward" });
+    else await this.close({ skipConfirmation: true });
   }
 
   /* -------------------------------------------- */
@@ -885,7 +900,7 @@ export default class AdvancementManager extends Application5e {
     while ( this.steps.slice(0, this.#stepIndex).some(s => !s.automatic) ) {
       await this.#backward(event, {render: false});
     }
-    this.render(true);
+    await this.render(true);
   }
 
   /* -------------------------------------------- */

@@ -2,10 +2,44 @@
   <header class="jj2-page-heading iw-tab-heading jj2-features-heading">
     <h2>{{#with jj2.tabImages.features as |image|}}<img class="iw-tab-heading-art" src="{{image}}" alt="" aria-hidden="true" width="28" height="28" draggable="false">{{else}}{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="tree" }}{{/with}}Características</h2>
     <div class="iw-features-actions">
-      <button type="button" class="iw-features-map {{#if owner}}always-interactive{{/if}}" data-action="jj2SkillTree" {{ disabled (not owner) }}>{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="tree" }}Mapa de Características</button>
+      <button type="button" class="iw-features-map {{#if owner}}always-interactive{{/if}}" data-action="jj2SkillTree" aria-label="Abrir mapa de características" {{ disabled (not owner) }}>{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="tree" }}Abrir mapa</button>
       {{#if owner}}<button type="button" class="iw-features-add always-interactive" data-action="addDocument" aria-label="Adicionar característica">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="add" }}Adicionar</button>{{/if}}
     </div>
   </header>
-  {{> "systems/Immortals-system/templates/actors/parts/practice-evolution.hbs" }}
+  {{!-- Put pending decisions first. Otherwise open the page on the searchable list. --}}
+  {{#if practiceEvolution.pendingCount}}
+    {{> "systems/Immortals-system/templates/actors/parts/practice-evolution.hbs" }}
+  {{/if}}
   {{> "systems/Immortals-system/templates/inventory/inventory.hbs" iwFeatures=true }}
+  {{#unless practiceEvolution.pendingCount}}
+    {{> "systems/Immortals-system/templates/actors/parts/practice-evolution.hbs" }}
+  {{/unless}}
+  {{#if iwProfile}}
+  <section class="iw-character-profile" aria-label="Perfil do personagem">
+    <h3>{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="cha" }}Dados físicos</h3>
+    <div class="iw-profile-fields">
+      {{#each iwProfile.fields}}
+      <label>
+        <span>{{ label }}</span>
+        {{#if @root.editable}}
+        <input type="text" name="{{ name }}" value="{{ source }}">
+        {{else}}
+        <span>{{#if value}}{{ value }}{{else}}—{{/if}}</span>
+        {{/if}}
+      </label>
+      {{/each}}
+    </div>
+    <h3>{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="biography" }}Biografia</h3>
+    <div class="iw-profile-story" data-target="system.details.biography.value">
+      {{#if editable}}
+      <prose-mirror name="system.details.biography.value" value="{{ source.details.biography.value }}"
+                    document-uuid="{{ actor.uuid }}" aria-label="Biografia" compact></prose-mirror>
+      {{else if iwProfile.story}}
+      <div class="editor-content">{{{ iwProfile.story }}}</div>
+      {{else}}
+      <p>Use o modo de edição para escrever a história do personagem.</p>
+      {{/if}}
+    </div>
+  </section>
+  {{/if}}
 </section>

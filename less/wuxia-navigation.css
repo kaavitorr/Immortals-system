@@ -1,0 +1,194 @@
+/* Keep the current page and its destinations within reach while only the tab scrolls. */
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-content .tab-body > .iw-sheet-nav {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 9px;
+  padding: 0 0 6px;
+  border: 0;
+  border-bottom: 1px solid var(--iw-faint);
+  font: 13px/1.35 "Segoe UI", Arial, sans-serif;
+  color: var(--iw-text);
+}
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-content .tab-body .iw-sheet-nav :is(button,select) {
+  margin: 0;
+  width: auto;
+  min-width: 0;
+  height: 31px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font: inherit;
+  background-color: transparent;
+  color: var(--iw-text);
+  white-space: nowrap;
+  box-shadow: none;
+  cursor: pointer;
+}
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-content .tab-body .iw-sheet-nav select.iw-page-picker {
+  field-sizing: content;
+  max-width: 53%;
+  padding-inline: 9px 5px;
+  font-weight: 600;
+  color: var(--iw-color-bronze-light);
+  background-color: var(--iw-color-metal-surface);
+  border-color: var(--iw-color-bronze-shadow);
+}
+.iw-wuxia .iw-sheet-nav :is(option,optgroup) {
+  color: var(--iw-text);
+  background: var(--iw-deep);
+  font: 14px/1.4 "Segoe UI",Arial,sans-serif;
+}
+.iw-wuxia .iw-sheet-nav optgroup { font-weight: 600; color: var(--iw-jade); }
+.iw-wuxia .iw-section-jumps:not([hidden]) {
+  display: flex;
+  flex: 1;
+  justify-content: flex-start;
+  align-items: center;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+.iw-wuxia .iw-section-links { display: flex; gap: 1px; width: max-content; flex: none; }
+.iw-wuxia .iw-section-jumps.is-compact .iw-section-links { position: absolute; visibility: hidden; }
+.iw-wuxia .iw-section-jumps:not(.is-compact) .iw-section-picker { display: none; }
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-content .tab-body .iw-sheet-nav button.iw-return-top {
+  flex: 0 0 29px;
+  margin-left: auto;
+  color: var(--iw-jade);
+  font-size: 19px;
+}
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-content .tab-body .iw-sheet-nav :is(button,select):hover,
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .jj2-tabs-nav > button.item:not(.active):hover {
+  color: var(--iw-color-highlight);
+  background-color: var(--iw-color-hover);
+  border-color: var(--iw-color-line-strong);
+}
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-content :is(.iw-sheet-nav,.jj2-tabs-nav) :focus-visible {
+  outline: 2px solid var(--iw-jade);
+  outline-offset: -2px;
+}
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura.iw-large-text .window-content .tab-body > .iw-sheet-nav {
+  font-size: 15px;
+}
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-header .iw-fold-header {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 7px;
+  margin-left: auto;
+  padding: 4px 8px;
+  min-height: 27px;
+  width: auto;
+  border: 1px solid var(--iw-line);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--iw-text);
+  font: 12px/1.4 "Segoe UI",sans-serif;
+}
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-header .iw-fold-header::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: translateY(2px) rotate(-45deg);
+}
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-header .iw-fold-header[aria-expanded=false]::before {
+  transform: translateY(-2px) rotate(135deg);
+}
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-header .iw-fold-header + .iw-comfort-toggle { margin-left: 0; }
+.dnd5e2.sheet.actor:not(.jj2-ruptura) :is(.iw-fold-header,.iw-sheet-nav),
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura:is(.minimized,.minimizing) .iw-fold-header,
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura.iw-header-folded .window-content > .jj2-hero { display: none; }
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-header :is(.iw-fold-header,.iw-comfort-toggle):hover {
+  background: var(--iw-color-hover);
+  color: var(--iw-color-highlight);
+}
+
+/* Make the six ability names and the values beneath them legible at the default NPC width too. */
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .main-content > .jj2-attributes {
+  container: iw-stats / inline-size;
+  column-gap: 3px;
+}
+.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .window-content .main-content .jj2-attributes .jj2-ability-label {
+  font-weight: 500;
+  font-size: 12px;
+}
+.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-large-text .window-content .main-content .jj2-attributes .jj2-ability-label { font-size: 14px; }
+@container iw-stats (max-width: 510px) {
+  .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .window-content .main-content .jj2-attributes .jj2-ability-label {
+    left: -3px;
+    width: calc(100% + 6px);
+    font-size: clamp(10.5px, 2.6cqi, 12px);
+  }
+  .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-large-text .window-content .main-content .jj2-attributes .jj2-ability-label {
+    font-size: clamp(12px, 2.8cqi, 14px);
+    overflow-wrap: normal;
+    hyphens: auto;
+  }
+}
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-content .jj2-summary .jj2-identity-grid :is(.name-stacked,.jj2-origin-content,.jj2-identity-style > div) > .iw-origin-kind {
+  color: var(--iw-color-bronze-light);
+  font: 12px/1.3 "Segoe UI",Arial,sans-serif;
+}
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-content .jj2-sidebar .jj2-shortcut > span {
+  white-space: normal;
+  line-height: 1.25;
+}
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-content .jj2-header-emblems .jj2-resource-sigil > .jj2-resource-values {
+  min-width: 0;
+  max-width: 100%;
+}
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-content .jj2-hero .jj2-header-emblems .jj2-action-restore {
+  white-space: nowrap;
+  font-size: var(--iw-emblem-caption-size);
+}
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-content .tab-body > .tab[data-tab=specialTraits] > fieldset.card {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 12px 16px 16px;
+  min-width: 0;
+  border: 1px solid var(--iw-line);
+  background: var(--iw-color-panel);
+  color: var(--iw-text);
+}
+.iw-wuxia.jj2-ruptura .tab[data-tab=specialTraits] > fieldset.card > legend {
+  padding-inline: 6px;
+  color: var(--iw-color-bronze-light);
+  font: 600 15px/1.4 "Segoe UI",Arial,sans-serif;
+}
+.iw-wuxia.jj2-ruptura .tab[data-tab=specialTraits] fieldset.card .hint { color: var(--iw-color-muted); }
+
+/* A narrow column already scales the badge art down. Reclaim the unused space above and below it. */
+@container iw-sheet (max-width: 790px) {
+  .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .window-content {
+    padding-block: 8px;
+    gap: 8px;
+  }
+  .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .window-content .sheet-body .main-content {
+    --iw-row-gap: 6px;
+    --iw-attributes-height: 122px;
+    grid-template-rows: var(--iw-attributes-height) minmax(0,1fr);
+  }
+  .dnd5e2.sheet.actor.npc.iw-wuxia.jj2-ruptura .window-content .sheet-body .main-content { --iw-attributes-height: 96px; }
+  .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .window-content .sheet-body .main-content {
+    & > .jj2-attributes { padding-block: 5px; grid-template-rows: 82px 24px; }
+    & > .jj2-npc-attributes { grid-template-rows: 82px; }
+    .jj2-ability { height: 82px; }
+    .jj2-ability::before, .jj2-ability::after, .jj2-ability > .jj2-ability-heading { height: 62px; width: 62px; }
+    .jj2-ability > :is(strong,input) { top: 31px; font-size: 23px; }
+    .jj2-ability-stepper { height: 58px; top: 2px; }
+    .jj2-ability-label { top: 62px; height: 20px; }
+    .tab-body > .iw-sheet-nav { padding-bottom: 4px; margin-bottom: 5px; }
+  }
+}
+
+@container iw-sheet (max-width: 710px) {
+  .dnd5e2.sheet.actor.npc.iw-wuxia.jj2-ruptura .jj2-header-emblems .jj2-action-dial { width: 72px; height: 72px; }
+}

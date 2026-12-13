@@ -298,7 +298,7 @@ export async function createNpcFromPatch(patch) {
   try {
     actor = await Actor.implementation.create(_buildActorData(patch));
   } catch(err) {
-    console.error("JujutsuLegacy | Erro ao criar NPC gerado:", err);
+    console.error("Immortals-system | Erro ao criar NPC gerado:", err);
     ui.notifications.error("Falha ao criar o NPC gerado (veja o console).");
     return null;
   }
@@ -309,10 +309,10 @@ export async function createNpcFromPatch(patch) {
       await actor.createEmbeddedDocuments("Item", items);
     } catch(err) {
       // Fallback robusto: cria item a item para que um item ruim não derrube os demais
-      console.warn("JujutsuLegacy | Lote de itens do NPC falhou; criando individualmente.", err);
+      console.warn("Immortals-system | Lote de itens do NPC falhou; criando individualmente.", err);
       for ( const it of items ) {
         try { await actor.createEmbeddedDocuments("Item", [it]); }
-        catch(e) { console.error(`JujutsuLegacy | Característica "${it.name}" falhou e foi ignorada:`, e); }
+        catch(e) { console.error(`Immortals-system | Característica "${it.name}" falhou e foi ignorada:`, e); }
       }
     }
   }
@@ -514,7 +514,7 @@ export async function createNpc2({ nome, taxonomia, arquetipo, nd, categoria = "
       items
     });
   } catch ( err ) {
-    console.error("JujutsuLegacy 2.0 | Erro ao criar NPC:", err);
+    console.error("Immortals-system 2.0 | Erro ao criar NPC:", err);
     ui.notifications.error("Falha ao criar o NPC 2.0 (veja o console).");
     return null;
   }

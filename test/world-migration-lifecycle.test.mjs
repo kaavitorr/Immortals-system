@@ -1,3 +1,4 @@
+import {systemFlags} from "../module/systems/system-flags.mjs";
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
@@ -5,14 +6,14 @@ const manifest=JSON.parse(await readFile(new URL("../system.json",import.meta.ur
 const startupSource=await readFile(new URL("../dnd5e.mjs",import.meta.url),"utf8");
 const startup=startupSource.match(/^async function _handleMigration\(\) \{[\s\S]*?^\}/m)?.[0];
 assert(startup,"native startup migration handler exists");
-const runStartup=new Function("game","dnd5e","foundry","migrations","ui","return ("+startup+")();");
+const runStartup=new Function("systemFlags","game","dnd5e","foundry","migrations","ui","return ("+startup+")();");
 const newer=(left,right)=>String(left??"0").localeCompare(String(right??"0"),"en",{numeric:true})>0;
 function setup({checkpoint=manifest.version,documents=1,isGM=true,system=manifest}={}) {
  const saved=new Map([["systemMigrationVersion",checkpoint],["firstRun",false]]),calls=[];
  const game={user:{isGM},system:structuredClone(system),world:{flags:{}},actors:{size:documents},scenes:{size:0},items:{size:0},settings:{set:async(scope,key,value)=>{assert.equal(scope,"Immortals-system");saved.set(key,value);calls.push(["save",key,value]);}}};
  const dnd5e={settings:new Proxy({},{get:(_target,key)=>saved.get(key)})},foundry={utils:{isNewerVersion:newer}},ui={notifications:{error:()=>calls.push(["warning"])}};
  const migrations={reparentCompendiums:()=>calls.push(["folders"]),migrateWorld:async()=>{calls.push(["migrate"]);await game.settings.set("Immortals-system","systemMigrationVersion",game.system.version);}};
- return {game,saved,calls,run:()=>runStartup(game,dnd5e,foundry,migrations,ui),count:()=>calls.filter(c=>c[0]==="migrate").length};
+ return {game,saved,calls,run:()=>runStartup(systemFlags,game,dnd5e,foundry,migrations,ui),count:()=>calls.filter(c=>c[0]==="migrate").length};
 }
 test("entering an already migrated Immortals world does not run the legacy migration again",async()=>{
  const f=setup();await f.run();await f.run();assert.equal(f.count(),0);assert.deepEqual(f.calls,[]);

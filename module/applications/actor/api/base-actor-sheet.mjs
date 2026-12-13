@@ -368,13 +368,13 @@ export default class BaseActorSheet extends PrimarySheetMixin(
       classes: Object.values(this.document.classes)
         .map(cls => ({ value: cls.id, label: cls.name }))
         .sort((lhs, rhs) => lhs.label.localeCompare(rhs.label, game.i18n.lang)),
-      data: source.flags?.JujutsuLegacy ?? {},   // characterFlags vivem em JujutsuLegacy (mesmo escopo do write, linha ~372)
+      data: source.flags?.["Immortals-system"] ?? {},
       disabled: this._mode === this.constructor.MODES.PLAY
     };
 
     // Character Flags
     for ( const [key, config] of Object.entries(CONFIG.DND5E.characterFlags) ) {
-      const flag = { ...config, name: `flags.JujutsuLegacy.${key}`, value: foundry.utils.getProperty(flags.data, key) };
+      const flag = { ...config, name: `flags.Immortals-system.${key}`, value: foundry.utils.getProperty(flags.data, key) };
       const fieldOptions = { label: config.name, hint: config.hint };
       if ( config.type === Boolean ) {
         flag.field = new BooleanField(fieldOptions);
@@ -862,7 +862,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
       : _loc("DND5E.AbbreviationDC") : null;
 
     // Linked Uses
-    const cachedFor = fromUuidSync(item.flags.JujutsuLegacy?.cachedFor, { relative: item.parent, strict: false });
+    const cachedFor = fromUuidSync(item.flags["Immortals-system"]?.cachedFor, { relative: item.parent, strict: false });
     if ( cachedFor ) {
       const targetItemUses = cachedFor.consumption?.targets.find(t => t.type === "itemUses");
       ctx.linkedUses = cachedFor.consumption?.targets.find(t => t.type === "activityUses")
@@ -1179,7 +1179,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
       input.addEventListener("change", event => {
         event.stopImmediatePropagation();
         const [root, ...path] = String(input.dataset.flagPath).split(".");
-        this.actor.setFlag(root, path.join("."), input.checked);
+        if ( root === "Immortals-system" && path.length ) this.actor.setFlag(root, path.join("."), input.checked);
       });
     });
 
@@ -1621,16 +1621,16 @@ export default class BaseActorSheet extends PrimarySheetMixin(
       });
     }
 
-    // Remove any flags that are false-ish (characterFlags no escopo JujutsuLegacy)
-    for ( const [key, value] of Object.entries(submitData.flags?.JujutsuLegacy ?? {}) ) {
-      if ( value ) continue;
+    // Remove any flags that are false-ish
+    for ( const [key, value] of Object.entries(submitData.flags?.["Immortals-system"] ?? {}) ) {
+      if ( value || !Object.hasOwn(CONFIG.DND5E.characterFlags, key) ) continue;
 
-      // Keep the flag for synthetic actor overrides (leitura direta: JujutsuLegacy não é escopo registrado)
-      if ( this.actor.isToken && this.actor.parent.baseActor.flags?.JujutsuLegacy?.[key] ) continue;
+      // Keep the flag for synthetic actor overrides
+      if ( this.actor.isToken && this.actor.parent.baseActor.flags?.["Immortals-system"]?.[key] ) continue;
 
-      delete submitData.flags.JujutsuLegacy[key];
-      if ( foundry.utils.hasProperty(this.document._source, `flags.JujutsuLegacy.${key}`) ) {
-        submitData.flags.JujutsuLegacy[key] = _del;
+      delete submitData.flags["Immortals-system"][key];
+      if ( foundry.utils.hasProperty(this.document._source, `flags.Immortals-system.${key}`) ) {
+        submitData.flags["Immortals-system"][key] = _del;
       }
     }
 

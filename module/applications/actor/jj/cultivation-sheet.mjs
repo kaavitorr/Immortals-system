@@ -41,6 +41,7 @@ export function prepareCultivationContext(context, options) {
     const rankAdvance = cultivationAdvanceState(this.actor, "breakthrough");
     const toxinBlocked = cultivationBlocked(this.actor);
     const btCost = rankAdvance.cost;
+    const combatCost = cultivationAdvanceState(this.actor, "combat").cost;
 
     // Pontos de Qi (pra barra da aba — mesmo recurso da sidebar)
     const energy = this.actor.system.energy ?? {};
@@ -65,7 +66,10 @@ export function prepareCultivationContext(context, options) {
       name: rankInfo(rank).name,
       essence, essMax: essGoal,
       essGoalIsNext: atStageMax && !atRankMax,
-      essencePct: essGoal > 0 ? clamp(Math.round((essence / essGoal) * 100), 0, 100) : 0,
+      // A rounded 100% must never appear before the requirement is met.
+      essencePct: essGoal > 0 ? clamp(Math.round((essence / essGoal) * 100), 0, essFull ? 100 : 99) : 0,
+      essenceRemaining: Math.max(0, essGoal - essence),
+      pointsRemaining: Math.max(0, (atStageMax ? btCost : stageAdvance.cost) - pt),
       essFull, pt,
       dailyEssenceCap,
       crystal: {equipped:crystalProjection.crystals.length>0, active:crystalProjection.crystals.some(c=>c.eligible),
@@ -91,7 +95,7 @@ export function prepareCultivationContext(context, options) {
       breakthroughAfford: pt >= btCost,
       breakthroughCD: rankAdvance.cd,
       canEditNarrative: this.isEditable && this.actor.isOwner && !!game.user?.isGM,
-      combatAdvanceEligible: !toxinBlocked && essFull && !atStageMax && pt >= cultivationAdvanceState(this.actor, "combat").cost,
+      combatCost, combatAdvanceEligible: !toxinBlocked && essFull && !atStageMax && pt >= combatCost,
       persistentInjuries: Math.max(0,Number(c.persistentInjuries)||0),
       foundation: Number(c.foundation?.rank)===rank ? c.foundation : {rank,encounters:0,years:0},
       foundationDiscount: RUPTURA_CD-cultivationDifficulty(c),
@@ -164,10 +168,13 @@ export function prepareCultivationContext(context, options) {
       { key: "soul", tab: "alma", label: "Alma", title: "Caminho da Alma", article: "da Alma", pillName: "Pílulas da Nutrição da Alma", ladderTitle: "Revoluções da Alma" }
     ].map(path => {
       const level = context[path.key + "Level"];
+      const next = context[path.key + "Next"];
+      const pills = context[path.key + "Pills"];
+      const stock = next ? pills.find(pill => pill.level === next.req.pillLevel)?.count ?? 0 : 0;
       return {
         ...path, level, image: context[path.key + "Image"],
-        current: context[path.key + "Current"], next: context[path.key + "Next"],
-        nodes: context[path.key + "Path"], pills: context[path.key + "Pills"],
+        current: context[path.key + "Current"], next,
+        nodes: context[path.key + "Path"], pills, stock,
         pendingAttribute: context[path.key + "PendingAttribute"],
         markers: Array.from({ length: 10 }, (_, i) => ({ n: i + 1, filled: i < level }))
       };

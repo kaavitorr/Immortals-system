@@ -1,3 +1,4 @@
+import { systemFlags, migrateSystemFlags } from "../module/systems/system-flags.mjs";
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFile, readdir} from 'node:fs/promises';
@@ -48,19 +49,41 @@ Object.defineProperty(Array.prototype, 'findSplice', {configurable: true, value(
 
 class ApplicationBoundary {
   constructor(options = {}) { this.options = options; this.element = {querySelector: () => null}; }
-  async render() { this.rendered = true; return this; }
+  async render() {
+    this.rendered = true;
+    if (this.step?.flow) this.step.flow.form = {isConnected: true};
+    return this;
+  }
   async close(options = {}) { this.rendered = false; this._onClose(options); }
   _onClose() {}
 }
 class FlowBoundary extends ApplicationBoundary {
-  constructor({document, level}) { super(); this.advancement = document; this.item = document.item; this.level = level; }
+  constructor({document, level}) { super({tag: 'form'}); this.advancement = document; this.item = document.item; this.level = level; }
   getAutomaticApplicationValue() { return this.advancement.automaticApplicationValue(this.level); }
-  async submit() { await this.advancement.apply(this.level, this.selection ?? {}); }
+  async submit() {
+    assert(this.form?.isConnected, 'cannot submit a missing advancement form');
+    await this.advancement.apply(this.level, this.selection ?? {});
+  }
   async retainData(data) { this.retainedData = data; }
 }
 globalThis.Application = class {};
 globalThis.dnd5e = {applications: {advancement: {AdvancementFlowV2: FlowBoundary}}};
+function getFlag(namespace, key) {
+  if (namespace !== scope) throw new Error('Flag scope "' + namespace + '" is not valid or not currently active');
+  return this.flags?.[namespace]?.[key];
+}
 let serial = 0;
+const strip = source => source.replace(/^import .*;\r?\n/gm, '');
+// Run the actual createItemData implementation with Foundry-like documents and strict scope validation.
+const baseSource = strip(await readFile(new URL('../module/documents/advancement/advancement.mjs', import.meta.url), 'utf8'));
+const NativeAdvancement = new Function('systemFlags', 'migrateSystemFlags', 'PseudoDocumentMixin', 'BaseAdvancementData', 'game', 'foundry', 'fromUuid',
+  baseSource.replace('export default class', 'return class'))(systemFlags, migrateSystemFlags, Base => Base, class {},
+  {items: {fromCompendium: item => ({_stats: {compendiumSource: item.uuid}})}},
+  {utils: {randomID: () => 'awarded-' + (++serial)}}, async uuid => {
+    const source = documents.get(uuid);
+    if (!source) return null;
+    return {uuid, clone: patch => ({toObject: () => merge(copy(source), patch)})};
+  });
 class AdvancementBoundary {
   static metadata = {};
   static ERROR = class extends Error {};
@@ -73,30 +96,19 @@ class AdvancementBoundary {
   get appliesToClass() { return true; }
   updateSource(patch) { merge(this.data, patch); }
   toObject() { return copy(this.data); }
-  async createItemData(uuid) {
-    const source = documents.get(uuid);
-    if (!source) return null;
-    const data = copy(source);
-    data._id = 'awarded-' + (++serial);
-    data.flags ??= {};
-    for (const key of [scope, 'JujutsuLegacy']) Object.assign(data.flags[key] ??= {}, {
-      sourceId: uuid, advancementOrigin: this.item.id + '.' + this.id, advancementRoot: this.item.id + '.' + this.id
-    });
-    return data;
-  }
+  createItemData(uuid, id) { return NativeAdvancement.prototype.createItemData.call(this, uuid, id); }
 }
-const strip = source => source.replace(/^import .*;\r?\n/gm, '');
 const grantSource = strip(await readFile(new URL('../module/documents/advancement/item-grant.mjs', import.meta.url), 'utf8'));
 const NativeGrant = new Function('Advancement', 'ItemGrantConfig', 'ItemGrantFlow', 'ItemGrantConfigurationData', '_del', ...Object.keys(grants),
   grantSource.replace('export default class', 'return class'))(AdvancementBoundary, {}, FlowBoundary, {}, deleted, ...Object.values(grants));
 const choiceSource = strip(await readFile(new URL('../module/documents/advancement/item-choice.mjs', import.meta.url), 'utf8'));
 const NativeChoice = new Function('ItemGrantAdvancement', 'ItemChoiceConfig', 'ItemChoiceFlow', 'ItemChoiceConfigurationData', 'ItemChoiceValueData',
-  'Ruleset', 'speciesTalentAllowed', 'revalidateSpeciesTalentGrants', '_del', choiceSource.replace('export default class', 'return class'))
-  (NativeGrant, {}, FlowBoundary, {}, {}, Ruleset, () => true, async () => {}, deleted);
+  'Ruleset', 'speciesTalentAllowed', 'revalidateSpeciesTalentGrants', '_del', 'grantSourceId', choiceSource.replace('export default class', 'return class'))
+  (NativeGrant, {}, FlowBoundary, {}, {}, Ruleset, () => true, async () => {}, deleted, grants.grantSourceId);
 const managerSource = strip(await readFile(new URL('../module/applications/advancement/advancement-manager.mjs', import.meta.url), 'utf8'));
-const NativeManager = new Function('Advancement', 'Application5e', 'log', 'advancementCompletionError', 'advancementCleanupLevel', 'isCultivator', 'cultivatorProgression',
+const NativeManager = new Function('Advancement', 'Application5e', 'log', 'advancementCompletionError', 'advancementCleanupLevel', 'isCultivator', 'cultivatorProgression', 'grantSourceId',
   managerSource.replace('export default class AdvancementManager', 'class AdvancementManager') + '\nreturn AdvancementManager;')
-  (AdvancementBoundary, ApplicationBoundary, () => {}, grants.advancementCompletionError, grants.advancementCleanupLevel, isCultivator, cultivatorProgression);
+  (AdvancementBoundary, ApplicationBoundary, () => {}, grants.advancementCompletionError, grants.advancementCleanupLevel, isCultivator, cultivatorProgression, grants.grantSourceId);
 
 class Items extends Map {
   [Symbol.iterator]() { return this.values(); }
@@ -113,7 +125,7 @@ class ActorBoundary {
     this.system = this.data.system;
     this.items = new Items(); this.items.actor = this;
     for (const source of this.data.items) {
-      const item = {id: source._id, type: source.type, name: source.name, flags: source.flags, system: source.system,
+      const item = {getFlag, id: source._id, type: source.type, name: source.name, flags: source.flags, system: source.system,
         actor: this, toObject: () => copy(source), advancement: {byId: {}, byLevel: {}},
         updateSource: patch => { merge(source, patch); this.reset(); }};
       for (const data of Object.values(source.system?.advancement ?? {})) {
@@ -313,4 +325,126 @@ test('an initial item choice rejects an item outside its explicit pool', async (
   assert.equal(actor.writes, 0);
   assert(!manager.clone.items.map(item => item.flags?.[scope]?.sourceId).includes(weapon));
   await manager.close({skipConfirmation: true});
+});
+
+test('native grants inherit current or historical roots without querying an inactive scope', async () => {
+  const uuid = [...documents.keys()][0], before = copy(documents.get(uuid));
+  for (const [flags, root] of [
+    [undefined, 'parent.grant'],
+    [{JujutsuLegacy: {advancementRoot: 'legacy.first'}}, 'legacy.first'],
+    [{[scope]: {advancementRoot: 'current.first'}, JujutsuLegacy: {advancementRoot: 'stale.first'}}, 'current.first']
+  ]) {
+    const parent = {id: 'parent', getFlag, flags};
+    const data = await NativeAdvancement.prototype.createItemData.call({item: parent, id: 'grant'}, uuid, 'child');
+    const nested = await NativeAdvancement.prototype.createItemData.call(
+      {item: {id: data._id, flags: data.flags, getFlag}, id: 'nested'}, uuid);
+    assert.equal(data._id, 'child');
+    assert.equal(data.flags.JujutsuLegacy, undefined);
+    assert.equal(nested.flags.JujutsuLegacy, undefined);
+    assert.equal(data.flags[scope].sourceId, uuid);
+    assert.equal(data.flags[scope].advancementOrigin, 'parent.grant');
+    assert.equal(nested.flags[scope].advancementOrigin, 'child.nested');
+    assert.equal(nested.flags[scope].advancementRoot, root);
+  }
+  assert.deepEqual(documents.get(uuid), before);
+});
+
+test('restoring an item choice works with current-only and legacy-only grant receipts', async () => {
+  const uuid = [...documents.keys()][0];
+  for (const flags of [{[scope]: {sourceId: uuid}}, {JujutsuLegacy: {sourceId: uuid}}, undefined]) {
+    const actor = fixture('ator');
+    const choice = new NativeChoice(actor, actor.items.get('owned-background'), {
+      _id: 'choice', configuration: {choices: {0: {count: 1}}}, value: {added: {}, replaced: {}}
+    });
+    const item = {_id: 'chosen', type: 'feat', flags, system: {}, _stats: flags ? {} : {compendiumSource: uuid}};
+    await choice.restore(0, {items: [item]});
+    assert.equal(choice.value.added[0].chosen, uuid);
+    const retained = await choice.reverse(0);
+    assert.equal(retained.items[uuid]._id, 'chosen');
+  }
+});
+
+test('retrying a missing form renders the same step and never credits a second kit', async () => {
+  const actor = fixture('ator');
+  const manager = await openBackgroundBenefits(actor, 'owned-background', {Manager: NativeManager});
+  const step = manager.step, before = manager.clone.toObject();
+  step.flow.form = undefined;
+  await NativeManager.DEFAULT_OPTIONS.actions.next.call(manager, {}, {dataset: {action: 'next'}});
+  assert.equal(manager.step, step);
+  assert(step.flow.form.isConnected);
+  assert.deepEqual(manager.clone.toObject(), before);
+  assert.equal(actor.writes, 0);
+  await complete(manager);
+  assert.equal(actor.writes, 1);
+  assert.equal(actor.system.currency.gp, 107);
+  assert.equal(actor.items.size, 4);
+});
+
+test('concentration labels use the current scope and still display historical item data', async () => {
+  const source = await readFile(new URL('../module/documents/active-effect.mjs', import.meta.url), 'utf8');
+  const method = source.match(/static async endConcentrationDialog\([\s\S]*?\n  \}/)[0];
+  let choices;
+  const Effect = new Function('systemFlags', 'show', 'return class ActiveEffect5e { static #promptRemoveSource(data) { show(data); return null; } '
+    + method + ' }')(systemFlags, data => { choices = data.choices; });
+  const old = {item: {data: {name: 'Antiga'}}};
+  await Effect.endConcentrationDialog({items: new Map()}, [
+    {id: 'a', getFlag, flags: {[scope]: {item: {data: {name: 'Atual'}}}, JujutsuLegacy: old}},
+    {id: 'b', getFlag, flags: {JujutsuLegacy: old}}
+  ]);
+  assert.deepEqual(choices, {a: 'Atual', b: 'Antiga'});
+});
+
+test('a grant that failed before form creation retries in place, even on a double click', async () => {
+  const actor = fixture('ator'), manager = await openBackgroundBenefits(actor, 'owned-background', {Manager: NativeManager});
+  const press = action => NativeManager.DEFAULT_OPTIONS.actions[action].call(manager, {}, {dataset: {action}});
+  const next = manager.steps[manager.steps.indexOf(manager.step) + 1];
+  const grant = next.flow.advancement;
+  const create = grant.createItemData;
+  let fail = true;
+  grant.createItemData = async function(...args) {
+    if (fail) { fail = false; throw new Error('interrupted item lookup'); }
+    return create.apply(this, args);
+  };
+  await assert.rejects(press('next'), /interrupted item lookup/);
+  assert.equal(manager.step, next);
+  assert.equal(next.flow.form, undefined);
+  await Promise.all([press('next'), press('complete')]);
+  assert.equal(manager.step, next);
+  assert(next.flow.form.isConnected);
+  assert.equal(actor.writes, 0);
+  await complete(manager);
+  assert.equal(actor.writes, 1);
+  assert.equal(actor.system.currency.gp, 107);
+  assert.equal(actor.items.size, 4);
+});
+
+test('reversing an item with no flags keeps the advancement receipt available for restore', async () => {
+  const actor = fixture('ator');
+  const grant = new NativeGrant(actor, actor.items.get('owned-background'), {
+    _id: 'kit', configuration: {items: []}, value: {added: {owned: 'Item.source'}}
+  });
+  actor.updateSource({items: [{_id: 'owned', type: 'feat', system: {}}]});
+  const retained = grant.reverse(0);
+  assert.equal(grants.grantSourceId(retained.items[0]), 'Item.source');
+  grant.restore(0, retained);
+  assert.equal(grant.value.added.owned, 'Item.source');
+});
+
+test('subclasses reuse a retained system item and do not inherit stale grant parents', async () => {
+  const source = strip(await readFile(new URL('../module/documents/advancement/subclass.mjs', import.meta.url), 'utf8'));
+  const Subclass = new Function('Advancement', 'grantSourceId', 'foundry', source.replace('export default class', 'return class'))(
+    AdvancementBoundary, grants.grantSourceId, {utils: {setProperty: (obj, key, value) => merge(obj, {[key]: value})}}
+  );
+  const actor = fixture('ator'), item = actor.items.get('owned-background');
+  const advancement = new Subclass(actor, item, {_id: 'subclass', value: {}});
+  const uuid = [...documents].find(([, doc]) => doc.type === 'feat')[0];
+  const retainedData = {_id: 'retained', flags: {[scope]: {sourceId: uuid}}, type: 'subclass', system: {}};
+  await advancement.apply(0, {uuid, retainedData});
+  assert.equal(advancement.value.document, 'retained');
+  await advancement.apply(0, {uuid});
+  const flags = actor.items.get(advancement.value.document).flags;
+  assert.equal(flags.JujutsuLegacy, undefined);
+  assert.equal(flags[scope].sourceId, uuid);
+  assert.equal(flags[scope].advancementRoot, undefined);
+  assert.equal(flags[scope].advancementOrigin, undefined);
 });

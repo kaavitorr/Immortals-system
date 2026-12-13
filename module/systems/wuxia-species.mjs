@@ -1,3 +1,4 @@
+import { systemFlags } from "./system-flags.mjs";
 import {SPECIES_FEATURES,SPECIES_LINEAGES,SPECIES_TAXONOMIES} from './wuxia-species-data.mjs';
 import {speciesImage,speciesFeatureImage} from './general-content-art.mjs';
 import {QI_TALENTS} from './qi-talents-data.mjs';
@@ -37,7 +38,7 @@ export function speciesDocuments(){
 export function backgroundAdvancementMigration(source,canonical){
  if(source.type!=='background'||canonical?.type!=='background')return null;
  const key=source.flags?.[scope]?.background?.key,expected=canonical.flags?.[scope]?.background?.key;
- const references=[source._stats?.compendiumSource,source.flags?.[scope]?.sourceId,source.flags?.[scope]?.creation2Source,source.flags?.JujutsuLegacy?.sourceId];
+ const references=[source._stats?.compendiumSource,systemFlags(source)?.sourceId,source.flags?.[scope]?.creation2Source];
  if(source._id!==canonical._id&&!(key&&key===expected)&&!references.includes(pack+canonical._id))return null;
  const updates={_id:source._id};
  const current=source.system?.advancement??{};

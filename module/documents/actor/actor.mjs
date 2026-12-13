@@ -314,7 +314,7 @@ export default class Actor5e extends SystemDocumentMixin(Actor) {
     // Migrate encounter groups to their own Actor type.
     if ( (source.type === "group") && (source.system?.type?.value === "encounter") ) {
       source.type = "encounter";
-      foundry.utils.setProperty(source, "flags.JujutsuLegacy.persistSourceMigration", true);
+      foundry.utils.setProperty(source, "flags.Immortals-system.persistSourceMigration", true);
     }
 
     return super._initializeSource(source, options);
@@ -453,7 +453,7 @@ export default class Actor5e extends SystemDocumentMixin(Actor) {
   /** @inheritDoc */
   *allApplicableEffects() {
     for ( const effect of super.allApplicableEffects() ) {
-      if ( effect.parent?.flags?.JujutsuLegacy?.riders?.effect?.includes(effect.id) ) continue;
+      if ( effect.parent?.flags?.["Immortals-system"]?.riders?.effect?.includes(effect.id) ) continue;
       if ( effect.applicableType === "Actor" ) yield effect;
     }
   }
@@ -843,8 +843,9 @@ export default class Actor5e extends SystemDocumentMixin(Actor) {
       reductions.push({ key, absorbed, consume: !protection.persistente });
     }
     const soulDamage=Ruleset.soulDamageUpdates(this,damageBudget.soul);
+    const rollType = damageMessage?.flags?.["Immortals-system"]?.roll?.type;
     const barrierHealing=options.multiplier<=0||(damageMessage?.system?.isHealing
-      ??(damageMessage?.flags?.JujutsuLegacy?.roll?.type?damageMessage.flags.JujutsuLegacy.roll.type==="healing":options.only==="healing"));
+      ??(rollType?rollType==="healing":options.only==="healing"));
     const barrier=Ruleset.isV2()?elementalBarrierAbsorption(this,barrierBudget.normal,
       {direct:options.direct===true,healing:barrierHealing,receipt:options.receipt}):null;
     if(barrier?.absorbed){damageBudget.normal-=barrier.absorbed;amount-=barrier.absorbed;}
@@ -945,7 +946,7 @@ export default class Actor5e extends SystemDocumentMixin(Actor) {
     const message = options.originatingMessage ?? options.origin;
     const { isHealing } = message?.system ?? {};
     let treatAs = isHealing === undefined ? (options.only ?? "damage") : isHealing ? "healing" : "damage";
-    const legacyType = message?.flags?.JujutsuLegacy?.roll?.type;
+    const legacyType = message?.flags?.["Immortals-system"]?.roll?.type;
     if ( isHealing === undefined && legacyType ) treatAs = legacyType === "healing" ? "healing" : "damage";
 
     const sourceActor=options.sourceActor??message?.getAssociatedActor?.()??message?.system?.actor;
@@ -1970,7 +1971,7 @@ export default class Actor5e extends SystemDocumentMixin(Actor) {
    */
   getInitiativeRollConfig(options={}) {
     const init = this.system.attributes?.init;
-    const flags = this.flags.JujutsuLegacy ?? {};
+    const flags = this.flags["Immortals-system"] ?? {};
     const abilityId = init?.ability || CONFIG.DND5E.defaultAbilities.initiative;
     const ability = this.system.abilities?.[abilityId];
 

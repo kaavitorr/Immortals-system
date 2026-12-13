@@ -1,3 +1,4 @@
+import { systemFlags } from "./system-flags.mjs";
 import {cultivatorProgression} from "./cultivator-rules.mjs";
 import {qiTalentRequirement} from './qi-talents-rules.mjs';
 import {QI_TALENTS} from './qi-talents-data.mjs';
@@ -52,7 +53,7 @@ export async function revalidateSpeciesTalentGrants(actor){
   let removed=false;
   for(const item of Array.from(actor?.items?.values?.()??actor?.items??[])){
    if(!item.flags?.[scope]?.speciesTalentGrant||speciesTalentAllowed(actor,item,{allowOwned:true}))continue;
-   const origin=item.flags?.[scope]?.advancementOrigin??item.flags?.JujutsuLegacy?.advancementOrigin;
+   const origin=systemFlags(item)?.advancementOrigin;
    const [parentId,advanceId]=String(origin??'').split('.'),parent=actor.items.get(parentId),advance=parent?.advancement?.byId?.[advanceId];
    if(!advance||!advance.configuration?.speciesTalents)continue;
    const id=item.id??item._id,found=Object.entries(advance.value.added??{}).find(([,added])=>Object.hasOwn(added,id));

@@ -56,7 +56,7 @@ effects:
           statuses: []
       core:
         overlay: false
-      JujutsuLegacy:
+      Immortals-system:
         riders:
           statuses: []
     tint: '#ffffff'

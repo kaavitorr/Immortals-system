@@ -17,7 +17,7 @@ export async function prepareManipulationContext(actor, context) {
     try {
       context.abilities = prepareManipulationAbilities(actor);
     } catch(err) {
-      console.error("JujutsuLegacy | Erro Manipulacao:", err);
+      console.error("Immortals-system | Erro Manipulacao:", err);
       context.abilities = { basic: {}, advanced: {}, extreme: {}, barrier: {} };
     }
   }
@@ -29,7 +29,7 @@ export async function prepareTrainingsContext(actor, context) {
   try {
     context.trainings = prepareTrainings(actor);
   } catch(err) {
-    console.error("JujutsuLegacy | Erro Treinamentos:", err);
+    console.error("Immortals-system | Erro Treinamentos:", err);
     context.trainings = { general: {}, domain: {} };
   }
   return context;

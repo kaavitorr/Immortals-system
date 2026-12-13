@@ -1,3 +1,4 @@
+import { migrateSystemFlags } from "../../../systems/system-flags.mjs";
 import {grantCurrencyReceipt, grantItemQuantity} from "../../../systems/advancement-grants.mjs";
 import {backgroundCreationBenefits} from "../../../systems/wuxia-backgrounds.mjs";
 import { resolveCultivatorDocument } from "../../../systems/cultivator-content.mjs";
@@ -90,20 +91,19 @@ export async function prepareCreationCompletion(actor, draft, catalog, {
       Object.assign(previous.flags["Immortals-system"], tag);
       return previous;
     }
-    const data = raw(doc);
+    const data = migrateSystemFlags(raw(doc));
     data._id = (uuid === draft.style && ownedClass) ? (ownedClass.id ?? ownedClass._id) : idFactory(); data.folder = null;
     delete data.uuid;
     data._stats = { ...data._stats, compendiumSource: source.startsWith("Compendium.") ? source : data._stats?.compendiumSource ?? null };
     data.flags ??= {}; data.flags["Immortals-system"] = { ...data.flags["Immortals-system"], ...tag,
       creation2Source: source };
-    for (const scope of ["Immortals-system", "JujutsuLegacy"]) {
-      const flags = data.flags[scope] ??= {};
-      delete flags.advancementOrigin;delete flags.advancementRoot;
-      flags.sourceId = source;
-      if (owner) {
-        flags.advancementOrigin = owner.origin;
-        flags.advancementRoot = owner.root;
-      }
+    const flags = data.flags["Immortals-system"];
+    delete flags.advancementOrigin;
+    delete flags.advancementRoot;
+    flags.sourceId = source;
+    if (owner) {
+      flags.advancementOrigin = owner.origin;
+      flags.advancementRoot = owner.root;
     }
     if (stackable) (data.system ??= {}).quantity = grantItemQuantity(owner.entry);
     // A penalidade de Vida/Energia traz os dois efeitos; no ator entra só o

@@ -172,7 +172,7 @@ async function _ativarExpansao(actor) {
       const AH = foundry.audio?.AudioHelper ?? globalThis.AudioHelper;
       AH?.play({ src: audio, volume: 0.8, autoplay: true, loop: false }, true);
     } catch(err) {
-      console.error("JujutsuLegacy | Erro ao tocar áudio da Expansão de Domínio:", err);
+      console.error("Immortals-system | Erro ao tocar áudio da Expansão de Domínio:", err);
     }
   }
 
@@ -188,7 +188,7 @@ async function _ativarExpansao(actor) {
         });
       }
     } catch(err) {
-      console.error("JujutsuLegacy | Erro ao usar técnica de Expansão de Domínio:", err);
+      console.error("Immortals-system | Erro ao usar técnica de Expansão de Domínio:", err);
     }
   }
 }
@@ -224,7 +224,7 @@ async function _criarTemplateDominio(actor) {
   try {
     await canvas.scene.createEmbeddedDocuments("MeasuredTemplate", [templateData]);
   } catch(err) {
-    console.error("JujutsuLegacy | Erro ao criar área de Expansão de Domínio:", err);
+    console.error("Immortals-system | Erro ao criar área de Expansão de Domínio:", err);
   }
 }
 
@@ -244,7 +244,7 @@ async function _removerTemplatesDominio(actor, scene = canvas?.scene) {
   try {
     await scene.deleteEmbeddedDocuments("MeasuredTemplate", ids);
   } catch(err) {
-    console.error("JujutsuLegacy | Erro ao remover área de Expansão de Domínio:", err);
+    console.error("Immortals-system | Erro ao remover área de Expansão de Domínio:", err);
   }
 }
 
@@ -312,7 +312,7 @@ async function _aplicarParedesDominio(actor) {
   if ( game.user.isGM ) {
     await _removerParedesDominio(actor, canvas.scene);
     try { await canvas.scene.createEmbeddedDocuments("Wall", walls); }
-    catch(err) { console.error("JujutsuLegacy | Erro ao criar paredes do domínio:", err); }
+    catch(err) { console.error("Immortals-system | Erro ao criar paredes do domínio:", err); }
   } else {
     game.socket.emit("system.Immortals-system", {
       action: "dominioParedes", op: "create",
@@ -336,7 +336,7 @@ async function _removerParedesDominio(actor, scene = canvas?.scene) {
   try {
     await scene.deleteEmbeddedDocuments("Wall", ids);
   } catch(err) {
-    console.error("JujutsuLegacy | Erro ao remover paredes do domínio:", err);
+    console.error("Immortals-system | Erro ao remover paredes do domínio:", err);
   }
 }
 
@@ -350,7 +350,7 @@ Hooks.once("ready", () => {
     await _removerParedesDominio({ id: data.actorId }, scene);
     if ( data.op === "create" && data.walls?.length ) {
       try { await scene.createEmbeddedDocuments("Wall", data.walls); }
-      catch(err) { console.error("JujutsuLegacy | Erro ao criar paredes do domínio (socket):", err); }
+      catch(err) { console.error("Immortals-system | Erro ao criar paredes do domínio (socket):", err); }
     }
   });
 });

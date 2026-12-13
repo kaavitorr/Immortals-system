@@ -1,3 +1,4 @@
+import { grantSourceId } from "../../systems/advancement-grants.mjs";
 import CompendiumBrowser from "../compendium-browser.mjs";
 import AdvancementFlow from "./advancement-flow-v2.mjs";
 
@@ -31,7 +32,7 @@ export default class SubclassFlow extends AdvancementFlow {
 
   /** @inheritDoc */
   async _prepareContext(options) {
-    const uuid = foundry.utils.getProperty(this.retainedData ?? {}, "flags.JujutsuLegacy.sourceId");
+    const uuid = grantSourceId(this.retainedData);
     if ( uuid ) await this.advancement.apply(this.level, { retainedData: this.retainedData, uuid });
     return super._prepareContext(options);
   }

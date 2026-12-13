@@ -820,7 +820,7 @@ export default class NPCData extends CreatureTemplate {
       ...Array.from(value).map(t => Trait.keyLabel(t, { trait })).filter(_ => _),
       ...splitSemicolons(custom ?? "")
     ].sort((lhs, rhs) => lhs.localeCompare(rhs, game.i18n.lang)));
-    const o = this.parent.flags.JujutsuLegacy?.statBlockOverride ?? {};
+    const o = this.parent.flags["Immortals-system"]?.statBlockOverride ?? {};
 
     const prepareSpeed = () => {
       const standard = formatter.format([

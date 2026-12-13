@@ -279,7 +279,7 @@ export default class WeaponData extends ItemDataModel.mixin(
 
   /** @override */
   get criticalThreshold() {
-    return this.parent?.actor?.flags.JujutsuLegacy?.weaponCriticalThreshold ?? Infinity;
+    return this.parent?.actor?.flags["Immortals-system"]?.weaponCriticalThreshold ?? Infinity;
   }
 
   /* -------------------------------------------- */

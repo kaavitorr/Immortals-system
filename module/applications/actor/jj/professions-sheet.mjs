@@ -224,6 +224,7 @@ export function bindProfessionsSheet(sheet) {
     button.addEventListener("keydown", event => {
       if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
       event.preventDefault();
+      event.stopPropagation();
       const index = buttons.indexOf(button);
       const next = event.key === "Home" ? 0 : event.key === "End" ? buttons.length - 1
         : (index + (event.key === "ArrowRight" ? 1 : -1) + buttons.length) % buttons.length;
@@ -251,19 +252,25 @@ export function bindProfessionsSheet(sheet) {
 /** Search belongs to this sheet workspace; it never submits or changes actor data. */
 function bindProfessionCatalogSearch(sheet, root) {
   sheet._professionProductSearch ??= {};
+  sheet._professionLevelFilter ??= {};
   const normalize = value => String(value ?? "").normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("pt-BR").trim();
   for (const workspace of root.querySelectorAll("[data-profession-panel]")) {
     const input = workspace.querySelector("[data-profession-search]");
     if (!input) continue;
     const key = workspace.dataset.professionPanel;
+    const level = workspace.querySelector("[data-profession-level-filter]");
+    if (level) level.value = sheet._professionLevelFilter[key] ?? "";
     input.value = sheet._professionProductSearch[key] ?? "";
     input.disabled = false;
     const filter = () => {
       const query = normalize(input.value);
+      const eligibleOnly = level?.value === "eligible";
+      sheet._professionLevelFilter[key] = level?.value ?? "";
       sheet._professionProductSearch[key] = input.value;
       let count = 0;
       for (const product of workspace.querySelectorAll("[data-profession-product]")) {
-        const visible = normalize(product.dataset.productSearch).includes(query);
+        const visible = (!eligibleOnly || product.dataset.levelEligible === "true")
+          && normalize(product.dataset.productSearch).includes(query);
         product.hidden = !visible;
         product.setAttribute("aria-hidden", String(!visible));
         if (visible) count++;
@@ -282,6 +289,7 @@ function bindProfessionCatalogSearch(sheet, root) {
     filter();
     if (input.dataset.professionSearchBound) continue;
     input.dataset.professionSearchBound = "1";
+    level?.addEventListener("change", event => { event.stopPropagation(); filter(); });
     input.addEventListener("input", event => { event.stopPropagation(); filter(); });
     input.addEventListener("change", event => event.stopPropagation());
     input.addEventListener("keydown", event => {

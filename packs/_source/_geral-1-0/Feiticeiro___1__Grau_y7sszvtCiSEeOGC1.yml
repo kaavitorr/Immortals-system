@@ -62,7 +62,7 @@ effects:
         specialDuration: []
       core:
         overlay: false
-      JujutsuLegacy:
+      Immortals-system:
         riders:
           statuses: []
     img: icons/magic/light/orbs-hand-gray.webp

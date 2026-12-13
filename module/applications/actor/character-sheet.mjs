@@ -844,7 +844,19 @@ context.skills = skillsSorted;
    * @protected
    */
   async _prepareFeaturesContext(context, options) {
+    const v2 = Ruleset.isV2();
     context.practiceEvolution = preparePracticeEvolutionContext(this.actor,{editable:this.isEditable});
+    // The 2.0 sheet no longer renders a separate biography tab. Keep the creation
+    // fields and the original rich text together, only on the owner's full sheet.
+    if ( v2 && !this.actor.limited && this.actor.isOwner ) {
+      const story = this.actor.system.details.biography?.value;
+      context.iwProfile = {
+        fields: customizationCharacteristics(this.actor),
+        story: !context.editable && story ? await TextEditor.enrichHTML(story, {
+          secrets: this.actor.isOwner, relativeTo: this.actor, rollData: context.rollData
+        }) : ""
+      };
+    }
     // Classes
     context.subclasses = context.itemCategories.subclasses ?? [];
     context.classes = (context.itemCategories.classes ?? [])
@@ -884,7 +896,7 @@ context.skills = skillsSorted;
       { columns, id: "jj-talents", label: "Habilidades de Qi",   order: 6000, groups: { origin: "jj-talents" }, items: [] },
       { columns, id: "jj-flaws", label: "Defeitos", order: 9000,
         groups: { origin: "jj-flaws" }, items: [],
-        ...(Ruleset.isV2() ? {dataset: {"jj2-customization": "jj-flaws", "keep-empty": "true"},
+        ...(v2 ? {dataset: {"jj2-customization": "jj-flaws", "keep-empty": "true"},
           iwDefects: {count: Array.from(this.actor.items ?? []).filter(isCustomizationItem).length,
             max: MAX_DEFEITOS, canAdd: Array.from(this.actor.items ?? []).filter(isCustomizationItem).length < MAX_DEFEITOS}} : {}) },
     ].filter(_ => _);
@@ -892,7 +904,7 @@ context.skills = skillsSorted;
       ...context.subclasses];
     context.sections = Inventory.prepareSections(sections);
     context.listControls = {
-      label: "DND5E.FeatureSearch",
+      label: v2 ? "Buscar características" : "DND5E.FeatureSearch",
       list: "features",
       filters: [
         { key: "powerAction", label: "DND5E.PowerAction" },
@@ -911,10 +923,14 @@ context.skills = skillsSorted;
       grouping: [
         {
           key: "origin",
-          label: "DND5E.FilterGroupOrigin",
+          label: v2 ? "Agrupar por ativação" : "DND5E.FilterGroupOrigin",
           dataset: { icon: "fa-solid fa-layer-group", classes: "active" }
         },
-        { key: "activation", label: "DND5E.FilterGroupOrigin", dataset: { icon: "fa-solid fa-layer-group" } }
+        {
+          key: "activation",
+          label: v2 ? "Agrupar por origem" : "DND5E.FilterGroupOrigin",
+          dataset: { icon: v2 ? "fa-solid fa-bolt" : "fa-solid fa-layer-group" }
+        }
       ]
     };
 

@@ -1,3 +1,4 @@
+import { systemFlags } from "./system-flags.mjs";
 import {backgroundDocuments} from './wuxia-backgrounds.mjs';
 import {backgroundAdvancementMigration} from './wuxia-species.mjs';
 import {grantCurrencyReceipt, grantHasPendingBenefits} from './advancement-grants.mjs';
@@ -5,7 +6,7 @@ import {grantCurrencyReceipt, grantHasPendingBenefits} from './advancement-grant
 const scope = 'Immortals-system';
 const prefix = 'Compendium.Immortals-system.geral.Item.';
 const definitions = backgroundDocuments().filter(document => document.type === 'background');
-const sourceId = item => item.flags?.[scope]?.sourceId ?? item.flags?.JujutsuLegacy?.sourceId
+const sourceId = item => systemFlags(item)?.sourceId
   ?? item._stats?.compendiumSource ?? item.flags?.[scope]?.creation2Source;
 const list = actor => Array.from(actor?.items?.values?.() ?? actor?.items ?? []);
 const raw = document => structuredClone(document.toObject?.() ?? document);
@@ -54,8 +55,7 @@ export function prepareBackgroundBenefits(actor, document) {
       : Number(advancement.level ?? 0) <= 1 ? [Number(advancement.level ?? 0)] : [];
     if (!['ItemGrant', 'ItemChoice'].includes(type) || !levels.length) continue;
     advancement.value ??= {};
-    const owned = list(actor).filter(item => (item.flags?.[scope]?.advancementOrigin
-      ?? item.flags?.JujutsuLegacy?.advancementOrigin) === background._id + '.' + id);
+    const owned = list(actor).filter(item => systemFlags(item)?.advancementOrigin === background._id + '.' + id);
     for (const level of levels) {
       const value = advancement.value;
       const added = type === 'ItemChoice' ? ((value.added ??= {})[level] ??= {}) : (value.added ??= {});

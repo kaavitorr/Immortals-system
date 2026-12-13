@@ -115,7 +115,7 @@ async function _autoHeal(actor, activity) {
   const expr = lim.enabled ? `min(${lim.remaining}, (${formula}))` : `(${formula})`;
   let roll;
   try { roll = await new Roll(expr, rollData).evaluate(); }
-  catch(e) { console.error("JujutsuLegacy | auto-cura: fórmula inválida:", formula, e); return; }
+  catch(e) { console.error("Immortals-system | auto-cura: fórmula inválida:", formula, e); return; }
   game.dice3d?.showForRoll(roll, game.user, true);
 
   const base = Math.max(0, roll.total);

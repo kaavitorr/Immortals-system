@@ -10,8 +10,9 @@ export default function DependentDocumentMixin(Base) {
     /** @inheritDoc */
     prepareData() {
       super.prepareData();
-      if ( this.flags?.["Immortals-system"]?.dependentOn && this.uuid ) {
-        dnd5e.registry.dependents.track(this.flags.JujutsuLegacy.dependentOn, this);
+      const dependency = this.flags?.["Immortals-system"]?.dependentOn;
+      if ( dependency && this.uuid ) {
+        dnd5e.registry.dependents.track(dependency, this);
       }
     }
 
@@ -20,8 +21,9 @@ export default function DependentDocumentMixin(Base) {
     /** @inheritDoc */
     _onDelete(options, userId) {
       super._onDelete(options, userId);
-      if ( this.flags?.["Immortals-system"]?.dependentOn && this.uuid ) {
-        dnd5e.registry.dependents.untrack(this.flags.JujutsuLegacy.dependentOn, this);
+      const dependency = this.flags?.["Immortals-system"]?.dependentOn;
+      if ( dependency && this.uuid ) {
+        dnd5e.registry.dependents.untrack(dependency, this);
       }
     }
   }

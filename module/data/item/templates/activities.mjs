@@ -235,7 +235,7 @@ export default class ActivitiesTemplate extends SystemDataModel {
     if ( this.#shouldCreateInitialActivity(source) ) this.#createInitialActivity(source);
     const uses = source.system?.uses ?? {};
     if ( source._id && source.type && ("value" in uses) && uses.max ) {
-      foundry.utils.setProperty(source, "flags.JujutsuLegacy.migratedUses", uses.value);
+      foundry.utils.setProperty(source, "flags.Immortals-system.migratedUses", uses.value);
     }
   }
 
@@ -434,9 +434,9 @@ export default class ActivitiesTemplate extends SystemDataModel {
       return riders;
     }, { activity: new Set(), effect: new Set() });
     if ( !riders.activity.size && !riders.effect.size ) {
-      foundry.utils.setProperty(changed, "flags.JujutsuLegacy.riders", _del);
+      foundry.utils.setProperty(changed, "flags.Immortals-system.riders", _del);
     } else {
-      foundry.utils.setProperty(changed, "flags.JujutsuLegacy.riders", Object.entries(riders)
+      foundry.utils.setProperty(changed, "flags.Immortals-system.riders", Object.entries(riders)
         .reduce((updates, [key, value]) => {
           if ( value.size ) updates[key] = Array.from(value);
           else updates[key] = _del;

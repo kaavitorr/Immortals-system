@@ -1,3 +1,4 @@
+import { migrateSystemFlags, systemFlagPath, systemFlags } from "../systems/system-flags.mjs";
 import CreateDocumentDialog from "../applications/create-document-dialog.mjs";
 import ConditionData from "../data/active-effect/condition.mjs";
 import FormulaField from "../data/fields/formula-field.mjs";
@@ -75,7 +76,6 @@ export default class ActiveEffect5e extends DependentDocumentMixin(ActiveEffect)
    */
   static SHIM_FIELDS = {
     "flags.Immortals-system.initiativeAdv": { key: "system.attributes.init.roll.mode", type: "add", value: 1 },
-    "flags.JujutsuLegacy.initiativeAdv": { key: "system.attributes.init.roll.mode", type: "add", value: 1 },
     "system.attributes.concentration.bonuses.save": { key: "system.attributes.concentration.roll.bonus" },
     "system.attributes.death.bonuses.save": { key: "system.attributes.death.roll.bonus" },
     "system.attributes.init.bonus": { key: "system.attributes.init.roll.bonus" },
@@ -296,10 +296,11 @@ export default class ActiveEffect5e extends DependentDocumentMixin(ActiveEffect)
   _initializeSource(data, options={}) {
     if ( data instanceof foundry.abstract.DataModel ) data = data.toObject();
 
+    migrateSystemFlags(data);
     if ( data.flags?.["Immortals-system"]?.type === "enchantment" ) {
       data.type = "enchantment";
-      delete data.flags.JujutsuLegacy.type;
-      foundry.utils.setProperty(data, "flags.JujutsuLegacy.persistSourceMigration", true);
+      delete data.flags["Immortals-system"].type;
+      foundry.utils.setProperty(data, "flags.Immortals-system.persistSourceMigration", true);
     }
 
     else if ( (data.type !== "condition") && data._id
@@ -317,8 +318,13 @@ export default class ActiveEffect5e extends DependentDocumentMixin(ActiveEffect)
   /* -------------------------------------------- */
 
   /** @inheritDoc */
-  static migrateData(source) {
-    source = super.migrateData(source);
+  static migrateData(source, options) {
+    source = super.migrateData(migrateSystemFlags(source), options);
+    // Foundry 14 moves old top-level changes to system.changes during migration.
+    const changes = source.system?.changes ?? source.changes;
+    if ( Array.isArray(changes) ) for ( const change of changes ) {
+      if ( typeof change?.key === "string" ) change.key = systemFlagPath(change.key);
+    }
 
     if ( (source.system?.type === "exhaustion") && Number.isFinite(source.flags?.dnd5e?.exhaustionLevel) ) {
       source.system.level ??= source.flags.dnd5e.exhaustionLevel;
@@ -328,14 +334,6 @@ export default class ActiveEffect5e extends DependentDocumentMixin(ActiveEffect)
     if ( source.flags?.["Immortals-system"]?.riders?.statuses && !source.system?.rider?.statuses ) {
       foundry.utils.setProperty(source, "system.rider.statuses", source.flags["Immortals-system"].riders.statuses);
       delete source.flags["Immortals-system"].riders.statuses;
-    }
-    // Legado do fork: riders/statuses e dependentOn gravados em flags.JujutsuLegacy
-    if ( source.flags?.JujutsuLegacy?.riders?.statuses && !source.system?.rider?.statuses ) {
-      foundry.utils.setProperty(source, "system.rider.statuses", source.flags.JujutsuLegacy.riders.statuses);
-      delete source.flags.JujutsuLegacy.riders.statuses;
-    }
-    if ( source.flags?.JujutsuLegacy?.dependentOn && !source.flags?.["Immortals-system"]?.dependentOn ) {
-      foundry.utils.setProperty(source, "flags.Immortals-system.dependentOn", source.flags.JujutsuLegacy.dependentOn);
     }
 
     return source;
@@ -367,7 +365,7 @@ export default class ActiveEffect5e extends DependentDocumentMixin(ActiveEffect)
     if ( !change.effect && (change.conditions?.check(options.replacementData ?? {}) === false) ) return {};
 
     // Handle special actor flags
-    if ( change.key.startsWith("flags.Immortals-system.") || change.key.startsWith("flags.JujutsuLegacy.") ) {
+    if ( change.key.startsWith("flags.Immortals-system.") ) {
       change = change.effect?._prepareFlagChange(model, change) ?? change;
     }
 
@@ -614,7 +612,7 @@ export default class ActiveEffect5e extends DependentDocumentMixin(ActiveEffect)
    */
   _prepareFlagChange(actor, change) {
     const { key, value } = change;
-    const data = CONFIG.DND5E.characterFlags[key.replace(/^flags\.(?:dnd5e|JujutsuLegacy)\./, "")];
+    const data = CONFIG.DND5E.characterFlags[key.replace(/^flags\.(?:dnd5e|Immortals-system)\./, "")];
     if ( !data ) return change;
 
     // Set flag to initial value if it isn't present
@@ -953,13 +951,15 @@ export default class ActiveEffect5e extends DependentDocumentMixin(ActiveEffect)
         type: _loc(`TYPES.Item.${item.type}`)
       })}</p><hr><p>@Embed[${item.uuid} inline]</p>`,
       duration: activity.duration.getEffectData(),
-      "flags.JujutsuLegacy": {
-        activity: {
-          type: activity.type, id: activity.id, uuid: activity.uuid
-        },
-        item: {
-          type: item.type, id: item.id, uuid: item.uuid,
-          data: !item.actor.items.has(item.id) ? item.toObject() : undefined
+      flags: {
+        ...statusEffect.flags,
+        "Immortals-system": {
+          ...statusEffect.flags?.["Immortals-system"],
+          activity: { type: activity.type, id: activity.id, uuid: activity.uuid },
+          item: {
+            type: item.type, id: item.id, uuid: item.uuid,
+            data: !item.actor.items.has(item.id) ? item.toObject() : undefined
+          }
         }
       },
       origin: item.uuid,
@@ -969,7 +969,7 @@ export default class ActiveEffect5e extends DependentDocumentMixin(ActiveEffect)
       }
     }, data, {inplace: false});
     delete effectData.id;
-    if ( item.type === "spell" ) effectData["flags.JujutsuLegacy.spellLevel"] = item.system.level;
+    if ( item.type === "spell" ) effectData.flags["Immortals-system"].spellLevel = item.system.level;
 
     return effectData;
   }
@@ -1069,7 +1069,7 @@ export default class ActiveEffect5e extends DependentDocumentMixin(ActiveEffect)
    */
   static async endConcentrationDialog(actor, effects) {
     const choices = effects.reduce((acc, effect) => {
-      const item = effect.getFlag("JujutsuLegacy", "item") ?? effect.getFlag("Immortals-system", "item");
+      const item = effect.getFlag("Immortals-system", "item") ?? systemFlags(effect)?.item;
       acc[effect.id] = item?.data?.name ?? actor.items.get(item?.id)?.name ?? _loc("DND5E.CONCENTRATION.NoSource");
       return acc;
     }, {});

@@ -1,0 +1,143 @@
+/* Inventário, Técnicas e Efeitos retain Foundry's list controls and responsive columns. */
+.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .window-content {
+  /* The labeled header action replaces the duplicate floating + above the last row. */
+  &:has(.tab.active > .iw-tab-heading > :is(.iw-inventory-add,.iw-list-add)[data-action="addDocument"])
+    > .create-child[data-action="addDocument"] { display: none; }
+
+  & .tab-body > .tab:is(.iw-inventory-page,.iw-techniques-page,.jj2-effects-page)[data-tab] {
+    --iw-row-body: 13px;
+    --iw-row-note: 12px;
+    --iw-row-heading: 14px;
+    padding-block: 0 12px; padding-inline-start: 0; scroll-padding-block-start: 52px;
+
+    .iw-tab-heading { flex-wrap: wrap; gap: 8px; }
+    .iw-tab-heading :is(.iw-list-add,.iw-inventory-add) {
+      flex: none; width: auto; min-height: 32px; padding: 5px 10px;
+      font: 600 var(--iw-row-body)/1.4 "Segoe UI",Arial,sans-serif;
+    }
+    .iw-tab-heading h2 + .iw-list-add { margin-inline-start: auto; }
+    .iw-tab-heading output small { font-size: var(--iw-row-note); }
+
+    /* Only the tab scrolls. The search box follows its own list, stopping before Condições. */
+    > :is(.inventory-element,.effects-element,.top,.jj-conditions-section,.iw-tab-heading) {
+      flex: none; min-width: 0; gap: 10px;
+    }
+    .inventory-element > .middle, .effects-element > item-list-controls {
+      position: sticky; inset-block-start: 0; z-index: 4;
+      min-width: 0; background: var(--iw-bg); box-shadow: 0 4px 0 var(--iw-bg);
+    }
+    item-list-controls { min-width: 0; }
+    item-list-controls > search {
+      --filter-control-color: var(--iw-jade);
+      --filter-control-active-color: var(--iw-color-bronze-light);
+      min-height: 38px; border: 1px solid var(--iw-line); border-inline-start: 2px solid var(--iw-jade);
+      background: var(--iw-color-panel) !important; box-shadow: none !important; clip-path: none;
+    }
+    item-list-controls > search:focus-within { border-color: var(--iw-jade); }
+    item-list-controls > search > input[type="text"] {
+      min-width: 0; color: var(--iw-text); font: 400 var(--iw-row-body)/1.4 "Segoe UI",Arial,sans-serif;
+    }
+    item-list-controls .filter-control { min-width: 27px; min-height: 28px; }
+    item-list-controls .filter-control.active { color: var(--iw-color-bronze-light); }
+    .items-header > h3.item-name, .spellcasting > .header > h3 {
+      font: 600 var(--iw-row-heading)/1.4 "Segoe UI",Arial,sans-serif;
+      color: var(--iw-text); text-shadow: none; text-transform: none; letter-spacing: normal;
+      margin: 0; min-width: 0; white-space: normal; overflow-wrap: anywhere;
+    }
+    .items-header .item-header, .item-name .name-stacked .subtitle,
+    .item-row .effect-detail, .item-row .effect-detail .condensed, .duration.pill {
+      font: 400 var(--iw-row-note)/1.4 "Segoe UI",Arial,sans-serif;
+      color: var(--iw-secondary); text-transform: none; letter-spacing: normal;
+    }
+    .item-row:is(:hover,:focus-within) { background: var(--iw-color-hover); }
+    .item-row :is(.item-name,.name-stacked) { min-width: 0; }
+    .item-name .name-stacked .title {
+      color: var(--iw-text); font: 600 var(--iw-row-body)/1.4 "Segoe UI",Arial,sans-serif;
+    }
+    .item-name .name-stacked :is(.title,.subtitle) { white-space: normal; overflow-wrap: anywhere; }
+    .item-description > .wrapper { overflow-wrap: anywhere; }
+    /* Native clear becomes active for both name and property filters.
+       Keep all normal drag targets at rest and preserve slot configuration even during a search. */
+    .inventory-element:has(.filter-control[data-action="clear"].active)
+      .items-section:not(:has(.item:not([hidden]),.items-header button)) { display: none; }
+    &:not(:has(.filter-control[data-action="clear"].active)) .iw-inventory-status { display: none; }
+    .iw-list-status {
+      color: var(--iw-secondary); margin: 0; padding: 4px 0;
+      font: 400 var(--iw-row-body)/1.5 "Segoe UI",Arial,sans-serif;
+    }
+    &:has([data-item-list] .item:not([hidden])) .iw-list-status,
+    &:has([data-item-list] .item) .iw-no-entries,
+    &:not(:has([data-item-list] .item)) .iw-no-results { display: none; }
+  }
+
+  & .tab-body > .tab.iw-inventory-page[data-tab="inventory"] {
+    .top.iw-inventory-overview {
+      grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 10px; align-items: stretch;
+    }
+    :is(.iw-carry-panel,.iw-container-panel) { padding: 9px 11px; }
+    :is(.iw-carry-panel,.iw-container-panel) > h3, .iw-wallet-heading h3 {
+      font-size: var(--iw-row-heading); margin-block-end: 6px;
+    }
+    .iw-wallet-heading h3 { margin: 0; }
+    .iw-wallet-heading { flex-wrap: wrap; }
+    .iw-currency-fields { grid-template-columns: repeat(auto-fit,minmax(min(100%,118px),1fr)); }
+    .iw-currency-rate, .iw-currency-label strong, .iw-carry-panel .info .label,
+    .iw-container-empty, .iw-inventory-empty { font-size: var(--iw-row-note); }
+    .iw-carry-panel .encumbrance .info { grid-template-columns: 1fr 1fr 1.25fr; }
+    .iw-carry-panel .info > div { min-width: 0; padding-inline: 2px; }
+    .iw-carry-panel .info .label { white-space: normal; overflow-wrap: anywhere; }
+    .inventory-element > .middle { order: -1; }
+    @container iw-inventory (max-width: 455px) {
+      .top.iw-inventory-overview { grid-template-columns: minmax(0,1fr); }
+    }
+  }
+
+  & .tab-body > .tab.iw-techniques-page[data-tab="spells"] {
+    .iw-technique-summary {
+      display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); flex: none;
+      margin: 0; padding-block: 9px; background: var(--iw-color-panel);
+      border-block: 1px solid var(--iw-color-line-faint); text-align: center;
+      font: 400 var(--iw-row-note)/1.4 "Segoe UI",Arial,sans-serif;
+    }
+    .iw-technique-summary > div { min-width: 0; padding-inline: 6px; overflow-wrap: anywhere; }
+    .iw-technique-summary > div + div { border-inline-start: 1px solid var(--iw-line); }
+    .iw-technique-summary dt { font: inherit; color: var(--iw-secondary); }
+    .iw-technique-summary dd {
+      margin: 3px 0 0; color: var(--iw-color-bronze-light);
+      font-size: calc(var(--iw-row-heading) + 2px); font-weight: 600; font-variant-numeric: tabular-nums;
+    }
+    .top { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,290px),1fr)); }
+    .top .card.spellcasting { width: auto; min-width: 0; margin: 0; }
+    .spellcasting > .header { padding: 6px 10px; gap: 8px; flex-wrap: wrap; }
+    .spellcasting .header select { max-width: 100%; width: auto; }
+    .spellcasting .info { display: flex; align-items: center; flex-wrap: wrap; padding: 6px; gap: 6px; }
+    .spellcasting .info > div {
+      display: flex; align-items: center; justify-content: center; gap: 7px; flex: 1 0 auto;
+      padding: 0 6px; min-width: 0; max-width: 100%;
+    }
+    .spellcasting .info .label, .spellcasting .header .subtitle {
+      color: var(--iw-secondary); font: 400 var(--iw-row-note)/1.4 "Segoe UI",Arial,sans-serif;
+      text-transform: none; white-space: normal;
+    }
+    .spellcasting .info .value { color: var(--iw-text); font: 600 var(--iw-row-heading)/1.4 "Segoe UI",Arial,sans-serif; }
+    .spellcasting .info .level input { width: 4em; }
+    .spellcasting .saving-throw { text-decoration: underline dotted; text-underline-offset: 3px; }
+    .items-list { gap: 10px; }
+    .items-section { margin-block: 0; }
+    .items-header { background: var(--iw-color-raised); border-bottom: 1px solid var(--iw-line); }
+    .items-section:not(:has(.item:not([hidden]))) .item-header { visibility: hidden; }
+  }
+
+  & .tab-body > .tab.jj2-effects-page[data-tab="effects"] .jj-conditions-section {
+    .jj-cond-grupo-titulo { font-size: var(--iw-row-body); letter-spacing: normal; }
+    .jj-cond-grupo .jj-cond-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,175px),1fr)); }
+    .jj-cond-item > span:first-of-type { font-size: var(--iw-row-body); overflow-wrap: anywhere; }
+    .jj-cond-item.active { background: var(--iw-color-metal-raised); }
+    .jj-cond-custom-btn { font-size: var(--iw-row-body) !important; }
+  }
+}
+
+.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-large-text .window-content
+  .tab-body > .tab:is(.iw-inventory-page,.iw-techniques-page,.jj2-effects-page)[data-tab] {
+  --iw-row-body: 15px; --iw-row-note: 14px; --iw-row-heading: 16px;
+}

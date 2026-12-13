@@ -172,13 +172,16 @@ test("preview resource initialization uses the prepared maxima after effects",()
 test("new native grants retain the original style root through several nested benefits",()=>{
   const actor=empty();actor.updateSource({items:[
     {_id:"style",type:"class"},
-    {_id:"parent",flags:{"Immortals-system":{advancementOrigin:"old.old",advancementRoot:"old.old",creation2Source:"Item.old"},JujutsuLegacy:{sourceId:"Item.parent",advancementOrigin:"style.choice",advancementRoot:"style.choice"}}},
+    {_id:"parent",flags:{"Immortals-system":{advancementOrigin:"style.choice",advancementRoot:"style.choice",creation2Source:"Item.old"},JujutsuLegacy:{sourceId:"Item.parent",advancementOrigin:"old.old",advancementRoot:"old.old"}}},
     {_id:"child",flags:{JujutsuLegacy:{advancementOrigin:"parent.grant",advancementRoot:"parent.grant"}}},
     {_id:"grandchild",flags:{JujutsuLegacy:{advancementOrigin:"child.grant",advancementRoot:"child.grant"}}}
   ]});
   const result=creationPlanFromPreview(actor);
   assert.equal(result.create[1].flags["Immortals-system"].creation2Source,"Item.parent");
-  for(const item of result.create.slice(1))for(const scope of ["Immortals-system","JujutsuLegacy"])assert.equal(item.flags[scope].advancementRoot,"style.choice");
+  for(const item of result.create.slice(1)){
+    assert.equal(item.flags["Immortals-system"].advancementRoot,"style.choice");
+    assert.equal(item.flags.JujutsuLegacy,undefined);
+  }
 });
 
 test("ordinary native advancement still awaits its single real actor transaction before closing",async()=>{

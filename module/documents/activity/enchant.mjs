@@ -66,7 +66,7 @@ export default class EnchantActivity extends ActivityMixin(BaseEnchantActivityDa
   /** @inheritDoc */
   _prepareUsageConfig(config) {
     config = super._prepareUsageConfig(config);
-    const existingProfile = this.existingEnchantment?.flags.JujutsuLegacy?.enchantmentProfile;
+    const existingProfile = this.existingEnchantment?.flags["Immortals-system"]?.enchantmentProfile;
     config.enchantmentProfile ??= this.effects.find(p => p._id === existingProfile) ? existingProfile
       : this.availableEnchantments[0]?._id;
     return config;
@@ -87,11 +87,11 @@ export default class EnchantActivity extends ActivityMixin(BaseEnchantActivityDa
 
     // Store selected enchantment profile in message flag
     if ( usageConfig.enchantmentProfile ) foundry.utils.setProperty(
-      messageConfig, "data.flags.JujutsuLegacy.use.enchantmentProfile", usageConfig.enchantmentProfile
+      messageConfig, "data.flags.Immortals-system.use.enchantmentProfile", usageConfig.enchantmentProfile
     );
 
     // Don't display message if just auto-disabling existing enchantment
-    if ( this.existingEnchantment?.flags.JujutsuLegacy?.enchantmentProfile === usageConfig.enchantmentProfile ) {
+    if ( this.existingEnchantment?.flags["Immortals-system"]?.enchantmentProfile === usageConfig.enchantmentProfile ) {
       messageConfig.create = false;
     }
   }
@@ -126,7 +126,7 @@ export default class EnchantActivity extends ActivityMixin(BaseEnchantActivityDa
     if ( existingEnchantment ) await existingEnchantment?.delete({ chatMessageOrigin: results.message?.id });
 
     // If no existing enchantment, or existing enchantment profile doesn't match provided one, create new enchantment
-    if ( !existingEnchantment || (existingEnchantment.flags.JujutsuLegacy?.enchantmentProfile !== config.enchantmentProfile) ) {
+    if ( !existingEnchantment || (existingEnchantment.flags["Immortals-system"]?.enchantmentProfile !== config.enchantmentProfile) ) {
       const concentration = results.effects.find(e => e.statuses.has(CONFIG.specialStatusEffects.CONCENTRATING));
       this.applyEnchantment(config.enchantmentProfile, this.item, {
         chatMessage: results.message, concentration, strict: false
@@ -165,7 +165,7 @@ export default class EnchantActivity extends ActivityMixin(BaseEnchantActivityDa
     const flags = { enchantmentProfile: profileId };
     if ( concentration ) flags.dependentOn = concentration.uuid;
     const enchantmentData = effect.clone(foundry.utils.mergeObject({
-      "flags.JujutsuLegacy": flags,
+      "flags.Immortals-system": flags,
       system: {
         origin: {
           activity: this.uuid,
@@ -201,7 +201,7 @@ export default class EnchantActivity extends ActivityMixin(BaseEnchantActivityDa
       }
       enchantmentData._id = foundry.utils.randomID();
       const toCreate = await Item5e.createWithContents([item], {
-        transformAll: item => item.clone({ "flags.JujutsuLegacy.dependentOn": `.ActiveEffect.${enchantmentData._id}` })
+        transformAll: item => item.clone({ "flags.Immortals-system.dependentOn": `.ActiveEffect.${enchantmentData._id}` })
       });
       [item] = await Item5e.createDocuments(toCreate, { keepId: true, parent: actor });
     }

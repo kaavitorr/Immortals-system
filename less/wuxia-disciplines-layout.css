@@ -1,0 +1,191 @@
+/* Shared reading sizes for the elemental atlas and the five professions. */
+.iw-wuxia {
+  --iw-discipline-text: 13px;
+  --iw-discipline-detail: 12px;
+}
+.iw-wuxia.iw-large-text {
+  --iw-discipline-text: 15px;
+  --iw-discipline-detail: 14px;
+}
+
+.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .window-content .tab-body > .tab.elemental-concepts-tab {
+  font-size: var(--iw-discipline-text);
+  overflow-wrap: anywhere;
+
+  & .iw-element-page-heading { align-items: center; gap: 8px; margin-bottom: 9px; padding-bottom: 8px; }
+  & .iw-concept-jump {
+    flex: 0 1 226px;
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    padding-inline: 8px;
+    border-bottom-color: var(--iw-color-bronze);
+    font: 500 var(--iw-discipline-text)/1.4 "Segoe UI", Arial, sans-serif;
+  }
+  & .iw-element-resources { padding-block: 9px; margin-bottom: 8px; }
+  & .iw-element-resources span { color: var(--iw-text); font-size: var(--iw-discipline-text); }
+  & .iw-element-help { margin: 0 0 8px; }
+  & .iw-element-help > summary {
+    min-height: 34px;
+    padding-inline: 10px;
+    border-block-end: 1px solid var(--iw-faint);
+    color: var(--iw-text);
+    font-weight: 600;
+  }
+  & summary:is(:hover,:focus-visible), & .iw-element-help[open] > summary { background: var(--iw-color-raised); }
+  & .iw-concept-training-status { margin-left: auto; color: var(--iw-color-bronze-light); }
+  & .iw-concept-atlas { margin-top: 10px; gap: 12px; }
+  & .iw-concept-navigation section { margin-bottom: 8px; }
+  & .iw-concept-navigation h3 { border: 0; margin: 0 0 4px; font-size: var(--iw-discipline-detail); color: var(--iw-color-bronze-light); }
+  & .iw-concept-navigation section > div { gap: 2px; }
+  & button.iw-concept-tab { min-height: 34px; height: auto; padding: 3px 5px; font-size: var(--iw-discipline-text); }
+  & button.iw-concept-tab small { color: var(--iw-secondary); }
+  & button.iw-concept-tab.learned small { color: var(--iw-color-bronze-light); }
+
+  & :is(.iw-element-resources small, .iw-element-settings small, .iw-element-general small, .iw-element-job small,
+    .iw-element-cost dt, .iw-element-ability > summary small, .iw-element-grants span, .iw-element-grants small,
+    .iw-concept-training-status, .iw-concept-tab small, .iw-concept-heading > div > span, .iw-concept-training-title span,
+    .iw-concept-training > small, .iw-concept-abilities-heading span, .iw-concept-uses small, .iw-concept-requirement,
+    .iw-concept-limit, .iw-concept-abilities .iw-element-ability > summary .iw-element-tier) {
+    font-size: var(--iw-discipline-detail);
+  }
+  & :is(.iw-element-help > summary, .iw-element-help p, .iw-element-settings label, .iw-element-settings select,
+    .iw-element-general button, .iw-element-general span, .iw-element-job span, .iw-element-job button,
+    .iw-concept-comprehension p, .iw-concept-training-title strong, .iw-element-train, .iw-element-description :is(p,h5,li),
+    .iw-concept-abilities .iw-element-ability > summary > span:first-child, .iw-concept-uses button, .iw-concept-uses p,
+    .iw-concept-resolution p, .iw-element-ability-actions button) {
+    font-size: var(--iw-discipline-text);
+  }
+  & .iw-concept-training { gap: 7px; margin-bottom: 12px; padding: 10px 12px; }
+  & .iw-concept-abilities-heading h4 { font-size: calc(var(--iw-discipline-text) + 2px); color: var(--iw-color-bronze-light); }
+  & .iw-concept-abilities .iw-element-ability { scroll-margin-block-start: 6px; }
+  & .iw-concept-abilities .iw-element-ability > summary { min-height: 41px; padding: 8px 10px; }
+  & .iw-concept-abilities .iw-element-ability-body { padding: 9px 0 0; margin: 0 10px 10px; }
+  & .iw-concept-abilities .iw-element-ability.learned > summary .iw-element-tier { color: var(--iw-color-bronze-light); }
+  & :is(.iw-concept-uses small,.iw-element-grants article,.iw-element-active article) { flex-wrap: wrap; }
+  & .iw-element-description.active { color: var(--iw-text); }
+
+  @container iw-concepts (min-width: 540px) {
+    & .iw-concept-atlas { grid-template-columns: 163px minmax(0,1fr); }
+    & .iw-concept-navigation {
+      position: sticky;
+      display: block;
+      padding: 0 8px 0 0;
+      border-right: 1px solid var(--iw-faint);
+      border-bottom: 0;
+    }
+    & .iw-concept-navigation section > div { display: grid; }
+    & button.iw-concept-tab {
+      display: grid;
+      grid-template-columns: 26px minmax(0,1fr) auto;
+      max-width: none;
+      gap: 6px;
+      text-align: left;
+    }
+    & button.iw-concept-tab small { position: static; }
+    & button.iw-concept-tab.active { border-left: 2px solid var(--iw-gold); border-bottom: 1px solid var(--iw-line); }
+  }
+  @container iw-concepts (max-width: 539.98px) {
+    & .iw-concept-jump { flex-grow: 1; }
+    & .iw-concept-navigation section > div { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,85px),1fr)); }
+    & button.iw-concept-tab {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: none;
+      gap: 2px 5px;
+      padding-inline: 2px;
+      border-color: var(--iw-faint);
+    }
+    & button.iw-concept-tab .iw-element-icon { justify-self: end; }
+    & button.iw-concept-tab span { grid-column: 1 / -1; }
+    & button.iw-concept-tab small { position: static; grid-area: 1 / 2; justify-self: start; font-weight: 600; }
+    & button.iw-concept-tab.active { border-bottom-color: var(--iw-gold); }
+    & .iw-concept-abilities .iw-element-ability > summary .iw-element-tier { white-space: normal; max-width: 10ch; }
+  }
+}
+
+.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .window-content .tab-body > .tab.iw-professions.iw-professions-content {
+  font-size: var(--iw-discipline-text);
+  overflow-wrap: anywhere;
+
+  & .iw-professions-heading { flex-wrap: wrap; gap: 6px 12px; margin-bottom: 9px; padding-bottom: 8px; }
+  & .iw-profession-rank-benefit { padding: 6px 10px; margin-bottom: 10px; }
+  & .iw-profession-tabs { margin-bottom: 10px; padding: 0; border: 0; }
+  & .iw-profession-tab:has(.iw-profession-icon-painted) { height: auto; min-height: 58px; white-space: normal; }
+  & .iw-profession-tab.active { color: var(--iw-color-text); }
+  & .iw-profession-tabs .iw-profession-icon-painted { width: 31px; height: 31px; }
+  & .iw-profession-hero { min-height: 0; padding: 12px 15px; }
+  & .iw-profession-title-line { margin-bottom: 6px; }
+  & .iw-profession-hero-actions { margin-top: 8px; }
+  & :is(.iw-profession-catalog-action, .iw-profession-add, .iw-profession-start, .iw-profession-product-actions .iw-profession-catalog-action) {
+    min-height: 30px;
+    max-width: 100%;
+    white-space: normal;
+    font-size: var(--iw-discipline-detail);
+  }
+  & :is(.iw-profession-global-state, .iw-profession-title-line .iw-profession-rank-label, .iw-profession-level-medallion span,
+    .iw-profession-level-gallery span, .iw-profession-study-line, .iw-profession-kit summary > span,
+    .iw-profession-tool-quantity, .iw-refinement-reference header > span, .iw-refinement-reference summary > span,
+    .iw-refinement-reference thead th, .iw-profession-toxicity-status, .iw-profession-toxicity-details,
+    .iw-profession-toxicity-title > strong > span, [data-profession-filter-count], [data-profession-group-count],
+    .iw-profession-product-meta, .iw-profession-product-availability, .iw-profession-ledger-label > span,
+    .iw-profession-profile label, .iw-profession-record-copy p, .iw-profession-status-label, select.iw-profession-status) {
+    color: var(--iw-color-muted);
+    font-size: var(--iw-discipline-detail);
+  }
+  & .iw-profession-toxicity-status.blocked { color: var(--iw-color-danger-light); }
+  & :is(.iw-profession-tab, .iw-profession-hero-copy > p, .iw-profession-kit summary, .iw-profession-kit-content :is(h3,ul,p),
+    .iw-profession-tool-list button, .iw-refinement-reference :is(table,summary,p), .iw-profession-beast-work :is(h3,p),
+    .iw-profession-product-copy h4, .iw-profession-product-copy > p, .iw-profession-product-group > header h4,
+    .iw-profession-empty :is(strong,p), .iw-profession-profile :is(input,textarea), .iw-profession-record-name) {
+    font-size: var(--iw-discipline-text);
+  }
+  & :is(.iw-profession-empty p, .iw-profession-kit-content p) { color: var(--iw-color-muted); }
+  & .iw-profession-kit summary { min-height: 36px; }
+  & .iw-profession-level-gallery { padding-inline: 10px; }
+  & .iw-profession-study-line { padding-inline: 12px; }
+  & .iw-profession-tool-list button { min-width: 0; white-space: normal; }
+  & .iw-profession-catalog-heading {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    align-items: center;
+    gap: 6px 10px;
+    padding: 7px 0;
+    background: var(--iw-bg);
+  }
+  & :is(.iw-profession-catalog-heading > div:first-child,.iw-profession-ledger-label) { flex-wrap: wrap; gap: 4px 10px; }
+  & .iw-profession-catalog-heading > div:first-child { margin-right: auto; }
+  & :is(.iw-profession-catalog-heading h3,.iw-profession-ledger-label h3) { font-size: calc(var(--iw-discipline-text) + 2px); color: var(--iw-color-bronze-light); }
+  & :is(.iw-profession-level-filter,.iw-profession-search input) {
+    min-width: 0;
+    height: 32px;
+    padding: 4px 8px;
+    font: 400 var(--iw-discipline-text)/1.4 "Segoe UI", Arial, sans-serif;
+  }
+  & .iw-profession-level-filter { width: auto; flex: none; }
+  & .iw-profession-search { flex: 0 1 180px; }
+  & .iw-profession-product { gap: 9px; padding-block: 10px; }
+  & .iw-profession-product-actions button { scroll-margin-block-start: 54px; }
+  & .iw-profession-product-meta span:first-child { color: var(--iw-color-accent-bright); }
+  & .iw-profession-product-copy > p { display: block; overflow: visible; line-height: 1.45; min-height: 2.9em; }
+  & .iw-profession-record-tools { max-width: none; }
+  & .iw-profession-record-name { white-space: normal; }
+  & .iw-profession-icon-button { width: 29px; height: 29px; color: var(--iw-secondary); }
+  & select.iw-profession-status { width: auto; min-height: 29px; }
+  & .iw-profession-empty { padding: 12px 14px; gap: 5px; }
+
+  @container iw-professions (max-width: 680px) {
+    & .iw-profession-level-gallery { grid-template-columns: repeat(5,minmax(0,1fr)); }
+    & .iw-profession-record { grid-template-columns: minmax(0,1fr); }
+    & .iw-profession-record-tools { justify-content: flex-start; }
+  }
+  @container iw-professions (max-width: 520px) {
+    & .iw-profession-catalog-heading > div:first-child { flex-basis: 100%; }
+    & .iw-profession-search { flex: 1 1 120px; min-width: 0; }
+    & .iw-profession-product-actions button { scroll-margin-block-start: 84px; }
+    & .iw-profession-tabs { grid-template-columns: repeat(auto-fit,minmax(min(100%,80px),1fr)); }
+    & .iw-profession-kit summary > span { float: none; display: block; margin-left: 16px; }
+    & .iw-profession-level-gallery li { padding-inline: 0; }
+  }
+}

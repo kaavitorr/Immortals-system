@@ -1,3 +1,4 @@
+import { systemFlags } from "../../systems/system-flags.mjs";
 import {controlledFlameInvestment} from '../../systems/elemental-flames.mjs';
 import Ruleset, { MAX_VANTAGENS } from "../../systems/ruleset.mjs";
 import { getScaleOptions } from "../actor/jj/jj-scale.mjs";
@@ -16,7 +17,7 @@ export function hasLegacy2Activation(activity) {
 
 export function energyPayer(actor) {
   if (Ruleset.isRestringido(actor)) return actor;
-  const summon = actor?.flags?.JujutsuLegacy?.summon ?? actor?.flags?.["Immortals-system"]?.summon;
+  const summon = systemFlags(actor)?.summon;
   if (summon?.origin && summon.consumeSummoner === true) {
     try { const doc = fromUuidSync(summon.origin); return doc?.actor ?? (doc?.system?.energy ? doc : doc?.parent?.system?.energy ? doc.parent : actor); }
     catch { /* The actor pays if the originating document no longer exists. */ }

@@ -1,3 +1,4 @@
+import { systemFlags, migrateSystemFlags } from "./systems/system-flags.mjs";
 import { formatIdentifier, log } from "./utils.mjs";
 
 /**
@@ -519,10 +520,15 @@ export async function migrateSettings() {
  */
 export function migrateActorData(actor, actorData, migrationData, flags={}, { actorUuid }={}) {
   const updateData = {};
+  migrateSystemFlags(actorData);
+  if ( actorData.flags?.["Immortals-system"]?.persistSourceMigration ) {
+    flags.persistSourceMigration = true;
+    updateData["flags.Immortals-system.persistSourceMigration"] = _del;
+  }
   _migrateTokenImage(actorData, updateData);
   if ( (flags.bypassVersionCheck || foundry.utils.isNewerVersion("6.0.0", actorData._stats?.systemVersion))
     && !actor.isToken && (actor.system.traits?.size === "sm") && !actorData.prototypeToken.ring.enabled ) {
-    updateData["prototypeToken.flags.dnd5e.lockScale"] = true;
+    updateData["prototypeToken.flags.Immortals-system.lockScale"] = true;
   }
   _migrateActorAC(actorData, updateData);
   _migrateActorFlags(actorData, updateData);
@@ -531,7 +537,7 @@ export function migrateActorData(actor, actorData, migrationData, flags={}, { ac
 
   // Migrate embedded effects
   if ( actorData.effects ) {
-    const effects = migrateEffects(actorData, migrationData);
+    const effects = migrateEffects(actorData, migrationData, undefined, flags);
     if ( foundry.utils.isNewerVersion("3.1.0", actorData._stats?.systemVersion) ) {
       migrateCopyActorTransferEffects(actorData, effects, { actorUuid });
     }
@@ -616,16 +622,17 @@ export function migrateActorData(actor, actorData, migrationData, flags={}, { ac
  */
 export function migrateItemData(item, itemData, migrationData, flags={}) {
   const updateData = {};
+  migrateSystemFlags(itemData);
   _migrateDocumentIcon(itemData, updateData, migrationData);
   _migrateItemUses(item, itemData, updateData, flags);
 
   // Migrate embedded effects
   if ( itemData.effects ) {
-    const riders = foundry.utils.getProperty(itemData, "flags.JujutsuLegacy.riders.effect");
-    if ( riders?.length ) updateData["flags.JujutsuLegacy.riders.effect"] = riders;
+    const riders = foundry.utils.getProperty(itemData, "flags.Immortals-system.riders.effect");
+    if ( riders?.length ) updateData["flags.Immortals-system.riders.effect"] = [...riders];
     const effects = migrateEffects(itemData, migrationData, updateData, flags);
-    if ( riders?.length === updateData["flags.JujutsuLegacy.riders.effect"]?.length ) {
-      delete updateData["flags.JujutsuLegacy.riders.effect"];
+    if ( riders?.length === updateData["flags.Immortals-system.riders.effect"]?.length ) {
+      delete updateData["flags.Immortals-system.riders.effect"];
     }
     if ( effects.length > 0 ) updateData.effects = effects;
   }
@@ -645,13 +652,13 @@ export function migrateItemData(item, itemData, migrationData, flags={}) {
   }
 
   // Migrate properties
-  const migratedProperties = foundry.utils.getProperty(itemData, "flags.JujutsuLegacy.migratedProperties");
+  const migratedProperties = foundry.utils.getProperty(itemData, "flags.Immortals-system.migratedProperties");
   if ( migratedProperties?.length ) {
     flags.persistSourceMigration = true;
     const properties = new Set(foundry.utils.getProperty(itemData, "system.properties") ?? [])
       .union(new Set(migratedProperties));
     updateData["system.properties"] = Array.from(properties);
-    updateData["flags.dnd5e.migratedProperties"] = _del;
+    updateData["flags.Immortals-system.migratedProperties"] = _del;
   }
 
   // Migrate gear property
@@ -689,9 +696,9 @@ export function migrateItemData(item, itemData, migrationData, flags={}) {
     }
   }
 
-  if ( foundry.utils.getProperty(itemData, "flags.JujutsuLegacy.persistSourceMigration") ) {
+  if ( foundry.utils.getProperty(itemData, "flags.Immortals-system.persistSourceMigration") ) {
     flags.persistSourceMigration = true;
-    updateData["flags.dnd5e.persistSourceMigration"] = _del;
+    updateData["flags.Immortals-system.persistSourceMigration"] = _del;
   }
 
   return updateData;
@@ -714,14 +721,18 @@ export function migrateEffects(parent, migrationData, itemUpdateData, flags={}) 
     let effectUpdate = migrateEffectData(effectData, migrationData, {
       bypassVersionCheck: flags.bypassVersionCheck, parent
     });
-    if ( effectData.flags?.dnd5e?.rider ) {
-      itemUpdateData["flags.dnd5e.riders.effect"] ??= [];
-      itemUpdateData["flags.dnd5e.riders.effect"].push(effectData._id);
-      effectUpdate["flags.dnd5e.rider"] = _del;
-    }
-    if ( effectData.flags?.dnd5e?.persistSourceMigration ) {
-      flags.persistSourceMigration = true;
-      effectUpdate["flags.dnd5e.persistSourceMigration"] = _del;
+    migrateSystemFlags(effectData);
+    for ( const scope of ["Immortals-system", "dnd5e"] ) {
+      const effectFlags = effectData.flags?.[scope];
+      if ( itemUpdateData && effectFlags?.rider ) {
+        const ids = itemUpdateData["flags.Immortals-system.riders.effect"] ??= [];
+        if ( !ids.includes(effectData._id) ) ids.push(effectData._id);
+        effectUpdate["flags." + scope + ".rider"] = _del;
+      }
+      if ( effectFlags?.persistSourceMigration ) {
+        flags.persistSourceMigration = true;
+        effectUpdate["flags." + scope + ".persistSourceMigration"] = _del;
+      }
     }
     if ( !foundry.utils.isEmpty(effectUpdate) ) {
       effectUpdate._id = effectData._id;
@@ -813,19 +824,27 @@ export function migrateMacroData(macro, migrationData) {
  */
 export function migrateMessageData(messageData) {
   const updateData = {};
-  const { flags } = messageData;
-  const targets = flags?.dnd5e?.targets?.map(({ ac, img, name, uuid }) => ({ ac, img, name, actor: uuid }));
-  if ( targets ) updateData["flags.dnd5e.targets"] = _del;
+  const { flags } = migrateSystemFlags(messageData);
+  const data = { ...flags?.dnd5e, ...flags?.["Immortals-system"] };
+  const clear = key => {
+    for ( const scope of ["Immortals-system", "dnd5e"] ) {
+      if ( foundry.utils.getProperty(flags?.[scope] ?? {}, key) !== undefined ) {
+        updateData["flags." + scope + "." + key] = _del;
+      }
+    }
+  };
+  const targets = data.targets?.map(({ ac, img, name, uuid }) => ({ ac, img, name, actor: uuid }));
+  if ( targets ) clear("targets");
 
-  const origin = flags?.dnd5e?.originatingMessage;
-  if ( origin ) updateData["flags.dnd5e.originatingMessage"] = _del;
+  const origin = data.originatingMessage;
+  if ( origin ) clear("originatingMessage");
 
   const sources = {};
   for ( const key of ["activity", "item"] ) {
-    const { id, type, uuid } = flags?.dnd5e?.[key] ?? {};
+    const { id, type, uuid } = data[key] ?? {};
     if ( id || type || uuid ) {
       sources[key] = { id, type, uuid };
-      updateData[`flags.dnd5e.${key}`] = _del;
+      clear(key);
     }
   }
 
@@ -836,10 +855,10 @@ export function migrateMessageData(messageData) {
     return updateData;
   }
 
-  const rollType = flags?.dnd5e?.roll?.type;
+  const rollType = data.roll?.type;
 
-  if ( (flags?.dnd5e?.messageType === "usage") || flags?.dnd5e?.use ) {
-    const use = flags.JujutsuLegacy.use;
+  if ( (data.messageType === "usage") || data.use ) {
+    const use = data.use;
     updateData.type = "usage";
     updateData.system = _replace({
       ...messageData.system,
@@ -852,23 +871,23 @@ export function migrateMessageData(messageData) {
       scaling: use?.scaling,
       level: use?.spellLevel
     });
-    updateData["flags.dnd5e.scaling"] = _del;
-    updateData["flags.dnd5e.use.cause"] = _del;
-    updateData["flags.dnd5e.use.concentrationId"] = _del;
-    updateData["flags.dnd5e.use.consumed"] = _del;
-    updateData["flags.dnd5e.use.effects"] = _del;
-    updateData["flags.dnd5e.use.spellLevel"] = _del;
+    clear("scaling");
+    clear("use.cause");
+    clear("use.concentrationId");
+    clear("use.consumed");
+    clear("use.effects");
+    clear("use.spellLevel");
   }
 
-  else if ( flags?.dnd5e?.bastion ) {
-    const bastion = flags.JujutsuLegacy.bastion;
+  else if ( data.bastion ) {
+    const bastion = data.bastion;
     updateData.type = "orders" in bastion ? "bastionTurn" : "bastionAttack";
     updateData.system = _replace(bastion);
-    updateData["flags.dnd5e.bastion"] = _del;
+    clear("bastion");
   }
 
   else if ( (rollType === "ability") || (rollType === "skill") || (rollType === "tool") ) {
-    const roll = flags.dnd5e.roll;
+    const roll = data.roll;
     const ability = roll.ability
       ?? CONFIG.DND5E.skills[roll.skillId]?.ability
       ?? CONFIG.DND5E.tools[roll.toolId]?.ability
@@ -878,7 +897,7 @@ export function migrateMessageData(messageData) {
   }
 
   else if ( rollType === "save" ) {
-    const roll = flags.dnd5e.roll;
+    const roll = data.roll;
     updateData.type = "save";
     updateData.system = _replace({ origin, ability: roll.ability, resisted: roll.forceSuccess });
   }
@@ -889,7 +908,7 @@ export function migrateMessageData(messageData) {
   }
 
   else if ( rollType === "attack" ) {
-    const roll = flags.dnd5e.roll;
+    const roll = data.roll;
     updateData.type = "attack";
     updateData.system = _replace({
       ...sources,
@@ -904,7 +923,7 @@ export function migrateMessageData(messageData) {
 
   else if ( (rollType === "damage") || (rollType === "healing") ) {
     updateData.type = rollType;
-    updateData.system = _replace({ ...sources, origin, targets, onSave: flags.dnd5e.roll.damageOnSave ?? null });
+    updateData.system = _replace({ ...sources, origin, targets, onSave: data.roll.damageOnSave ?? null });
   }
 
   else if ( rollType === "generic" ) {
@@ -923,8 +942,8 @@ export function migrateMessageData(messageData) {
   }
 
   if ( updateData.type ) {
-    if ( rollType ) updateData["flags.dnd5e.roll"] = _del;
-    if ( flags.dnd5e.messageType ) updateData["flags.dnd5e.messageType"] = _del;
+    if ( rollType ) clear("roll");
+    if ( data.messageType ) clear("messageType");
   }
 
   return updateData;
@@ -974,7 +993,7 @@ export function migrateSceneData(scene, migrationData, { bypassVersionCheck }={}
     _migrateTokenImage(t, update);
     const size = t.delta?.system?.traits?.size ?? game.actors.get(t.actorId)?.system?.traits?.size;
     if ( (bypassVersionCheck || foundry.utils.isNewerVersion("6.0.0", scene._stats?.systemVersion))
-      && (size === "sm") && !t.ring.enabled ) update["flags.dnd5e.lockScale"] = true;
+      && (size === "sm") && !t.ring.enabled ) update["flags.Immortals-system.lockScale"] = true;
     if ( !game.actors.has(t.actorId) ) update.actorId = null;
     if ( !foundry.utils.isEmpty(update) ) arr.push({ ...update, _id: t._id });
     return arr;
@@ -1078,11 +1097,11 @@ function _migrateActorAC(actorData, updateData) {
  * @private
  */
 function _migrateActorFlags(actorData, updateData) {
-  const initiativeAdv = foundry.utils.getProperty(actorData, "flags.JujutsuLegacy.initiativeAdv");
+  const initiativeAdv = foundry.utils.getProperty(actorData, "flags.Immortals-system.initiativeAdv");
   if ( initiativeAdv ) {
     const key = "system.attributes.init.roll.mode";
     updateData[key] = Math.min(1, (foundry.utils.getProperty(actorData, key) ?? 0) + 1);
-    updateData["flags.dnd5e.initiativeAdv"] = _del;
+    updateData["flags.Immortals-system.initiativeAdv"] = _del;
   }
   return updateData;
 }
@@ -1295,13 +1314,13 @@ function _migrateEffectTransfer(effect, parent, updateData) {
  * @param {object} flags       Track the needs migration flag.
  */
 function _migrateItemUses(item, itemData, updateData, flags) {
-  const value = foundry.utils.getProperty(itemData, "flags.JujutsuLegacy.migratedUses");
+  const value = foundry.utils.getProperty(itemData, "flags.Immortals-system.migratedUses");
   const max = foundry.utils.getProperty(item, "system.uses.max");
   if ( (value !== undefined) && (max !== undefined) && Number.isNumeric(value) && Number.isNumeric(max) ) {
     foundry.utils.setProperty(updateData, "system.uses.spent", parseInt(max) - parseInt(value));
     flags.persistSourceMigration = true;
   }
-  if ( value !== undefined ) updateData["flags.dnd5e.migratedUses"] = _del;
+  if ( value !== undefined ) updateData["flags.Immortals-system.migratedUses"] = _del;
 }
 
 /* -------------------------------------------- */
@@ -1330,8 +1349,8 @@ function _migrateMacroCommands(macro, updateData) {
  */
 export async function purgeFlags(pack) {
   const cleanFlags = flags => {
-    const flags5e = flags.JujutsuLegacy || null;
-    return flags5e ? {dnd5e: flags5e} : {};
+    const current = systemFlags({ flags });
+    return current ? { "Immortals-system": current } : {};
   };
   await pack.configure({locked: false});
   const content = await pack.getDocuments();

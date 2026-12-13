@@ -1,3 +1,4 @@
+import { grantSourceId } from "../../systems/advancement-grants.mjs";
 import SubclassFlow from "../../applications/advancement/subclass-flow.mjs";
 import { SubclassValueData } from "../../data/advancement/subclass-data.mjs";
 import Advancement from "./advancement.mjs";
@@ -64,10 +65,11 @@ export default class SubclassAdvancement extends Advancement {
   async apply(level, { retainedData={}, uuid }={}, options={}) {
     if ( options.initial ) return;
 
-    const useRetained = uuid === foundry.utils.getProperty(retainedData, "flags.JujutsuLegacy.sourceId");
+    const useRetained = uuid && (uuid === grantSourceId(retainedData));
     let itemData = useRetained ? retainedData : null;
     if ( !itemData ) {
       itemData = await this.createItemData(uuid);
+      if ( !itemData ) return;
       delete itemData.flags?.["Immortals-system"]?.advancementOrigin;
       delete itemData.flags?.["Immortals-system"]?.advancementRoot;
       foundry.utils.setProperty(itemData, "system.classIdentifier", this.item.identifier);
@@ -86,7 +88,7 @@ export default class SubclassAdvancement extends Advancement {
     this.actor.updateSource({ items: [data] });
     this.updateSource({
       value: {
-        document: data._id, uuid: data._stats?.compendiumSource ?? data.flags?.["Immortals-system"]?.sourceId
+        document: data._id, uuid: grantSourceId(data)
       }
     });
   }

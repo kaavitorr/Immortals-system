@@ -1160,7 +1160,7 @@ export default class CompendiumBrowser extends Application5e {
         && sources.has(p.collection)
 
         // If types are set and specified in compendium flag, only include those that include the correct types
-        && (!types.size || !p.metadata.flags?.JujutsuLegacy?.types || new Set(p.metadata.flags.JujutsuLegacy.types).intersects(types)))
+        && (!types.size || !p.metadata.flags?.["Immortals-system"]?.types || new Set(p.metadata.flags["Immortals-system"].types).intersects(types)))
 
       // Generate an index based on the needed fields
       .map(async p => {
@@ -1173,7 +1173,7 @@ export default class CompendiumBrowser extends Application5e {
             return i;
           }).filter(i =>
             (!types.size || (types.has(i.type)
-              && (!p.metadata.flags?.JujutsuLegacy?.types || p.metadata.flags.JujutsuLegacy.types.includes(i.type))))
+              && (!p.metadata.flags?.["Immortals-system"]?.types || p.metadata.flags["Immortals-system"].types.includes(i.type))))
               && Filter.performCheck(i, filters)
           );
         } catch (error) {

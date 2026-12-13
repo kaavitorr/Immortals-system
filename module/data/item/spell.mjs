@@ -266,7 +266,7 @@ export default class SpellData extends ItemDataModel.mixin(ActivitiesTemplate, I
 
   /** @override */
   get criticalThreshold() {
-    return this.parent?.actor?.flags.JujutsuLegacy?.spellCriticalThreshold ?? Infinity;
+    return this.parent?.actor?.flags["Immortals-system"]?.spellCriticalThreshold ?? Infinity;
   }
 
   /* -------------------------------------------- */
@@ -354,7 +354,7 @@ export default class SpellData extends ItemDataModel.mixin(ActivitiesTemplate, I
   static _migrateComponentData(source) {
     const components = filteredKeys(source.system?.components ?? {});
     if ( components.length ) {
-      foundry.utils.setProperty(source, "flags.JujutsuLegacy.migratedProperties", components);
+      foundry.utils.setProperty(source, "flags.Immortals-system.migratedProperties", components);
     }
   }
 

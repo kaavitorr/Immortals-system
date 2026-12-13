@@ -1,3 +1,9 @@
+import { systemFlags } from "./system-flags.mjs";
+/** Read the origin of a retained grant from a document or its serialized data. */
+export function grantSourceId(item) {
+  return systemFlags(item)?.sourceId ?? item?._stats?.compendiumSource;
+}
+
 /** Currency and quantities belong to the native advancement preview, never render hooks. */
 const count = value => Number.isFinite(Number(value)) ? Math.max(0, Math.floor(Number(value))) : 0;
 export const grantItemQuantity = entry => Math.max(1, count(entry?.quantity ?? 1));

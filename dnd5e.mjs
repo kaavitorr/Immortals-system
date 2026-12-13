@@ -1,3 +1,4 @@
+import { systemFlags } from "./module/systems/system-flags.mjs";
 import {registerCultivationDestinyRuntime} from './module/systems/cultivation-destiny-runtime.mjs';
 import {registerMaterialFolderColors} from './module/systems/material-folder-colors.mjs';
 import {registerMaterialEconomyCompendium} from './module/systems/material-economy-compendium.mjs';
@@ -818,8 +819,7 @@ async function _handleMigration() {
     await game.settings.set("Immortals-system", "firstRun", false);
   }
 
-  const cv = dnd5e.settings.systemMigrationVersion || game.world.flags["Immortals-system"]?.version
-    || game.world.flags.JujutsuLegacy?.version;
+  const cv = dnd5e.settings.systemMigrationVersion || systemFlags(game.world)?.version;
   const totalDocuments = game.actors.size + game.scenes.size + game.items.size;
   if ( !cv && totalDocuments === 0 ) return game.settings.set("Immortals-system", "systemMigrationVersion", game.system.version);
   if ( cv && !foundry.utils.isNewerVersion(game.system.flags.needsMigrationVersion, cv) ) return;

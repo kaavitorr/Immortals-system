@@ -139,7 +139,7 @@ async function _importarBundleFeitico(item) {
     await item.update({ "flags.Immortals-system.-=feiticoBundle": null });
     ui.notifications.info(`Molde "${item.name}": ${toCreate.length} técnica(s)/manifestação(ões) importada(s).`);
   } catch ( err ) {
-    console.error("JujutsuLegacy | falha ao importar os filhos do Molde de Feitiço:", err);
+    console.error("Immortals-system | falha ao importar os filhos do Molde de Feitiço:", err);
   }
 }
 

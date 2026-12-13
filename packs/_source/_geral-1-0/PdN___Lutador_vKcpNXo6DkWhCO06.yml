@@ -53,7 +53,7 @@ effects:
         specialDuration: []
       core:
         overlay: false
-      JujutsuLegacy:
+      Immortals-system:
         riders:
           statuses: []
     _stats:

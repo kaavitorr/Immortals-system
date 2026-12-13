@@ -1,3 +1,4 @@
+import { grantSourceId } from "../../systems/advancement-grants.mjs";
 import Actor5e from "../../documents/actor/actor.mjs";
 import CompendiumBrowser from "../compendium-browser.mjs";
 import ItemGrantFlow from "./item-grant-flow-v2.mjs";
@@ -153,7 +154,8 @@ export default class ItemChoiceFlow extends ItemGrantFlow {
       isCurrentLevel: true,
       items: [...this.pool, ...dropped].reduce((arr, item) => {
         const { id, name, img } = item;
-        const uuid = item.flags.JujutsuLegacy?.sourceId ?? item.uuid;
+        // A compendium entry can itself be a copy. Keep the configured option's UUID.
+        const uuid = this.pool.includes(item) || selected.has(item.uuid) ? item.uuid : grantSourceId(item) ?? item.uuid;
         const validFeature = !item.system.assertPrerequisites || (item.system.assertPrerequisites(
           this.advancement.actor, { added, removed, level: this.featureLevel }
         ) === true);

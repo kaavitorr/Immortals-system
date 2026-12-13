@@ -1,3 +1,5 @@
+import {mountSheetNavigation} from "./sheet-navigation.mjs";
+
 const WINDOW_ICONS = {
   toggleControls: '<circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/>',
   copyUuid: '<rect x="8" y="8" width="12" height="13" rx="1"/><path d="M16 8V3H4v13h4"/>',
@@ -34,4 +36,5 @@ export function mountLegacy2Layout(element) {
   const navigation = element.querySelector(".jj2-tabs-nav");
   if ( attributes && attributes.parentElement !== main ) main.append(attributes);
   if ( navigation && navigation.parentElement !== main ) main.append(navigation);
+  mountSheetNavigation(element);
 }

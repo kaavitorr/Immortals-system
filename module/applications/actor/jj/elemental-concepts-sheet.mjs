@@ -1,3 +1,4 @@
+import {jumpToSection} from "./sheet-navigation.mjs";
 import {setElementalTimeZoneOccupants,endElementalTimeZone} from '../../../systems/elemental-time-zones.mjs';
 import {elementalTimeZones} from '../../../systems/elemental-local-time.mjs';
 import {endElementalPrisonUpkeep,effectiveElementalPrison} from '../../../systems/elemental-prison-maintenance.mjs';
@@ -128,6 +129,29 @@ async function configureElementalGrant(sheet,target,create){return runAction(she
  if(!choice||!sheet.isEditable||!actor.isOwner)return;
  await withElementalActorLock(actor,'grant:'+slot.id,async()=>{const item=actor.items.get(choice.id);if(choice.purpose&&item)await item.update({['flags.'+scope+'.elementalTechnique']:{nature:'support',purpose:choice.purpose}});const result=await assignElementalGrant(actor,slot.id,item?.uuid);await actor.update(result.updates);});
  });}
+/** One selected element per sheet, including when navigating without edit permission. */
+function showElement(sheet, id, reveal = false) {
+  if (!Object.hasOwn(CONCEITO_POR_ID, id)) return;
+  sheet._elementSelected = id;
+  const tab = sheet.element?.querySelector(".elemental-concepts-tab");
+  if (!tab) return;
+  for (const button of tab.querySelectorAll('[data-action="selectElementalConcept"]')) {
+    const active = button.dataset.element === id;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-selected", String(active));
+    button.tabIndex = active ? 0 : -1;
+  }
+  for (const pane of tab.querySelectorAll("[data-element-workspace]")) {
+    pane.hidden = pane.dataset.elementWorkspace !== id;
+  }
+  if (reveal) {
+    const pane = tab.querySelector("[data-element-workspace]:not([hidden])");
+    const viewport = tab.getBoundingClientRect();
+    const heading = pane?.querySelector(".iw-concept-heading")?.getBoundingClientRect();
+    if (heading && (heading.top < viewport.top || heading.bottom > viewport.bottom)) jumpToSection(tab, pane);
+  }
+}
+
 export const elementalConceptActions={
  confirmWoodHeartDeath:function(){return runAction(this,()=>performElementalWoodHeartAction(this.actor,'confirmDeath'));},
  restoreWoodHeart:function(){return runAction(this,()=>performElementalWoodHeartAction(this.actor,'restore'));},
@@ -158,7 +182,7 @@ export const elementalConceptActions={
  createElementalGrant:function(_e,target){return configureElementalGrant(this,target,true);},
  assignElementalGrant:function(_e,target){return configureElementalGrant(this,target,false);},
  openElementalGrant:function(_e,target){const item=Array.from(this.actor.items??[]).find(i=>i.uuid===target.dataset.uuid);return item?.sheet?.render(true);},
- selectElementalConcept:function(_e,target){const id=target.dataset.element;if(!CONCEITO_POR_ID[id])return;this._elementSelected=id;const tab=this.element?.querySelector('.elemental-concepts-tab');if(!tab)return;for(const button of tab.querySelectorAll('[data-action="selectElementalConcept"]')){const active=button.dataset.element===id;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));}for(const pane of tab.querySelectorAll('[data-element-workspace]'))pane.hidden=pane.dataset.elementWorkspace!==id;},
+ selectElementalConcept:function(event,target){showElement(this,target.dataset.element,event?.detail > 0);},
  useIntegratedElementalAbility:function(_e,target){return runAction(this,async()=>{const item=this.actor.items?.get?.(target.dataset.itemId);if(!item?.flags?.[scope]?.elementalDerived)throw new Error('Esta habilidade ainda não está integrada à ficha.');const activity=item.system?.activities?.get?.(target.dataset.activityId);if(!activity?.use)throw new Error('Atividade elemental indisponível.');return await activity.use();});},
  removeElementalFrost:function(){return runAction(this,async()=>removeElementalFrost(this.actor,1));},
  trainElementalConcept:function(_e,t){return train(this,t);},advanceElementalAbility:function(_e,t){return changeAbility(this,t,'advance');},undoElementalAbility:function(_e,t){return changeAbility(this,t,'undo');},
@@ -171,8 +195,38 @@ export const elementalConceptActions={
 export function bindElementalConceptsSheet(sheet){
  const tab=sheet.element.querySelector('.elemental-concepts-tab');if(!tab)return;
  sheet._elementOpenSections??=new Set();
+ const [jump] = tab.querySelectorAll("[data-element-jump]");
+ if (jump && !jump.dataset.bound) {
+   jump.dataset.bound = "1";
+   jump.addEventListener("change", event => {
+     event.stopPropagation();
+     const option = jump.selectedOptions[0];
+     if (!option?.value) return;
+     const section = Array.from(tab.querySelectorAll("details[data-element-section]"))
+       .find(entry => entry.dataset.elementSection === option.value);
+     jump.value = "";
+     if (!section) return;
+     showElement(sheet, option.dataset.element);
+     section.open = true;
+     section.querySelector("summary").focus({preventScroll: true});
+     jumpToSection(tab, section);
+   });
+ }
  const tabs=Array.from(tab.querySelectorAll('[data-action="selectElementalConcept"]'));
- for(const button of tabs){if(button.dataset.keyboardBound)continue;button.dataset.keyboardBound='1';button.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key))return;event.preventDefault();const current=tabs.indexOf(button),next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(current+(['ArrowLeft','ArrowUp'].includes(event.key)?-1:1)+tabs.length)%tabs.length;tabs[next].focus();tabs[next].click();});}
+ for (const button of tabs) {
+   if (button.dataset.keyboardBound) continue;
+   button.dataset.keyboardBound = "1";
+   button.addEventListener("keydown", event => {
+     if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
+     event.preventDefault();
+     event.stopPropagation();
+     const delta = ["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 1;
+     const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1
+       : (tabs.indexOf(button) + delta + tabs.length) % tabs.length;
+     tabs[next].focus();
+     tabs[next].click();
+   });
+ }
 
  for(const details of tab.querySelectorAll('details[data-element-section]')){
   if(details.dataset.bound)continue;details.dataset.bound='1';details.open=sheet._elementOpenSections.has(details.dataset.elementSection);

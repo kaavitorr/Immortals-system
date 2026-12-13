@@ -1,4 +1,11 @@
 <section class="tab {{ tab.cssClass }} jj2-page jj2-effects-page" data-tab="{{ tab.id }}" data-group="{{ tab.group }}">
-  <header class="jj2-page-heading jj2-manga-heading iw-tab-heading jj2-effects-heading"><h2>{{#with jj2.tabImages.effects as |image|}}<img class="iw-tab-heading-art" src="{{image}}" alt="" aria-hidden="true" width="28" height="28" draggable="false">{{else}}{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="effects" }}{{/with}}Efeitos</h2><output aria-label="Total de efeitos">{{ jj2EffectsCount }}<small>efeitos</small></output></header>
-  {{> "dnd5e.active-effects" }}
+  <header class="jj2-page-heading jj2-manga-heading iw-tab-heading jj2-effects-heading"><h2>{{#with jj2.tabImages.effects as |image|}}<img class="iw-tab-heading-art" src="{{image}}" alt="" aria-hidden="true" width="28" height="28" draggable="false">{{else}}{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="effects" }}{{/with}}Efeitos</h2>
+    {{#if jj2EffectsCount includeZero=true}}<output aria-label="Total de efeitos">{{ jj2EffectsCount }}<small>{{#if (eq jj2EffectsCount 1)}}efeito{{else}}efeitos{{/if}}</small></output>{{/if}}
+    {{#if (and owner (not locked))}}<button type="button" class="jj2-action iw-list-add always-interactive" data-action="addDocument">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="add" }}Adicionar efeito</button>{{/if}}
+  </header>
+  {{> "dnd5e.active-effects" effectsSearchLabel="Buscar efeitos" }}
+  <p class="iw-list-status" role="status">
+    <span class="iw-no-entries">Nenhum efeito registrado.</span>
+    <span class="iw-no-results">Nenhum efeito encontrado. Limpe a busca para ver todos.</span>
+  </p>
 </section>

@@ -353,7 +353,7 @@ export default class BaseActivityData extends foundry.abstract.DataModel {
       uses: this.transformUsesData(source, options)
     }, options);
     foundry.utils.setProperty(source, `system.activities.${activityData._id}`, activityData);
-    foundry.utils.setProperty(source, "flags.JujutsuLegacy.persistSourceMigration", true);
+    foundry.utils.setProperty(source, "flags.Immortals-system.persistSourceMigration", true);
   }
 
   /* -------------------------------------------- */
@@ -928,7 +928,7 @@ export default class BaseActivityData extends foundry.abstract.DataModel {
   getRollData(options={}) {
     const rollData = this.item.getRollData(options);
     rollData.activity = { ...this };
-    rollData.consumed = this.item.flags.JujutsuLegacy?.consumed;
+    rollData.consumed = this.item.flags["Immortals-system"]?.consumed;
     // 2.0: @mod é o atributo INTEIRO (CON 8 = +8, INT 3 = +3), não o
     // modificador d20 do 1.0 (8 → −1, 3 → −4)
     const abilityId2 = options.roll?.ability ?? this.ability;

@@ -205,7 +205,9 @@ export function buildLegacy2Context(actor, config, ruleset) {
   const deslocamentoPadrao = Math.max(0, ...movementValues);
   const deslocamentoVoo = Math.max(0, Number(movement.speeds?.fly) || 0);
   return {
-    techniqueDC: { ...techniqueDC,
+    // The sheet shows only the base roll. Activity bonuses are applied at roll time.
+    techniqueAttack: Math.floor(techniqueDC.attribute / 2),
+    techniqueDC: { ...techniqueDC, principalLabel: abilityConfig[techniqueDC.ability]?.label ?? techniqueDC.ability,
       tooltip: `10 + (${abilityConfig[techniqueDC.ability]?.label ?? techniqueDC.ability} (${techniqueDC.attribute})`
         + ` + ${abilityConfig.con?.label ?? "Constituição"} (${techniqueDC.constitution})) ÷ 2 = ${techniqueDC.value}` },
     creationPending: canStartCreation(actor),

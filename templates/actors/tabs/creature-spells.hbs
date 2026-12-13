@@ -1,14 +1,26 @@
 <section class="tab {{ tab.cssClass }} iw-techniques-page" data-tab="{{ tab.id }}" data-group="{{ tab.group }}">
-    <header class="jj2-page-heading iw-tab-heading"><h2>{{#with jj2.tabImages.spells as |image|}}<img class="iw-tab-heading-art" src="{{image}}" alt="" aria-hidden="true" width="28" height="28" draggable="false">{{else}}{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="energy" }}{{/with}}Técnicas</h2></header>
+    <header class="jj2-page-heading iw-tab-heading"><h2>{{#with jj2.tabImages.spells as |image|}}<img class="iw-tab-heading-art" src="{{image}}" alt="" aria-hidden="true" width="28" height="28" draggable="false">{{else}}{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="energy" }}{{/with}}Técnicas</h2>
+        {{#if (and jj2 owner (not locked))}}<button type="button" class="jj2-action iw-list-add always-interactive" data-action="addDocument">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="add" }}Adicionar técnica</button>{{/if}}
+    </header>
+    {{#if jj2.techniqueDC}}
+    <dl class="iw-technique-summary" aria-label="Valores base das técnicas">
+        <div><dt>Atributo principal</dt><dd>{{ jj2.techniqueDC.principalLabel }} {{ jj2.techniqueDC.attribute }}</dd></div>
+        <div data-tooltip="Metade do atributo principal, arredondada para baixo. Os bônus específicos entram na rolagem.">
+            <dt>Acerto base</dt><dd>1d20 {{ dnd5e-formatModifier jj2.techniqueAttack }}</dd>
+        </div>
+        <div data-tooltip="{{ jj2.techniqueDC.tooltip }}"><dt>CD das técnicas</dt><dd>{{ jj2.techniqueDC.value }}</dd></div>
+    </dl>
+    {{/if}}
     {{!-- Spellcasting --}}
+    {{#if spellcasting.length}}
     <section class="top">
         {{#each spellcasting}}
         <div class="spellcasting card {{#if primary}}primary{{/if}}" data-ability="{{ ability.ability }}">
             <div class="header">
-                <h3>{{ label }}</h3>
+                <h3>{{#if @root.jj2}}{{#if @root.isNPC}}Dados do NPC{{else}}Técnicas de classe{{/if}}{{else}}{{ label }}{{/if}}</h3>
                 {{#if @root.isNPC}}
                 {{#if (and @root.editable noSpellcaster)}}
-                <select name="system.attributes.spellcasting">
+                <select name="system.attributes.spellcasting" aria-label="Atributo da classe">
                     {{ selectOptions @root.CONFIG.abilities selected=ability.ability labelAttr="label" blank="" }}
                 </select>
                 {{else}}
@@ -22,9 +34,10 @@
             </div>
             <div class="info">
                 <div class="ability">
-                    <span class="label">{{ localize "DND5E.Ability" }}</span>
+                    <span class="label">{{#if @root.jj2}}{{#with (lookup @root.CONFIG.abilities ability.ability)}}Mod. de {{ label }}{{else}}Modificador{{/with}}{{else}}{{ localize "DND5E.Ability" }}{{/if}}</span>
                     <span class="value">{{ dnd5e-formatModifier ability.mod }}</span>
                 </div>
+                {{#unless @root.jj2.techniqueDC}}
                 <div class="attack">
                     <span class="label">{{ localize "DND5E.Attack" }}</span>
                     <span class="value">{{ dnd5e-formatModifier attack }}</span>
@@ -33,6 +46,7 @@
                     <span class="label">{{ localize "DND5E.SpellDC" }}</span>
                     <span class="value">{{ save }}</span>
                 </div>
+                {{/unless}}
                 {{#if (or preparation.value preparation.max)}}
                 <div class="prepared">
                     <span class="label">{{ localize "DND5E.Prepared" }}</span>
@@ -50,7 +64,7 @@
                     <span class="label">{{ localize "DND5E.Level" }}</span>
                     {{#if (and @root.editable noSpellcaster)}}
                     {{ numberInput @root.system.attributes.spell.level name="system.attributes.spell.level" min=0 step=1
-                                placeholder="—" }}
+                                placeholder="—" aria-label="Nível" }}
                     {{else}}
                     <span class="value">{{ level }}</span>
                     {{/if}}
@@ -60,7 +74,7 @@
                        data-type="ability">{{ localize "DND5E.Concentration" }}</a>
                     {{#if @root.editable}}
                     <button type="button" class="config-button unbutton" data-action="showConfiguration"
-                            data-config="ability" data-tooltip="{{ tooltip }}" aria-label="{{ tooltip }}">
+                            data-config="ability" data-tooltip="{{ concentration.tooltip }}" aria-label="{{ concentration.tooltip }}">
                         <i class="fas fa-cog" inert></i>
                     </button>
                     {{else}}
@@ -72,8 +86,15 @@
         </div>
         {{/each}}
     </section>
+    {{/if}}
 
     {{!-- Spells --}}
     {{> "systems/Immortals-system/templates/inventory/inventory.hbs" keepEmpty=true }}
+    {{#if jj2}}
+    <p class="iw-list-status" role="status">
+        <span class="iw-no-entries">Nenhuma técnica registrada nesta aba. As técnicas do manual ficam em Manual de Cultivo.</span>
+        <span class="iw-no-results">Nenhuma técnica encontrada. Limpe a busca e os filtros para ver todas.</span>
+    </p>
+    {{/if}}
 
 </section>

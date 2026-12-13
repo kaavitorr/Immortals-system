@@ -361,7 +361,9 @@ export default function ActivityMixin(Base) {
 
       // Create concentration effect & end previous effects
       if ( usageConfig.concentration?.begin ) {
-        const effect = await item.actor.beginConcentrating(activity, { "flags.JujutsuLegacy.scaling": usageConfig.scaling });
+        const effect = await item.actor.beginConcentrating(activity, {
+          flags: { "Immortals-system": { scaling: usageConfig.scaling } }
+        });
         if ( effect ) {
           results.effects ??= [];
           results.effects.push(effect);
@@ -402,7 +404,7 @@ export default function ActivityMixin(Base) {
       if ( usageConfig.subsequentActions !== false ) {
         const deltas = results.message?.system?.deltas ?? results.message?.data?.system?.deltas;
         const consumed = this.createConsumedFlag(this.actor, deltas);
-        if ( consumed ) item.updateSource({ "flags.JujutsuLegacy.consumed": consumed });
+        if ( consumed ) item.updateSource({ "flags.Immortals-system.consumed": consumed });
         activity._triggerSubsequentActions(usageConfig, results);
       }
 
@@ -669,7 +671,7 @@ export default function ActivityMixin(Base) {
         const { effects } = this.actor.concentration;
         const limit = this.actor.system.attributes?.concentration?.limit ?? 0;
         if ( limit && (limit <= effects.size) ) config.concentration.end ??= effects.find(e => {
-          const data = e.flags.JujutsuLegacy?.item?.data ?? {};
+          const data = e.flags["Immortals-system"]?.item?.data ?? {};
           return (data === this.id) || (data._id === this.id);
         })?.id ?? effects.first()?.id ?? null;
       }
@@ -703,9 +705,9 @@ export default function ActivityMixin(Base) {
 
       if ( usageConfig.scaling ) {
         foundry.utils.setProperty(messageConfig, "data.system.scaling", usageConfig.scaling);
-        if ( usageConfig.scaling !== item.flags.JujutsuLegacy?.scaling ) {
+        if ( usageConfig.scaling !== item.flags["Immortals-system"]?.scaling ) {
           item.actor._embeddedPreparation = true;
-          item.updateSource({ "flags.JujutsuLegacy.scaling": usageConfig.scaling });
+          item.updateSource({ "flags.Immortals-system.scaling": usageConfig.scaling });
           delete item.actor._embeddedPreparation;
           item.prepareFinalAttributes();
         }
@@ -1208,7 +1210,7 @@ export default function ActivityMixin(Base) {
       const consumed = this.createConsumedFlag(message.getAssociatedActor(), message.system.deltas);
       const scaling = message.system.scaling ?? 0;
       const item = (consumed || scaling) ? this.item.clone({
-        "flags.JujutsuLegacy": { consumed, scaling }
+        "flags.Immortals-system": { consumed, scaling }
       }, { keepId: true }) : this.item;
       const activity = item.system.activities.get(this.id);
       const action = target.dataset.action ?? message.system.getButton(target)?.action;

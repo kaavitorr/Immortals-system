@@ -1,3 +1,4 @@
+import { migrateSystemFlags } from "../../../systems/system-flags.mjs";
 /** The native lineage advances to the projected beginning of cultivation; classes still start at level one. */
 export function initialAdvancementLimit(item, startingLevel = 1) {
   return item.type === "race" || item.flags?.["Immortals-system"]?.speciesFeature
@@ -51,19 +52,16 @@ async function resolveInitialPools(plan, resolve, startingLevel) {
 export function creationPlanFromPreview(preview, existingItemIds = new Set()) {
   preview.reset();
   const { items, _id, ...actor } = preview.toObject();
+  migrateSystemFlags(actor);
   items.push(...channelingTechniqueGrants(items, Ruleset.nivel(preview)).map(item => ({ ...item, _id: foundry.utils.randomID() })));
   for (const item of items) {
+    migrateSystemFlags(item);
     item.flags ??= {};
     const flags = item.flags["Immortals-system"] ??= {};
-    const legacy = item.flags.JujutsuLegacy ??= {};
-    for (const key of ["sourceId", "advancementOrigin", "advancementRoot"]) {
-      if (legacy[key] !== undefined) flags[key] = legacy[key];
-      if (flags[key] !== undefined) legacy[key] ??= flags[key];
-    }
     flags.creation2Source = flags.sourceId ?? item._stats?.compendiumSource ?? flags.creation2Source;
   }
   // Native flows may create new items with nested grants. Follow the immediate
-  // owner to recover the same root in both flag namespaces used by the system.
+  // owner to recover the same root for the entire chain.
   const byId = new Map(items.map(item => [item._id, item]));
   for (const item of items) {
     const visited = new Set([item._id]);
@@ -75,7 +73,7 @@ export function creationPlanFromPreview(preview, existingItemIds = new Set()) {
       visited.add(id);root = origin;parent = byId.get(id);
       if (!parent) break;
     }
-    if (root) for (const scope of ["Immortals-system", "JujutsuLegacy"]) item.flags[scope].advancementRoot = root;
+    if (root) item.flags["Immortals-system"].advancementRoot = root;
   }
   const hp = preview.system.attributes.hp;
   actor.system.attributes.hp.value = Math.max(0, hp.effectiveMax ?? hp.max ?? 0);

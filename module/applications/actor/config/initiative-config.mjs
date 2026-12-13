@@ -69,8 +69,8 @@ export default class InitiativeConfig extends BaseConfigSheet {
     context.flags = {
       alert: {
         field: new BooleanField({ label: _loc("DND5E.FlagsAlert") }),
-        name: "flags.JujutsuLegacy.initiativeAlert",
-        value: source.flags.JujutsuLegacy?.initiativeAlert
+        name: "flags.Immortals-system.initiativeAlert",
+        value: source.flags["Immortals-system"]?.initiativeAlert
       }
     };
 

@@ -58,7 +58,7 @@ effects:
       dnd5e:
         riders:
           statuses: []
-      JujutsuLegacy:
+      Immortals-system:
         riders:
           statuses: []
     tint: '#ffffff'

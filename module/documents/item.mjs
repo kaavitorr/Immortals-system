@@ -139,7 +139,7 @@ export default class Item5e extends SystemDocumentMixin(Item) {
     // Migrate backpack -> container.
     if ( data.type === "backpack" ) {
       data.type = "container";
-      foundry.utils.setProperty(data, "flags.JujutsuLegacy.persistSourceMigration", true);
+      foundry.utils.setProperty(data, "flags.Immortals-system.persistSourceMigration", true);
     }
 
     /**
@@ -191,7 +191,7 @@ export default class Item5e extends SystemDocumentMixin(Item) {
    * @type {boolean}
    */
   get canDelete() {
-    return !this.flags.JujutsuLegacy?.cachedFor;
+    return !this.flags["Immortals-system"]?.cachedFor;
   }
 
   /* -------------------------------------------- */
@@ -202,7 +202,7 @@ export default class Item5e extends SystemDocumentMixin(Item) {
    */
   get canDuplicate() {
     return !this.system.metadata?.singleton && !["class", "subclass"].includes(this.type)
-      && !this.flags.JujutsuLegacy?.cachedFor;
+      && !this.flags["Immortals-system"]?.cachedFor;
   }
 
   /* --------------------------------------------- */
@@ -247,7 +247,7 @@ export default class Item5e extends SystemDocumentMixin(Item) {
    * @type {ActiveEffect5e|null}
    */
   get dependentOrigin() {
-    return fromUuidSync(this.flags.JujutsuLegacy?.dependentOn, { relative: this, strict: false }) ?? null;
+    return fromUuidSync(this.flags["Immortals-system"]?.dependentOn, { relative: this, strict: false }) ?? null;
   }
 
   /* -------------------------------------------- */
@@ -577,8 +577,8 @@ export default class Item5e extends SystemDocumentMixin(Item) {
   /* -------------------------------------------- */
 
   /** @inheritDoc */
-  static migrateData(source) {
-    source = super.migrateData(source);
+  static migrateData(source, options) {
+    source = super.migrateData(source, options);
     ActivitiesTemplate.initializeActivities(source);
     if ( source.type === "class" ) ClassData._migrateTraitAdvancement(source);
     else if ( source.type === "container" ) ContainerData._migrateWeightlessData(source);
@@ -1457,11 +1457,11 @@ export default class Item5e extends SystemDocumentMixin(Item) {
 
     // Get spell data
     const itemData = (spell instanceof Item5e) ? spell.toObject() : spell;
-    const flags = itemData.flags ?? {};
+    const flags = itemData.flags ??= {};
     if ( Number.isNumeric(config.level) ) {
-      flags.JujutsuLegacy ??= {};
-      flags.JujutsuLegacy.scaling = Math.max(0, config.level - spell.system.level);
-      flags.JujutsuLegacy.spellLevel = {
+      flags["Immortals-system"] ??= {};
+      flags["Immortals-system"].scaling = Math.max(0, config.level - spell.system.level);
+      flags["Immortals-system"].spellLevel = {
         value: config.level,
         base: spell.system.level
       };

@@ -1,0 +1,166 @@
+/* Character and NPC sheets. Size each list by its available width after the sidebar. */
+.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .window-content .tab-body {
+  --iw-list-copy: 13px;
+  --iw-list-note: 12px;
+  --iw-list-name: 14px;
+
+  .tab.jj2-skills[data-tab="skills"] {
+    padding: 0 2px 10px;
+    border: 0;
+
+    .jj2-skills-heading { flex: none; flex-wrap: wrap; }
+    .jj2-skills-points-count > span, .jj2-skills-points-caption > span,
+    .iw-skill-columns > span { color: var(--iw-color-accent-bright); font-size: var(--iw-list-note); }
+    .jj2-skills-points-caption strong { font-size: var(--iw-list-copy); }
+    .jj2-skill-groups {
+      flex: none;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, max(314px, 45%)), 1fr));
+    }
+
+    /* Each of the four groups has five entries. Keep roll targets separate from rank buttons. */
+    :is(.jj2-skill-group-heading, .jj2-proficiency-row) {
+      grid-template-columns: 32px minmax(0, 1fr) 44px clamp(96px, 30%, 180px);
+      gap: 6px;
+      padding: 5px 6px;
+    }
+    .jj2-skill-group-heading { min-height: 37px; }
+    .jj2-skill-group-heading h3 { gap: 6px; font-size: var(--iw-list-name); }
+    .jj2-proficiency-row { min-height: 50px; }
+    .jj2-proficiency-icon { width: 32px; height: 32px; padding: 1px; }
+    .iw-skill-roll {
+      display: grid;
+      grid-column: 1 / span 3;
+      grid-template-columns: subgrid;
+      align-items: center;
+      justify-content: stretch;
+      width: 100%;
+      min-width: 0;
+      height: auto;
+      min-height: 38px;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      white-space: normal;
+    }
+    .iw-skill-roll:is(:hover, :focus-visible) {
+      background: var(--iw-color-hover);
+      .jj2-proficiency-info strong { text-decoration: underline; text-underline-offset: 3px; }
+    }
+    .jj2-proficiency-info { gap: 1px; white-space: normal; overflow-wrap: anywhere; }
+    .jj2-proficiency-info > strong { font-size: var(--iw-list-copy); line-height: 1.35; }
+    .iw-rank-caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 5px;
+      color: var(--iw-color-accent-bright);
+      font: 400 var(--iw-list-note)/1.35 "Segoe UI", Arial, sans-serif;
+    }
+    .jj2-skill-ability {
+      padding-left: 5px;
+      border-inline-start: 1px solid var(--iw-color-line-strong);
+      color: var(--iw-color-bronze-light);
+      font: 600 var(--iw-list-note)/1.35 "Segoe UI", Arial, sans-serif;
+    }
+    .jj2-training-config {
+      flex: none;
+      summary { cursor: pointer; font-size: var(--iw-list-copy); }
+      label {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 76px;
+        align-items: center;
+        margin-top: 8px;
+        gap: 8px;
+        font-size: var(--iw-list-copy);
+      }
+    }
+    @container iw-skills (max-width: 380px) {
+      :is(.jj2-skill-group-heading, .jj2-proficiency-row) { grid-template-columns: 32px minmax(0, 1fr) 44px; }
+      .jj2-proficiency-row { row-gap: 0; }
+      .jj2-proficiency-icon { grid-row: 1; align-self: center; }
+      .jj2-proficiency-progress { grid-column: 2 / -1; }
+    }
+  }
+
+  .tab.jj2-features[data-tab="features"] {
+    .jj2-features-heading { flex: none; }
+    .jj2-features-heading:has(.iw-features-actions > :only-child) {
+      h2 { flex-basis: auto; }
+      .iw-features-actions { display: flex; width: auto; margin-left: auto; }
+    }
+    .iw-features-actions button { font-size: var(--iw-list-copy); white-space: normal; }
+    .inventory-element .items-header .item-header, .iw-feature-empty, .item .name .subtitle,
+    .item-recovery .condensed, .iw-defects-count { font-size: var(--iw-list-note); }
+    .item .name .title, .item-description > .wrapper { font-size: var(--iw-list-copy); overflow-wrap: anywhere; }
+    .items-section > .items-header > h3 { white-space: normal; overflow-wrap: anywhere; font-size: var(--iw-list-name); }
+    /* The Defeitos drop target already includes its own, actionable empty state. */
+    [data-jj2-customization="jj-flaws"] > .item-list + .iw-feature-empty { display: none; }
+    .iw-practice {
+      flex: none;
+      margin-bottom: 0;
+      :is(.iw-practice-state, .iw-practice-heading p, .iw-practice-benefits small, .iw-practice-footer,
+          .iw-practice-rules, .iw-practice-rules p) { font-size: var(--iw-list-note); }
+      :is(.iw-practice-benefits strong, .iw-practice-state button) { font-size: var(--iw-list-copy); }
+      .iw-practice-benefits button { overflow-wrap: anywhere; }
+    }
+    .iw-character-profile {
+      flex: none;
+      min-width: 0;
+      border: 1px solid var(--iw-color-line);
+      background: var(--iw-color-panel);
+      h3 {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin: 0;
+        padding: 8px 12px;
+        border: 0;
+        border-bottom: 1px solid var(--iw-color-bronze-shadow);
+        color: var(--iw-color-text);
+        background: var(--iw-color-raised);
+        font: 600 var(--iw-list-name)/1.5 "Segoe UI", Arial, sans-serif;
+      }
+      h3 .jj2-icon { color: var(--iw-color-bronze-light); }
+    }
+    .iw-profile-fields {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 12px;
+      gap: 10px 14px;
+      @container iw-features (max-width: 450px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      label { display: grid; gap: 2px; overflow-wrap: anywhere; }
+      label > span:first-child { font-size: var(--iw-list-note); color: var(--iw-color-accent-bright); }
+      input, label > span:last-child { min-width: 0; width: 100%; font-size: var(--iw-list-copy); }
+    }
+    .iw-profile-story { padding: 12px; overflow-wrap: anywhere; font-size: var(--iw-list-copy); }
+    .iw-profile-story > p { margin: 0; color: var(--iw-color-accent-bright); }
+    .iw-profile-story .editor-content { line-height: 1.6; overflow-x: auto; }
+    .iw-profile-story prose-mirror { display: flex; flex-direction: column; height: 16em; }
+  }
+
+  .tab[data-tab="biography"]:not(.jj2-personalization) {
+    > .top:not(:has(.textbox)) { display: none; }
+    > .top { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); }
+    > :is(.top,.middle,.bottom) { flex: none; min-width: 0; margin: 0; }
+    .textbox { min-width: 0; }
+    .textbox :is(p, textarea), .editor-content {
+      font: 400 var(--iw-list-copy)/1.6 "Segoe UI", Arial, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    .editor { background: var(--iw-color-recess); border: 1px solid var(--iw-color-line-faint); }
+    .editor-content { min-height: 3em; padding: 8px; color: var(--iw-color-text); }
+    h3.icon .roboto-upper { font: 600 var(--iw-list-name)/1.5 "Segoe UI", Arial, sans-serif; text-transform: none; }
+  }
+}
+
+.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-large-text .window-content .tab-body {
+  --iw-list-copy: 15px;
+  --iw-list-note: 13px;
+  --iw-list-name: 16px;
+  .tab.jj2-skills[data-tab="skills"] .jj2-skill-groups {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(342px, 45%)), 1fr));
+  }
+}

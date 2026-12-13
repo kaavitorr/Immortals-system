@@ -1,3 +1,4 @@
+import { systemFlags, migrateSystemFlags } from "../../systems/system-flags.mjs";
 import AdvancementConfig from "../../applications/advancement/advancement-config-v2.mjs";
 import AdvancementFlow from "../../applications/advancement/advancement-flow-v2.mjs";
 import BaseAdvancementData from "../../data/advancement/base-advancement.mjs";
@@ -383,17 +384,17 @@ export default class Advancement extends PseudoDocumentMixin(BaseAdvancementData
     if ( !source ) return null;
     const { _stats } = game.items.fromCompendium(source);
     const advancementOrigin = `${this.item.id}.${this.id}`;
-    const advancementRoot=this.item.getFlag("Immortals-system", "advancementRoot") ?? this.item.getFlag("JujutsuLegacy", "advancementRoot") ?? advancementOrigin;
-    return source.clone({
+    // Foundry rejects inactive flag scopes. Historical values are plain data on the parent.
+    const advancementRoot = this.item.getFlag("Immortals-system", "advancementRoot")
+      ?? systemFlags(this.item)?.advancementRoot ?? advancementOrigin;
+    const data = source.clone({
       _stats,
       _id: id ?? foundry.utils.randomID(),
       "flags.Immortals-system.sourceId": uuid,
       "flags.Immortals-system.advancementOrigin": advancementOrigin,
-      "flags.Immortals-system.advancementRoot": advancementRoot,
-      "flags.JujutsuLegacy.sourceId": uuid,
-      "flags.JujutsuLegacy.advancementOrigin": advancementOrigin,
-      "flags.JujutsuLegacy.advancementRoot": advancementRoot
+      "flags.Immortals-system.advancementRoot": advancementRoot
     }, { keepId: true }).toObject();
+    return migrateSystemFlags(data);
   }
 
   /* -------------------------------------------- */

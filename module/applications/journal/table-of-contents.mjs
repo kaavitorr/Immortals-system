@@ -1,3 +1,4 @@
+import { systemFlags } from "../../systems/system-flags.mjs";
 import CompendiumTOCConfig from "./config/compendium-toc-config.mjs";
 
 /**
@@ -109,7 +110,7 @@ export default class TableOfContentsCompendium extends foundry.applications.side
     context.chapters = [];
     const specialEntries = [];
     for ( const entry of documents ) {
-      const flags = entry.flags?.["Immortals-system"];
+      const flags = systemFlags(entry);
       if ( !flags ) continue;
       const keys = Object.keys(flags);
       if ( flags.tocHidden || !keys.length || ((keys.length === 1) && (keys[0] === "navigation")) ) continue;
@@ -128,11 +129,10 @@ export default class TableOfContentsCompendium extends foundry.applications.side
         type, flags,
         id: entry.id,
         name: flags.title ?? entry.name,
-        pages: Array.from(entry.pages).map(({ flags, id, name, sort }) => ({
-          id, sort, flags,
-          name: flags.JujutsuLegacy?.title ?? name,
-          entryId: entry.id
-        }))
+        pages: Array.from(entry.pages, page => {
+          const flags = systemFlags(page);
+          return { id: page.id, sort: page.sort, flags, name: flags?.title ?? page.name, entryId: entry.id };
+        })
       };
 
       if ( type === "special" ) {

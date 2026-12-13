@@ -77,7 +77,8 @@ function compileManifest() {
   const systemManifest = JSON.parse(fs.readFileSync(path.join(paths.dist, "system.json"), "utf8"));
 
   // Merge changes.
-  Object.assign(systemManifest.flags.JujutsuLegacy.sourceBooks, freeManifest.flags?.dnd5e?.sourceBooks ?? {});
+  const flags = (systemManifest.flags ??= {})["Immortals-system"] ??= {};
+  Object.assign(flags.sourceBooks ??= {}, freeManifest.flags?.dnd5e?.sourceBooks ?? {});
 
   // Remove flags.
   delete systemManifest.flags.hotReload;

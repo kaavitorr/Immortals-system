@@ -368,7 +368,7 @@ export default class PhysicalItemTemplate extends SystemDataModel {
   async asGear() {
     if ( !this.properties?.has("gear") ) return this.parent;
     let clone;
-    const change = { "flags.JujutsuLegacy.gearSource": this.parent.uuid };
+    const change = { "flags.Immortals-system.gearSource": this.parent.uuid };
     const flags = this.parent.getFlag("Immortals-system", "gear") ?? {};
     if ( this.metadata.compendiumGearSource && this.parent._stats.compendiumSource && (flags.preserve !== true) ) {
       const item = await fromUuid(this.parent._stats.compendiumSource);
@@ -426,7 +426,7 @@ export default class PhysicalItemTemplate extends SystemDataModel {
     // If persevered name specified, display preserved name outside with special name(?) inside
     //   (e.g. "Stacy (Longsword +1)")
     if ( flags.preserveName ) {
-      const namePattern = enchantment?.flags.JujutsuLegacy?.namePattern;
+      const namePattern = enchantment?.flags["Immortals-system"]?.namePattern;
       const nameOuter = flags.preserveName === true ? this.parent._source.name : flags.preserveName;
       const nameInner = namePattern ? namePattern.replace("{}", name) : name;
       if ( nameOuter !== nameInner ) {

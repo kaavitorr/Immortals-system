@@ -80,7 +80,7 @@ export default class TransformActivity extends ActivityMixin(BaseTransformActivi
   async _finalizeMessageConfig(usageConfig, messageConfig, results) {
     await super._finalizeMessageConfig(usageConfig, messageConfig, results);
     if ( usageConfig.transform?.profile ) {
-      foundry.utils.setProperty(messageConfig.data, "flags.JujutsuLegacy.transform.profile", usageConfig.transform.profile);
+      foundry.utils.setProperty(messageConfig.data, "flags.Immortals-system.transform.profile", usageConfig.transform.profile);
     }
   }
 
@@ -90,7 +90,7 @@ export default class TransformActivity extends ActivityMixin(BaseTransformActivi
   _usageChatButtons(message) {
     if ( !this.availableProfiles.length ) return super._usageChatButtons(message);
     const form = this.transform.mode === "form"
-      ? this.effects.find(e => e._id === message.data?.flags?.JujutsuLegacy?.transform?.profile)?.getEffect()?.name
+      ? this.effects.find(e => e._id === message.data?.flags?.["Immortals-system"]?.transform?.profile)?.getEffect()?.name
         ?? _loc("DND5E.TRANSFORM.NoForm") : null;
     return [{
       action: "transformActor",
@@ -117,7 +117,7 @@ export default class TransformActivity extends ActivityMixin(BaseTransformActivi
         const uuid = this.transform.mode ? await this.queryActor(profile) : profile.uuid;
         if ( uuid ) {
           if ( results.message instanceof ChatMessage ) await results.message.setFlag("Immortals-system", "transform.uuid", uuid);
-          else foundry.utils.setProperty(results.message, "flags.JujutsuLegacy.transform.uuid", uuid);
+          else foundry.utils.setProperty(results.message, "flags.Immortals-system.transform.uuid", uuid);
         }
       }
     }

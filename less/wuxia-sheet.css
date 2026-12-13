@@ -10,6 +10,11 @@
 @import url("./wuxia-crafting-workbench.css");
 @import url("./wuxia-items.css");
 @import url("./wuxia-beast-essence.css");
+@import url("./wuxia-cultivation-layout.css");
+@import url("./wuxia-abilities-layout.css");
+@import url("./wuxia-lists-layout.css");
+@import url("./wuxia-disciplines-layout.css");
+@import url("./wuxia-navigation.css");
 
 /* Immortals Wuxia — approved dark composition shared by native character and NPC sheets. */
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia {
@@ -37,7 +42,7 @@
   background: var(--iw-deep); color: var(--iw-secondary); border-bottom: 1px solid var(--iw-line); margin-bottom: 0;
 }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia .window-content {
-  background: var(--iw-bg) !important; color: var(--iw-text); gap: 14px; padding: 16px; margin-block-start: 0;
+  background: var(--iw-bg) !important; color: var(--iw-text); gap: 12px; padding: 14px; margin-block-start: 0;
 }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia .window-content::before { display: none; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia :is(input, select, textarea) {
@@ -75,7 +80,7 @@
 /* Character identity, player-selected portrait, resources and action controls. */
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-hero {
   isolation: isolate; display: grid; grid-template-columns: var(--iw-portrait-width) minmax(0, 1fr) 220px;
-  align-items: start; gap: var(--iw-header-column-gap); min-height: 258px; padding: calc(var(--iw-portrait-inset) - 1px);
+  align-items: start; gap: var(--iw-header-column-gap); min-height: 238px; padding: 15px calc(var(--iw-portrait-inset) - 1px);
   border: 1px solid var(--iw-line); border-radius: 4px; background: var(--iw-color-panel); overflow: hidden;
 }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .iw-wuxia-landscape {
@@ -92,7 +97,7 @@
   background: linear-gradient(90deg,transparent,color-mix(in srgb,var(--iw-color-bronze) 50.1961%,transparent),transparent); pointer-events: none;
 }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-hero-art {
-  min-height: 210px; padding: 5px; border: 1px solid color-mix(in srgb,var(--iw-color-bronze) 46.6667%,transparent); background: color-mix(in srgb,var(--iw-color-ink) 50.1961%,transparent);
+  min-height: 198px; padding: 5px; border: 1px solid color-mix(in srgb,var(--iw-color-bronze) 46.6667%,transparent); background: color-mix(in srgb,var(--iw-color-ink) 50.1961%,transparent);
 }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-hero-art::before,
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-hero-art::after {
@@ -106,12 +111,12 @@
   object-position: center 20%; filter: brightness(.85) saturate(.8);
 }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-hero-identity { padding: 4px 0 0; position: static; min-width: 0; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-nameplate { display: flex; align-items: center; gap: 15px; margin: 0 0 9px; }
+.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-nameplate { display: flex; align-items: center; gap: 15px; margin: 0 0 3px; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-nameplate .document-name {
   min-width: 0; width: 100%; flex: 1; color: var(--iw-color-text-warm); background: transparent; border: 0;
   font: 400 32px/1.2 "Palatino Linotype", Georgia, serif; text-shadow: none; height: auto;
 }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-header-meta { margin: 0 0 19px; font: 13px/1.5 "Segoe UI", sans-serif; letter-spacing: 0; text-transform: none; }
+.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-header-meta { margin: 0 0 10px; font: 13px/1.5 "Segoe UI", sans-serif; letter-spacing: 0; text-transform: none; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-header-meta > span { color: var(--iw-gold); background: transparent; padding: 0; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-hero-actions { position: static; align-items: end; padding-top: 6px; gap: 9px; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia .iw-wuxia-realm { display: grid; text-align: right; gap: 4px; }
@@ -124,7 +129,7 @@
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-hero-resources.jj2-stamina-resources {
   display: block; margin: 0; --jj2-header-bars-max: 320px;
 }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura :is(.jj2-header-bars,.jj2-stamina-bars) { width: 100%; max-width: var(--jj2-header-bars-max); gap: 11px; }
+.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura :is(.jj2-header-bars,.jj2-stamina-bars) { width: 100%; max-width: var(--jj2-header-bars-max); gap: 7px; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-header-emblems {
   position: absolute; right: 23px; bottom: 44px; width: 220px; justify-content: end; align-items: end; gap: 8px;
 }
@@ -141,7 +146,7 @@
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura :is(.jj2-header-bars,.jj2-stamina-bars) {
   --iw-resource-label-size: 12px; --iw-resource-value-size: 13px; --iw-resource-counter-height: 24px;
 }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura :is(.jj2-header-bars,.jj2-stamina-bars) > .jj2-resource { gap: 5px 8px; align-items: center; }
+.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura :is(.jj2-header-bars,.jj2-stamina-bars) > .jj2-resource { gap: 3px 8px; align-items: center; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura :is(.jj2-header-bars,.jj2-stamina-bars) .jj2-resource-heading { min-height: var(--iw-resource-counter-height); padding-left: 3px; gap: 5px; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura :is(.jj2-header-bars,.jj2-stamina-bars) .jj2-resource-heading label { color: var(--iw-text); font-size: var(--iw-resource-label-size); font-weight: 500; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura :is(.jj2-header-bars,.jj2-stamina-bars) .jj2-resource-values {
@@ -184,11 +189,11 @@
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura :is(.jj2-header-bars,.jj2-stamina-bars) .jj2-meter.jj2-temp-hp-meter { height: 8px; padding-block: 2px; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.iw-large-text.jj2-ruptura :is(.jj2-header-bars,.jj2-stamina-bars) { --iw-resource-label-size: 15px; --iw-resource-value-size: 16px; --iw-resource-counter-height: 28px; }
 
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-resource-sigil { width: 56px; height: 78px; gap: 2px; }
+.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-resource-sigil { width: 64px; height: 78px; gap: 2px; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-resource-sigil .jj2-aura-sigil { visibility: hidden; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-resource-sigil .jj2-resource-values { width: 56px; height: 55px; }
+.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-resource-sigil .jj2-resource-values { width: 64px; height: 55px; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-resource-sigil .jj2-refine-sigil {
-  inset: 2px; transform: none; width: 52px; height: 52px; min-width: 0; border-radius: 50%;
+  inset: 2px auto auto 50%; transform: translateX(-50%); width: 52px; height: 52px; min-width: 0; border-radius: 50%;
   border: 1px solid color-mix(in srgb,var(--iw-color-accent) 46.6667%,transparent); background: color-mix(in srgb,var(--iw-color-ink) 87.8431%,transparent); box-shadow: none;
 }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-resource-sigil .jj2-resource-values input {
@@ -202,13 +207,13 @@
   --iw-qi-lotus-offset-y: 8px;
   --iw-qi-lotus-tone: saturate(.28) brightness(.9);
   --iw-qi-lotus-keyline: var(--iw-color-text);
-  flex: 0 0 56px; width: 56px; height: 88px; gap: 2px;
+  flex: 0 0 64px; width: 64px; height: 88px; gap: 2px;
 }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-resource-sigil[data-resource=refinement] .jj2-resource-heading label {
   white-space: var(--iw-emblem-caption-wrap, nowrap); text-align: center;
 }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-resource-sigil[data-resource=refinement] .jj2-resource-values {
-  flex: none; width: 56px; height: 70px;
+  flex: none; width: 64px; height: 70px;
 }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-resource-sigil[data-resource=refinement] .jj2-refine-sigil {
   inset: -6px auto auto 50%; transform: translateX(-50%); width: 64px; height: 76px;
@@ -264,7 +269,7 @@
 
 /* Preserve the native grid, data paths, collapse behavior and vertical navigation. */
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .main-content {
-  position: relative; flex: 1; height: auto; min-height: 0; overflow: visible; --iw-row-gap: 14px; --iw-attributes-height: 148px;
+  position: relative; flex: 1; height: auto; min-height: 0; overflow: visible; --iw-row-gap: 9px; --iw-attributes-height: 148px;
   /* The sidebar spans the full portrait column, including its inset, without moving its left edge. */
   grid-template-columns: calc(var(--iw-portrait-width) + 2 * var(--iw-portrait-inset)) minmax(0,1fr);
   grid-template-rows: var(--iw-attributes-height) minmax(0,1fr); gap: var(--iw-row-gap) var(--iw-header-column-gap); padding: 0;
@@ -283,7 +288,7 @@
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-sidebar { background: var(--iw-deep); border: 1px solid var(--iw-faint); box-shadow: none; padding: 13px 10px; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-shortcut {
   background: transparent; border: 0; border-bottom: 1px solid var(--iw-faint); transform: none;
-  padding: 10px 3px; min-height: 41px; box-shadow: none; font-size: 12px; text-transform: none;
+  padding: 7px 3px; min-height: 36px; height: auto; box-shadow: none; font-size: 13px; text-transform: none;
 }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-shortcut .jj2-icon { color: var(--iw-jade); width: 16px; height: 16px; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-shortcut small { color: var(--iw-gold); font-size: 11px; background: transparent; }
@@ -529,11 +534,11 @@
   .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura :is(.jj2-hero,.main-content) {
     --iw-portrait-width: 140px; --iw-portrait-inset: 20px; --iw-header-column-gap: 16px;
   }
-  .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-hero { grid-template-columns: var(--iw-portrait-width) minmax(0,1fr) 210px; gap: var(--iw-header-column-gap); padding: calc(var(--iw-portrait-inset) - 1px); }
+  .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-hero { grid-template-columns: var(--iw-portrait-width) minmax(0,1fr) 210px; gap: var(--iw-header-column-gap); padding: 14px calc(var(--iw-portrait-inset) - 1px); }
   .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-nameplate .document-name { font-size: 32px; }
   .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-header-emblems { width: 210px; right: 19px; gap: 3px; }
   .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .iw-wuxia-realm strong { font-size: 18px; }
-  .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .main-content { --iw-row-gap: 12px; gap: var(--iw-row-gap) var(--iw-header-column-gap); }
+  .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .main-content { gap: var(--iw-row-gap) var(--iw-header-column-gap); }
   .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia .cult-hero { grid-template-columns: minmax(0,1fr) 145px; padding: 15px; }
   .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia .cult-figure-wrap { width: 145px; height: 215px; }
   .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia .cult-realm-name { font-size: 25px; }
@@ -707,7 +712,7 @@
 /* Open page headings: a title, a fine rule and room for native actions. */
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .iw-tab-heading {
   position: relative; isolation: isolate; display: flex; align-items: center;
-  justify-content: flex-start; gap: 14px; min-height: 34px; margin: 0; padding: 0;
+  justify-content: flex-start; flex: none; gap: 14px; min-height: 34px; margin: 0; padding: 0;
   background: transparent; border: 0; box-shadow: none; transform: none; clip-path: none;
 }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .iw-tab-heading::before {
@@ -923,7 +928,8 @@
 .dnd5e2.sheet.actor.npc.jj2-ruptura .main-content { grid-template-rows: 120px minmax(0,1fr); }
 .dnd5e2.sheet.actor.npc.jj2-ruptura .jj2-npc-attributes { grid-template-rows: 100px; padding: 8px 10px; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-large-text .main-content { --iw-attributes-height: 164px; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-large-text .jj2-attributes { grid-template-rows: 112px 28px; }
+.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-large-text .jj2-attributes:not(.jj2-npc-attributes) { grid-template-rows: 112px 28px; }
+.dnd5e2.sheet.actor.npc.iw-wuxia.jj2-ruptura.iw-large-text .main-content .jj2-npc-attributes { grid-template-rows: 112px; padding-block: 2px; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-large-text .jj2-ability { height: 112px; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-large-text .jj2-ability-label { height: 30px; white-space: normal; overflow-wrap: anywhere; font-size: 14px; line-height: 15px; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-large-text .jj2-budget-heading { font-size: 13px; }
@@ -943,7 +949,7 @@
 /* The title-free combat band shares the same joinery as the lower panels. */
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-summary .iw-martial-overview {
   --iw-frame-size: 20px;
-  position: relative; isolation: isolate; min-width: 0; margin: 0; padding: 17px 18px 16px;
+  position: relative; isolation: isolate; min-width: 0; margin: 0; padding: 11px 12px 9px;
   border: 1px solid transparent; border-radius: 0; background: var(--iw-color-panel); box-shadow: none;
 }
 /* A nine-slice geometric frame keeps the corner joinery crisp at every panel size. */
@@ -962,7 +968,7 @@
 }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-summary .jj2-combat-metrics > .jj2-metric {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-  gap: 0; min-width: 0; min-height: 96px; margin: 0; padding: 22px 4px 0;
+  gap: 0; min-width: 0; min-height: 78px; margin: 0; padding: 19px 3px 0;
   border: 0; border-radius: 0; background: transparent; box-shadow: none; transform: none;
 }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-summary .jj2-metric + .jj2-metric {
@@ -974,17 +980,17 @@
   top: 1px; left: 50%; width: 17px; height: 17px; transform: translateX(-50%); color: var(--iw-jade);
 }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-summary .jj2-metric > :is(strong,input) {
-  flex: 0 0 38px; display: block; height: 38px; min-height: 38px; width: 100%; margin: 0; padding: 0;
+  flex: 0 0 35px; display: block; height: 35px; min-height: 35px; width: 100%; margin: 0; padding: 0;
   border: 0; border-radius: 0; background: transparent; box-shadow: none;
-  color: var(--iw-text); font: 500 30px/38px "Segoe UI",Arial,sans-serif; text-align: center; text-shadow: none;
+  color: var(--iw-text); font: 600 27px/35px "Segoe UI",Arial,sans-serif; text-align: center; text-shadow: none;
 }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-summary .jj2-metric strong small {
   color: var(--iw-secondary); font: 11px/1 "Segoe UI",Arial,sans-serif;
 }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-summary .jj2-metric-label {
-  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 36px;
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 25px; white-space: normal;
   margin: 0; padding: 0; background: transparent; border: 0;
-  color: var(--iw-secondary); font: 11px/1.35 "Segoe UI",Arial,sans-serif; text-align: center;
+  color: var(--iw-color-highlight); font: 12px/1.25 "Segoe UI",Arial,sans-serif; text-align: center;
 }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .jj2-summary .jj2-metric .jj2-config {
   top: -1px; right: 3px; width: 20px; height: 20px; padding: 3px;
@@ -1119,7 +1125,7 @@
   color: var(--iw-secondary); font: 11px/1.4 "Segoe UI",Arial,sans-serif;
 }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-large-text .jj2-summary :is(.jj2-metric-label,.jj2-resistance-name h3) { font-size: 13px; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-large-text .jj2-summary .jj2-metric { min-height: 110px; }
+.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-large-text .jj2-summary .jj2-metric { min-height: 92px; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-large-text .jj2-summary .jj2-metric-label { min-height: 36px; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-large-text .jj2-summary .jj2-proficiency-points { font-size: 12px; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-large-text .jj2-summary .jj2-alternative-save-rank { font-size: 12px; }

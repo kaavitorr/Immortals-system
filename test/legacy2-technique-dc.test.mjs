@@ -26,7 +26,9 @@ test("the player's technique DC follows the selected principal and Constitution,
   assert.equal(buildLegacy2Context(actor, config, Ruleset).techniqueDC?.value, 15);
   actor.system.legacy2.principalEscolhido = "wis";actor.system.abilities.wis.value = 11;
   actor.system.abilities.con.value = 4;
-  const data = buildLegacy2Context(actor, config, Ruleset).techniqueDC;
+  const { techniqueDC: data, techniqueAttack } = buildLegacy2Context(actor, config, Ruleset);
+  assert.equal(techniqueAttack, 5);
+  assert.equal(data.principalLabel, "wis");
   assert.equal(data.value, 17.5);assert.equal(data.ability, "wis");assert.match(data.tooltip, /10.*11.*4.*17\.5/);
 });
 test("the NPC's technique DC uses its archetype principal and refreshes after profile/attribute changes", () => {
@@ -35,7 +37,9 @@ test("the NPC's technique DC uses its archetype principal and refreshes after pr
   actor.items.push(archetype);
   assert.equal(buildNpc2Context(actor, config, Ruleset).techniqueDC?.value, 15.5);
   archetype.system.pesos = { str: 1, dex: 1, con: 2, int: 1, wis: 2, cha: 5 };actor.system.abilities.cha.value = 9;
-  const data = buildNpc2Context(actor, config, Ruleset).techniqueDC;
+  const { techniqueDC: data, techniqueAttack } = buildNpc2Context(actor, config, Ruleset);
+  assert.equal(techniqueAttack, 4);
+  assert.equal(data.principalLabel, "cha");
   assert.equal(data.value, 16);assert.equal(data.ability, "cha");
 });
 

@@ -2,7 +2,7 @@ import ItemGrantConfig from "../../applications/advancement/item-grant-config.mj
 import ItemGrantFlow from "../../applications/advancement/item-grant-flow-v2.mjs";
 import ItemGrantConfigurationData from "../../data/advancement/item-grant-data.mjs";
 import Advancement from "./advancement.mjs";
-import {grantCurrencyUpdate,grantCurrencyReceipt,grantCurrencyLabel,grantItemQuantity,grantHasPendingBenefits} from "../../systems/advancement-grants.mjs";
+import {grantSourceId,grantCurrencyUpdate,grantCurrencyReceipt,grantCurrencyLabel,grantItemQuantity,grantHasPendingBenefits} from "../../systems/advancement-grants.mjs";
 
 /**
  * @import {
@@ -118,7 +118,7 @@ export default class ItemGrantAdvancement extends Advancement {
     const existing = new Set(Object.values(added));
     for ( const uuid of selected ) {
       if ( existing.has(uuid) && skipExisting ) continue;
-      let itemData = retainedData.items?.find(i => (i.flags?.["Immortals-system"]?.sourceId ?? i.flags?.JujutsuLegacy?.sourceId ?? i._stats?.compendiumSource) === uuid);
+      let itemData = retainedData.items?.find(i => grantSourceId(i) === uuid);
       if ( !itemData ) {
         itemData = await this.createItemData(uuid);
         if ( !itemData ) continue;
@@ -190,7 +190,7 @@ export default class ItemGrantAdvancement extends Advancement {
     const updates = {...data.missingItemReceipt};
     for ( const item of data.items ?? [] ) {
       this.actor.updateSource({ items: [item] });
-      updates[item._id] = item.flags?.["Immortals-system"]?.sourceId ?? item.flags?.JujutsuLegacy?.sourceId ?? item._stats?.compendiumSource;
+      updates[item._id] = grantSourceId(item);
     }
     this.updateSource({
       "value.ability": data.ability,
@@ -217,8 +217,15 @@ export default class ItemGrantAdvancement extends Advancement {
     for ( const id of ids ) {
       const item = this.actor.items.get(id);
       if ( item ) {
-        items.push(item.toObject());
-        items[item.flags.JujutsuLegacy?.sourceId ?? item._stats.compendiumSource ?? item.uuid] = item.toObject();
+        const data = item.toObject();
+        // Some old grants kept the source only in the advancement's own receipt.
+        if ( !grantSourceId(data) && added[id] ) {
+          data.flags ??= {};
+          (data.flags["Immortals-system"] ??= {}).sourceId = added[id];
+        }
+        items.push(data);
+        const uuid = grantSourceId(data) ?? item.uuid;
+        if ( uuid ) items[uuid] = data;
       }
       else if (typeof added[id] === "string") missingItemReceipt[id] = added[id];
       this.actor.items.delete(id);

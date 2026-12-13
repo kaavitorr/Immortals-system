@@ -1,3 +1,4 @@
+import { systemFlags } from "../systems/system-flags.mjs";
 /**
  * A helper class for building MeasuredTemplates for 5e spells and abilities
  */
@@ -232,8 +233,9 @@ export default class AbilityTemplate extends foundry.canvas.placeables.MeasuredT
     const updates = this.getSnappedPosition(center);
 
     // Adjust template size to take hovered token into account if `adjustedSize` is set
-    const baseDistance = this.document.flags.JujutsuLegacy?.dimensions?.size;
-    if ( this.document.flags.JujutsuLegacy?.dimensions?.adjustedSize && baseDistance ) {
+    const dimensions = systemFlags(this.document)?.dimensions;
+    const baseDistance = dimensions?.size;
+    if ( dimensions?.adjustedSize && baseDistance ) {
       const rectangle = new PIXI.Rectangle(center.x, center.y, 1, 1);
       const hoveredToken = canvas.tokens.quadtree.getObjects(rectangle, {
         collisionTest: ({ t }) => t.visible && !t.document.isSecret }).first();

@@ -1,3 +1,4 @@
+import { grantSourceId } from "../../systems/advancement-grants.mjs";
 import {speciesTalentAllowed,revalidateSpeciesTalentGrants} from "../../systems/species-progression.mjs";
 import Ruleset from "../../systems/ruleset.mjs";
 import ItemChoiceConfig from "../../applications/advancement/item-choice-config.mjs";
@@ -158,7 +159,9 @@ export default class ItemChoiceAdvancement extends ItemGrantAdvancement {
     const items = [];
     const messages = [];
     for ( const item of data.items ?? [] ) {
-      const original = await fromUuid(item.flags.JujutsuLegacy.sourceId);
+      if ( !item ) continue;
+      const uuid = grantSourceId(item);
+      const original = uuid ? await fromUuid(uuid) : null;
       try {
         original?.system.assertPrerequisites?.(this.actor, {
           level: level || this.actor.system.details?.level, throwError: true
@@ -284,7 +287,7 @@ export default class ItemChoiceAdvancement extends ItemGrantAdvancement {
   _validateItemType(item, { type, restriction, strict=true }={}) {
     if ( !item ) return false;
     super._validateItemType(item, { strict });
-    if(this.configuration.speciesTalents && !speciesTalentAllowed(this.actor,item,{allowOwned:Object.values(this.value.added??{}).some(added=>Object.values(added).includes(item.flags?.["Immortals-system"]?.sourceId??item.flags?.JujutsuLegacy?.sourceId??item._stats?.compendiumSource??item.uuid))})){
+    if(this.configuration.speciesTalents && !speciesTalentAllowed(this.actor,item,{allowOwned:Object.values(this.value.added??{}).some(added=>Object.values(added).includes(grantSourceId(item) ?? item.uuid))})){
       if(strict)throw new this.constructor.ERROR("O talento de Qi já foi recebido ou seus requisitos não são atendidos.");
       return false;
     }

@@ -1,3 +1,5 @@
+import { migrateSystemFlags } from "../../systems/system-flags.mjs";
+
 /**
  * Mixin used to add system flags enforcement to types.
  * @template {foundry.abstract.Document} T
@@ -19,10 +21,23 @@ export default function SystemFlagsMixin(Base) {
     /* -------------------------------------------- */
 
     /** @inheritDoc */
+    static migrateData(source, options) {
+      return super.migrateData(migrateSystemFlags(source), options);
+    }
+
+    /** @inheritDoc */
     prepareData() {
       super.prepareData();
       if ( ("Immortals-system" in this.flags) && this._systemFlagsDataModel ) {
-        this.flags.JujutsuLegacy = new this._systemFlagsDataModel(this._source.flags.JujutsuLegacy, { parent: this });
+        const scope = "Immortals-system";
+        const values = this.flags[scope];
+        const data = foundry.utils.deepClone(this._source.flags[scope] ?? {});
+        const model = new this._systemFlagsDataModel(data, { parent: this });
+        // Keep custom preferences outside the typed schema accessible through getFlag.
+        for ( const [key, value] of Object.entries(values) ) {
+          if ( !(key in model) ) model[key] = value;
+        }
+        this.flags[scope] = model;
       }
     }
 
@@ -30,12 +45,13 @@ export default function SystemFlagsMixin(Base) {
 
     /** @inheritDoc */
     async setFlag(scope, key, value) {
-      if ( (scope === "Immortals-system") && this._systemFlagsDataModel ) {
-        let diff;
+      const Model = this._systemFlagsDataModel;
+      if ( (scope === "Immortals-system") && Model && Model.schema.has(key.split(".")[0]) ) {
+        const model = this.flags[scope] instanceof Model ? this.flags[scope]
+          : new Model(foundry.utils.deepClone(this._source.flags?.[scope] ?? {}), { parent: this });
         const changes = foundry.utils.expandObject({ [key]: value });
-        if ( this.flags.JujutsuLegacy ) diff = this.flags.JujutsuLegacy.updateSource(changes, { dryRun: true });
-        else diff = new this._systemFlagsDataModel(changes, { parent: this }).toObject();
-        return this.update({ flags: { dnd5e: diff } });
+        const diff = model.updateSource(changes, { dryRun: true });
+        return this.update({ flags: { [scope]: diff } });
       }
       return super.setFlag(scope, key, value);
     }
