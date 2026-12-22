@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Cultivo Demoníaco.</p><h2>Estímulo de Sangue</h2><p><strong>Requisito:</strong> Qi Demoníaco</p><p>Você pode queimar sua vitalidade em troca de uma grande quantidade de poder por um curto período de tempo. Ao consumir 1 Ponto de Constituição, você aumenta o dano final de suas técnicas em 50% e reduz o custo de ação de todas elas em 1 Ponto de Ação [1 ação], até o mínimo de 1 pelos próximos 10 minutos.</p><ul><li>Você deve manter seu cultivo demoníaco do Caminho do Devorador ou Abate por 1 ano para recuperar o Ponto de Constituição consumido.</li></ul><p><strong>Resolução:</strong> O consumo de Constituição é recuperado após um ano mantendo o caminho demoníaco indicado. O sacrifício de Constituição e a recuperação após um ano de cultivo demoníaco são confirmados e registrados pelo narrador. A atividade não remove atributo nem altera outras técnicas automaticamente.</p>"
+      "value": "<h2>Estímulo de Sangue</h2><p><strong>Requisito:</strong> Qi Demoníaco</p><p>Você pode queimar sua vitalidade em troca de uma grande quantidade de poder por um curto período de tempo. Ao consumir 1 Ponto de Constituição, você aumenta o dano final de suas técnicas em 50% e reduz o custo de ação de todas elas em 1 Ponto de Ação [1 ação], até o mínimo de 1 pelos próximos 10 minutos.</p><ul><li>Você deve manter seu cultivo demoníaco do Caminho do Devorador ou Abate por 1 ano para recuperar o Ponto de Constituição consumido.</li></ul>"
     },
     "activities": {
       "9af6dd716c272083": {
@@ -33,7 +33,7 @@
           "targets": []
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Cultivo Demoníaco.</p><h2>Estímulo de Sangue</h2><p><strong>Requisito:</strong> Qi Demoníaco</p><p>Você pode queimar sua vitalidade em troca de uma grande quantidade de poder por um curto período de tempo. Ao consumir 1 Ponto de Constituição, você aumenta o dano final de suas técnicas em 50% e reduz o custo de ação de todas elas em 1 Ponto de Ação [1 ação], até o mínimo de 1 pelos próximos 10 minutos.</p><ul><li>Você deve manter seu cultivo demoníaco do Caminho do Devorador ou Abate por 1 ano para recuperar o Ponto de Constituição consumido.</li></ul><p><strong>Resolução:</strong> O consumo de Constituição é recuperado após um ano mantendo o caminho demoníaco indicado. O sacrifício de Constituição e a recuperação após um ano de cultivo demoníaco são confirmados e registrados pelo narrador. A atividade não remove atributo nem altera outras técnicas automaticamente.</p>",
+          "value": "<h2>Estímulo de Sangue</h2><p><strong>Requisito:</strong> Qi Demoníaco</p><p>Você pode queimar sua vitalidade em troca de uma grande quantidade de poder por um curto período de tempo. Ao consumir 1 Ponto de Constituição, você aumenta o dano final de suas técnicas em 50% e reduz o custo de ação de todas elas em 1 Ponto de Ação [1 ação], até o mínimo de 1 pelos próximos 10 minutos.</p><ul><li>Você deve manter seu cultivo demoníaco do Caminho do Devorador ou Abate por 1 ano para recuperar o Ponto de Constituição consumido.</li></ul>",
           "chatFlavor": "Estímulo de Sangue — Estímulo de Sangue"
         },
         "duration": {

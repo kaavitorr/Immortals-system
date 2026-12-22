@@ -115,7 +115,7 @@ export function chineseWeaponCompendiumDocuments() {
     return {_id: entry.id, _key: '!items!' + entry.id, name: entry.name, type: 'weapon', img: image,
       folder: folder._id, sort: (index + 1) * 100000, ownership: {default: 0}, effects: [],
       flags: {'Immortals-system': {chineseWeapon: entry.slug, weaponArtworkVersion: 1, weaponCategoryVersion: 1, weaponConfigurationPending: true}},
-      system: {identifier: entry.slug, description: {value: '<p>' + entry.description + '</p><p><strong>Configuração pendente:</strong> dano, tipo de dano, alcance, peso e preço serão definidos pelo Narrador.</p>', chat: ''},
+      system: {identifier: entry.slug, description: {value: '<p>' + entry.description + '</p>', chat: ''},
         source: {custom: 'Immortals Legacy', rules: '2024', revision: 1}, quantity: 1,
         weight: {value: 0, units: 'kg'}, price: {value: 0, denomination: 'gp'}, identified: true,
         unidentified: {description: ''}, rarities: [], container: null, properties: [...entry.properties],

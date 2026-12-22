@@ -55,7 +55,7 @@
       }
     },
     "description": {
-      "value": "<table><tbody><tr><th>Categoria</th><td>Arco</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>0 · Reação</td></tr><tr><th>Alcance</th><td>Arma</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Arco</td></tr><tr><th>Requisito do quadro</th><td>Arco, Reação</td></tr></tbody></table><p>Quando uma criatura tentar se mover em qualquer direção, você pode realizar um disparo contra sua perna. O alvo deve realizar uma Salvaguarda de Constituição para não ter seu deslocamento reduzido a 0.</p><h3>Observações</h3><p>Quando a criatura tentar se mover, resolva Constituição. Na falha, o deslocamento dela fica em 0 conforme o texto. O quadro não define por quanto tempo esse impedimento permanece; confirme a duração com o narrador. Não foi acrescentado dano ao disparo.</p>"
+      "value": "<table><tbody><tr><th>Categoria</th><td>Arco</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>0 · Reação</td></tr><tr><th>Alcance</th><td>Arma</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Arco</td></tr><tr><th>Requisito do quadro</th><td>Arco, Reação</td></tr></tbody></table><p>Quando uma criatura tentar se mover em qualquer direção, você pode realizar um disparo contra sua perna. O alvo deve realizar uma Salvaguarda de Constituição para não ter seu deslocamento reduzido a 0.</p>"
     },
     "activities": {
       "6b4af6f545afd325": {
@@ -88,7 +88,7 @@
           ]
         },
         "description": {
-          "value": "<table><tbody><tr><th>Categoria</th><td>Arco</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>0 · Reação</td></tr><tr><th>Alcance</th><td>Arma</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Arco</td></tr><tr><th>Requisito do quadro</th><td>Arco, Reação</td></tr></tbody></table><p>Quando uma criatura tentar se mover em qualquer direção, você pode realizar um disparo contra sua perna. O alvo deve realizar uma Salvaguarda de Constituição para não ter seu deslocamento reduzido a 0.</p><h3>Observações</h3><p>Quando a criatura tentar se mover, resolva Constituição. Na falha, o deslocamento dela fica em 0 conforme o texto. O quadro não define por quanto tempo esse impedimento permanece; confirme a duração com o narrador. Não foi acrescentado dano ao disparo.</p>",
+          "value": "<table><tbody><tr><th>Categoria</th><td>Arco</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>0 · Reação</td></tr><tr><th>Alcance</th><td>Arma</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Arco</td></tr><tr><th>Requisito do quadro</th><td>Arco, Reação</td></tr></tbody></table><p>Quando uma criatura tentar se mover em qualquer direção, você pode realizar um disparo contra sua perna. O alvo deve realizar uma Salvaguarda de Constituição para não ter seu deslocamento reduzido a 0.</p>",
           "chatFlavor": "Ataque Debilitador"
         },
         "duration": {

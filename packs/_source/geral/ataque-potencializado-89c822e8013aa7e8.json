@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Corpo de Guerreiro.</p><h2>Ataque Potencializado</h2><p><strong>Requisito:</strong> Entrada Impactante</p><p>Você aprendeu a atingir os pontos fracos de seus inimigos com eficiência, aumentando o dano causado por seus ataques. Suas Rolagens de Ataque Comuns causam 1d4 de dano adicional.</p>"
+      "value": "<h2>Ataque Potencializado</h2><p><strong>Requisito:</strong> Entrada Impactante</p><p>Você aprendeu a atingir os pontos fracos de seus inimigos com eficiência, aumentando o dano causado por seus ataques. Suas Rolagens de Ataque Comuns causam 1d4 de dano adicional.</p>"
     },
     "activities": {}
   },

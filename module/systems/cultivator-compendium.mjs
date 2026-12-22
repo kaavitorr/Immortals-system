@@ -1,3 +1,4 @@
+import {prepareDescriptionUpdate} from "./compendium-descriptions.mjs";
 import {configureCompendium} from "./compendium-configuration.mjs";
 import {backgroundAdvancementMigration} from "./wuxia-species.mjs";
 import {prepareWuxiaAttributeCorrection} from './wuxia-attribute-corrections.mjs';
@@ -23,15 +24,18 @@ export async function ensureCultivatorCompendium({game=globalThis.game,Item=glob
   const canonicalById=new Map(docs.map(doc=>[doc._id,doc]));
   const progressUpdates=items.map(item=>item.toObject?.()??item).map(item=>backgroundAdvancementMigration(item,canonicalById.get(item._id))).filter(Boolean);
   const iconUpdates=items.filter(item=>publicIds.has(idOf(item))).map(item=>item.toObject?.()??item).map(prepareGeneralContentArtUpdate).filter(Boolean);
-  const attributeUpdates=items.filter(item=>publicIds.has(idOf(item))).map(item=>prepareWuxiaAttributeCorrection(item.toObject?.()??item)).filter(Boolean);
+  const contentUpdates=items.filter(item=>publicIds.has(idOf(item))).map(item=>{
+    const source=item.toObject?.()??item;
+    return prepareDescriptionUpdate(source,"geral",prepareWuxiaAttributeCorrection(source));
+  }).filter(Boolean);
   const missing=docs.filter(doc=>doc.type!=="Item"&&!ids.has(doc._id)),folders=docs.filter(doc=>doc.type==="Item"&&!folderIds.has(doc._id));
   const survivingParent=folder=>{let parent=parentOf(folder),seen=new Set();while(parent&&retiredFolderIds.has(parent)){if(seen.has(parent))return null;seen.add(parent);parent=parentOf(folderMap.get(parent));}return parent;};
   const itemMoves=items.filter(item=>!isInternalCultivatorDocument(item)&&retiredFolderIds.has(parentOf(item))).map(item=>({_id:idOf(item),folder:survivingParent(item)}));
   const folderMoves=folderRecords.filter(folder=>!isInternalCultivatorDocument(folder)&&retiredFolderIds.has(parentOf(folder))).map(folder=>({_id:idOf(folder),folder:survivingParent(folder)}));
-  if(!missing.length&&!folders.length&&!retiredItems.length&&!retiredFolders.length&&!iconUpdates.length&&!progressUpdates.length&&!attributeUpdates.length)return {created:0,deleted:0,moved:0,foldersDeleted:0};
+  if(!missing.length&&!folders.length&&!retiredItems.length&&!retiredFolders.length&&!iconUpdates.length&&!progressUpdates.length&&!contentUpdates.length)return {created:0,deleted:0,moved:0,foldersDeleted:0};
   if(!game.user?.isGM||game.users?.activeGM&&game.users.activeGM.id!==game.user.id)return {created:0,deleted:0};
   const mergedItemUpdates=new Map(itemMoves.map(patch=>[patch._id,patch]));
-  for(const patch of [...iconUpdates,...progressUpdates,...attributeUpdates])mergedItemUpdates.set(patch._id,{...mergedItemUpdates.get(patch._id),...patch});
+  for(const patch of [...iconUpdates,...progressUpdates,...contentUpdates])mergedItemUpdates.set(patch._id,{...mergedItemUpdates.get(patch._id),...patch});
   const locked=pack.locked,options={pack:pack.collection},itemApi=Item.implementation??Item,folderApi=Folder.implementation??Folder;
   try {
    if(locked)await configureCompendium(pack, {locked:false});

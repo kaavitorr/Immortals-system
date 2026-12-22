@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Corpo de Guerreiro.</p><h2>Potencialização Extrema</h2><p><strong>Requisito:</strong> Ira do Berserker</p><p>Suas Rolagens de Ataque Comuns que obtenham um resultado natural entre 15 e 19 e não sejam consideradas um Acerto Crítico causam o valor máximo possível em todas as rolagens de dano.</p>"
+      "value": "<h2>Potencialização Extrema</h2><p><strong>Requisito:</strong> Ira do Berserker</p><p>Suas Rolagens de Ataque Comuns que obtenham um resultado natural entre 15 e 19 e não sejam consideradas um Acerto Crítico causam o valor máximo possível em todas as rolagens de dano.</p>"
     },
     "activities": {}
   },

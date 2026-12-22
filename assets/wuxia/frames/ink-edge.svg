@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120">
+  <defs>
+    <g id="edge">
+      <path fill="#a09988" opacity=".46" d="M2 2.8Q7 .7 26 1.6L78 2l48-.7 31 .4-7 .8-32-.3-40 .8L19 3l-14 .6L3 18 2.4 64l.4 35-.9 17-.6-21L1 28Z"/>
+      <path fill="#d8b77e" opacity=".68" d="M0 22 2 5l2-4 14-.4L6 2.5 25 2 4 4 1.5 14l.3-6ZM4 9l1.3-3L15 4.5 7 6Z"/>
+      <path fill="#c3a271" opacity=".54" d="M3 20Q8 7 22 4L11 9Q16 8 21 12 13 11 10 10L7 13Q10 14 11 21 8 19 6 14ZM13 9Q18 5 27 7L21 8Z"/>
+      <path fill="#aca596" opacity=".26" d="M24 4 64 3.3 37 5Zm-20 13 1 7-1.1 27Zm124-13 18-.4 9 1-14 .2Z"/>
+    </g>
+  </defs>
+  <use href="#edge"/>
+  <use href="#edge" transform="rotate(180 80 60)"/>
+</svg>

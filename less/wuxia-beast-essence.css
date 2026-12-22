@@ -1,155 +1,426 @@
-/* Beast Essence extends the existing charcoal, slate and bronze sheet tokens. */
-.dnd5e2.sheet.actor.character.iw-wuxia .tab-body .iw-beast-essence { min-width:0; color:var(--iw-color-text); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence :is(h2,h3,h4,p,dl,dd,ul) { margin:0; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence :is(h2,h3,h4) { border:0; text-transform:none; letter-spacing:0; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence svg { width:17px; height:17px; flex:none; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence img { border:0; background:var(--iw-color-recess); object-fit:cover; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-heading h2 { display:flex; align-items:center; gap:9px; font:400 22px/1.3 "Palatino Linotype",Georgia,serif; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-heading h2 svg { width:24px; height:24px; color:var(--iw-color-bronze); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-status { display:inline-flex; align-items:center; gap:7px; color:var(--iw-color-muted); font-size:11px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-status-mark { width:6px; height:6px; border:1px solid var(--iw-color-subtle); border-radius:50%; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-status.is-active { color:var(--iw-color-accent-bright); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .is-active .iw-essence-status-mark { background:var(--iw-color-accent); border-color:var(--iw-color-accent); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-integrated { display:grid; grid-template-columns:136px minmax(0,1fr); gap:20px; padding:17px; border:1px solid var(--iw-color-line); border-radius:4px; background:var(--iw-color-panel); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-portrait { min-width:0; align-self:start; border:1px solid var(--iw-color-bronze-shadow); padding:4px; background:var(--iw-color-recess); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-portrait img { display:block; width:100%; height:160px; object-fit:contain; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-identity { min-width:0; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-title { display:flex; align-items:baseline; flex-wrap:wrap; gap:5px 13px; margin-bottom:5px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-title h3 { color:var(--iw-color-text-warm); font:400 26px/1.2 "Palatino Linotype",Georgia,serif; overflow-wrap:anywhere; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-growth { color:var(--iw-color-bronze-light); font-size:11px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-origin { color:var(--iw-color-muted); font-size:11px; line-height:1.5; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-progression { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px 20px; padding:13px 0; margin-top:9px; border-top:1px solid var(--iw-color-line-faint); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-progression dt { color:var(--iw-color-muted); font-size:10px; line-height:1.4; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-progression dd { color:var(--iw-color-text); font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-controls { display:flex; align-items:center; flex-wrap:wrap; gap:8px 13px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-upkeep { color:var(--iw-color-muted); font-size:11px; line-height:1.5; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-button { display:inline-flex; flex:none; align-items:center; justify-content:center; gap:6px; min-height:30px; height:auto; width:auto; padding:5px 9px; border:1px solid var(--iw-color-line); border-radius:3px; background:var(--iw-color-recess); color:var(--iw-color-accent-bright); font:500 11px/1.4 "Segoe UI",Arial,sans-serif; white-space:normal; text-align:center; cursor:pointer; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-button:hover { background:var(--iw-color-hover); border-color:var(--iw-color-accent); color:var(--iw-color-text); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-button:focus-visible,
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-item-link:focus-visible { outline:2px solid var(--iw-color-accent); outline-offset:3px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-primary { background:var(--iw-color-metal-surface); border-color:var(--iw-color-bronze-shadow); color:var(--iw-color-bronze-light); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-notice { display:flex; align-items:start; gap:9px; margin:12px 0; padding:11px 13px; border:1px solid var(--iw-color-danger-line); border-radius:3px; background:var(--iw-color-danger-bg); color:var(--iw-color-danger-light); font-size:11px; line-height:1.6; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-benefits { display:grid; grid-template-columns:minmax(110px,.8fr) minmax(140px,1fr) minmax(200px,1.5fr); margin:14px 0 18px; border-block:1px solid var(--iw-color-line); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-benefit { display:flex; flex-direction:column; justify-content:center; gap:5px; padding:13px 16px; min-width:0; border-right:1px solid var(--iw-color-line-faint); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-benefit:first-child { padding-left:3px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-benefit:last-child { border-right:0; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-benefit > span { color:var(--iw-color-muted); font-size:11px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-benefit > strong { color:var(--iw-color-accent-bright); font-size:21px; font-weight:500; line-height:1.3; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-benefit small { color:var(--iw-color-muted); font-size:10px; line-height:1.5; font-weight:400; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-affinities > div { display:flex; flex-wrap:wrap; align-items:center; gap:5px; min-height:27px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-element { padding:3px 8px; border:1px solid var(--iw-color-line); border-radius:3px; background:var(--iw-color-panel); color:var(--iw-color-accent-bright); font-size:11px; line-height:1.4; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-no-elements { color:var(--iw-color-subtle); font-size:11px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-workspace { display:grid; grid-template-columns:minmax(0,1fr) 215px; gap:16px; align-items:start; margin-bottom:17px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-panel { min-width:0; padding:13px; border:1px solid var(--iw-color-line-faint); border-radius:3px; background:var(--iw-color-panel); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-panel > header { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:5px 12px; margin-bottom:11px; padding-bottom:9px; border-bottom:1px solid var(--iw-color-line-faint); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-panel h3 { color:var(--iw-color-text); font-size:13px; line-height:1.4; font-weight:600; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-panel > header > span { color:var(--iw-color-muted); font-size:10px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-weapon-list { display:flex; flex-wrap:wrap; gap:8px 18px; padding:0; list-style:none; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-weapon-list li { display:flex; align-items:center; gap:8px; font-size:12px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-weapon-list img { border-radius:2px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:12px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-form.is-current { border-color:var(--iw-color-bronze-shadow); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-panel > header > .iw-essence-current-label { color:var(--iw-color-bronze-light); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-lineage { padding:0 0 10px; color:var(--iw-color-accent-muted); font-size:11px; line-height:1.6; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-lineage strong { color:var(--iw-color-accent-bright); font-weight:500; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-lineage p { margin-top:3px; color:var(--iw-color-muted); font-size:10px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-form h4 { margin:8px 0 7px; color:var(--iw-color-muted); font-size:11px; line-height:1.5; font-weight:500; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-trait-list { padding-left:16px; font-size:11px; line-height:1.7; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-trait-list .iw-essence-empty-line { list-style:none; margin-left:-16px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-attack-list { list-style:none; padding:0; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-attack-list li { padding:8px 0; border-top:1px solid var(--iw-color-line-faint); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-attack-list strong { color:var(--iw-color-text); font-size:11px; line-height:1.5; font-weight:500; overflow-wrap:anywhere; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-attack-list li > div { display:flex; flex-wrap:wrap; gap:4px 12px; padding-top:3px; color:var(--iw-color-accent-muted); font-size:10px; line-height:1.5; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-attack-list small { display:block; margin-top:3px; color:var(--iw-color-muted); font-size:10px; line-height:1.5; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-caption { margin:9px 2px 0; color:var(--iw-color-subtle); font-size:10px; line-height:1.6; max-width:74ch; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-token-preview { display:flex; align-items:center; justify-content:center; margin:0 auto 12px; width:112px; height:112px; padding:4px; border:1px solid var(--iw-color-line); border-radius:50%; background:var(--iw-color-recess); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-token-preview img { width:100%; height:100%; object-fit:contain; border-radius:50%; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-token > p { margin-bottom:12px; color:var(--iw-color-muted); font-size:11px; line-height:1.6; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-token-field { display:flex; flex-direction:column; gap:5px; color:var(--iw-color-muted); font-size:10px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-token-field input { width:100%; min-width:0; height:31px; padding:5px 7px; background:var(--iw-color-recess); border:1px solid var(--iw-color-line); color:var(--iw-color-text); font-size:11px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-token-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-token > small { display:block; margin-top:9px; color:var(--iw-color-subtle); font-size:10px; line-height:1.6; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-grants { margin-bottom:20px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-grant-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 18px; list-style:none; padding:0; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-grant-list li { display:flex; gap:9px; align-items:center; min-width:0; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-grant-list li > div { display:flex; flex-direction:column; gap:3px; min-width:0; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-grant-list li > div > span { color:var(--iw-color-subtle); font-size:10px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-item-link { display:inline-flex; align-items:center; justify-content:start; flex-wrap:wrap; gap:7px; width:auto; min-width:0; min-height:22px; height:auto; padding:0; border:0; border-radius:0; background:none; color:var(--iw-color-text); text-align:left; font:500 12px/1.5 "Segoe UI",Arial,sans-serif; box-shadow:none; overflow-wrap:anywhere; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-item-link:hover { color:var(--iw-color-accent-bright); text-decoration:underline; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-item-link svg { width:12px; height:12px; color:var(--iw-color-muted); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-empty-line { color:var(--iw-color-subtle); font-size:11px; line-height:1.6; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-empty-hero { display:grid; grid-template-columns:156px minmax(0,1fr); align-items:center; gap:25px; padding:25px; margin-bottom:22px; border:1px solid var(--iw-color-line); border-radius:4px; background:var(--iw-color-panel); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-empty-hero > img { width:156px; height:156px; object-fit:contain; background:transparent; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-empty-hero h3 { margin-bottom:12px; color:var(--iw-color-text-warm); font:400 24px/1.25 "Palatino Linotype",Georgia,serif; max-width:30ch; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-empty-hero p { max-width:62ch; color:var(--iw-color-muted); font-size:12px; line-height:1.65; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-empty-hero p + p { margin-top:8px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-inventory > header { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:11px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-inventory h3 { color:var(--iw-color-text); font-size:15px; line-height:1.4; font-weight:500; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-inventory > header p { margin-top:4px; color:var(--iw-color-muted); font-size:11px; line-height:1.5; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-pending { display:flex; gap:9px; align-items:start; padding:11px 13px; margin-bottom:11px; border-left:2px solid var(--iw-color-bronze); background:var(--iw-color-metal-surface); color:var(--iw-color-text); font-size:11px; line-height:1.6; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-pending svg { color:var(--iw-color-bronze); margin-top:2px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-owned-list { padding:0; list-style:none; border:1px solid var(--iw-color-line-faint); border-radius:3px; overflow:hidden; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-owned-list > li { display:flex; align-items:center; gap:12px; padding:12px 14px; background:var(--iw-color-panel); border-bottom:1px solid var(--iw-color-line-faint); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-owned-list > li:last-child { border-bottom:0; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-owned-list > .is-pending { background:var(--iw-color-metal-surface); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-owned-list > li > img { width:46px; height:46px; border-radius:3px; object-fit:contain; flex:none; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-owned-copy { display:flex; flex-direction:column; gap:3px; flex:1; min-width:0; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-owned-copy > span { color:var(--iw-color-muted); font-size:10px; line-height:1.5; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-pending-label { color:var(--iw-color-bronze-light); font-size:11px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-owned-list > .iw-essence-drop { align-items:start; padding:22px 18px; background:var(--iw-color-recess); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-drop > svg { width:27px; height:27px; color:var(--iw-color-accent-muted); margin-top:3px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-drop strong { color:var(--iw-color-text); font-size:12px; font-weight:500; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-drop p { margin-top:5px; max-width:68ch; color:var(--iw-color-muted); font-size:11px; line-height:1.65; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-footer { display:flex; align-items:center; justify-content:space-between; gap:13px; padding:14px 0 0; margin-top:18px; border-top:1px solid var(--iw-color-line-faint); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-footer p { color:var(--iw-color-subtle); font-size:10px; line-height:1.6; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-remove { color:var(--iw-color-danger-light); }
-@container iw-sheet (max-width:950px) {
-  .dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-workspace { grid-template-columns:minmax(0,1fr); }
-  .dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-token { display:grid; grid-template-columns:112px minmax(0,1fr); column-gap:18px; }
-  .dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-token > header { grid-column:1/-1; }
-  .dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-token-preview { grid-column:1; grid-row:2/6; margin:0; }
-  .dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-token > :is(p,label,small,.iw-essence-token-actions) { grid-column:2; }
+/* The character sheet owns the scroll pane and Tinta supplies the corner strokes. */
+.application.dnd5e2.sheet.actor.character.iw-wuxia.jj2-ruptura .window-content .tab-body > .tab.iw-beast-essence {
+  container: iw-essence / inline-size;
+  --tinta-edge-size: 22px;
+  --essence-gap: 10px;
+  min-width: 0;
+  padding: 0 2px 12px 0;
+  gap: var(--essence-gap);
+  font-variant-numeric: tabular-nums;
+  &.active { display: flex; flex-direction: column; }
+
+  :is(h3,h4,p,dl,dd,ul,ol,li) { margin: 0; }
+  :is(ol,ul) { list-style: none; padding: 0; }
+  :is(h3,h4) {
+    padding: 0;
+    border: 0;
+    font: 600 calc(var(--iw-reading) + 1px)/1.4 "Segoe UI",sans-serif;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--tinta-text);
+    text-shadow: none;
+  }
+  h4 { font-size: var(--iw-reading); color: var(--tinta-accent); }
+  svg { flex: none; width: 17px; height: 17px; }
+  img:not(.iw-tab-heading-art) { display: block; flex: none; border: 0; border-radius: 3px; object-fit: contain; }
+  :is(small,dt,.iw-essence-origin,.iw-essence-upkeep,.iw-essence-empty-line) {
+    font-size: var(--iw-caption);
+    line-height: 1.45;
+    color: var(--tinta-muted);
+  }
+  .iw-essence-heading {
+    gap: 6px 10px;
+    flex-wrap: wrap;
+    &::before {
+      background: var(--tinta-accent);
+      mask: var(--tinta-stroke, none) center / 100% 100% no-repeat;
+      height: var(--tinta-divider-size, 1px);
+      opacity: .45;
+    }
+    h2 { font: 600 calc(var(--iw-reading) + 4px)/1.4 "Segoe UI",sans-serif; }
+  }
+  .iw-essence-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: var(--iw-caption);
+    color: var(--tinta-muted);
+    &.is-active { color: var(--iw-color-accent-bright); }
+    .iw-essence-status-mark { width: 7px; height: 7px; border: 1px solid currentColor; transform: rotate(45deg); }
+    &.is-active .iw-essence-status-mark { background: var(--tinta-accent); }
+  }
+  .iw-essence-frame {
+    min-width: 0;
+    padding: 11px 14px;
+    > header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 12px;
+      align-items: center;
+      padding-bottom: 7px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--tinta-line);
+      h3 { margin-right: auto; }
+      > span { color: var(--tinta-muted); font-size: var(--iw-caption); }
+    }
+  }
+  :is(.iw-essence-controls,.iw-essence-owned-actions,.iw-essence-token-actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    min-width: 0;
+    &:not(:has(> *)) { display: none; }
+  }
+  :is(.iw-essence-button,.iw-essence-item-link) {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 31px;
+    margin: 0;
+    padding: 5px 9px;
+    border-radius: 3px;
+    border: 1px solid var(--iw-color-line-strong);
+    background: var(--tinta-canvas);
+    color: var(--tinta-text);
+    font: 500 var(--iw-reading)/1.4 "Segoe UI",sans-serif;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    box-shadow: none;
+    text-shadow: none;
+    &:enabled:hover { background: var(--iw-color-hover); color: var(--iw-color-accent-bright); border-color: var(--tinta-accent); }
+    &:focus-visible { outline: 2px solid var(--tinta-accent); outline-offset: 1px; }
+  }
+  .iw-essence-primary {
+    background: var(--iw-color-selected);
+    color: var(--iw-color-accent-bright);
+    border-color: var(--iw-color-accent-muted);
+    font-weight: 600;
+  }
+  .iw-essence-item-link {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    justify-content: flex-start;
+    text-align: left;
+    background: none;
+    font-weight: 600;
+  }
+
+  /* Portrait, current form and transformation cost stay together. */
+  .iw-essence-integrated, .iw-essence-empty-hero, .iw-essence-token {
+    display: grid;
+    grid-template-columns: 108px minmax(0,1fr);
+    align-items: center;
+    gap: 5px 15px;
+    padding-block: 13px;
+    > * { min-width: 0; }
+  }
+  .iw-essence-portrait {
+    grid-area: 1 / 1 / 4;
+    img { width: 100%; height: auto; aspect-ratio: 1; background: var(--tinta-side); }
+  }
+  .iw-essence-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .iw-essence-title h3, .iw-essence-empty-hero h3 {
+    font-size: calc(var(--iw-reading) + 7px);
+    line-height: 1.25;
+  }
+  .iw-essence-growth {
+    padding: 1px 7px;
+    background: var(--iw-color-selected);
+    color: var(--iw-color-accent-bright);
+    border-radius: 2px;
+    font-size: var(--iw-caption);
+  }
+  .iw-essence-origin {
+    margin-top: 3px;
+    strong { color: var(--tinta-accent); }
+    b { color: var(--tinta-text); font-weight: 500; }
+  }
+  .iw-essence-upkeep strong { color: var(--tinta-text); }
+  .iw-essence-controls { margin-top: 2px; }
+  .iw-essence-benefits, .iw-essence-progression, .iw-essence-growth-stages {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    column-gap: 14px;
+    > * { min-width: 0; }
+  }
+  .iw-essence-benefits {
+    grid-column: 1/-1;
+    grid-template-columns: minmax(0,.85fr) minmax(0,1fr) minmax(0,1.55fr);
+    margin-top: 6px;
+    padding-top: 9px;
+    border-top: 1px solid var(--tinta-line);
+  }
+  .iw-essence-benefit {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: var(--iw-caption);
+    color: var(--tinta-muted);
+    & + .iw-essence-benefit { padding-left: 14px; border-left: 1px solid var(--tinta-line); }
+    > strong { font-size: calc(var(--iw-reading) + 3px); line-height: 1.4; color: var(--iw-color-accent-bright); }
+    small { font-weight: 400; }
+  }
+  .iw-essence-affinities > div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3px 6px;
+    min-height: calc((var(--iw-reading) + 3px) * 1.4);
+  }
+  .iw-essence-element {
+    color: var(--iw-color-accent-bright);
+    font-weight: 600;
+    font-size: var(--iw-reading);
+    &:not(:last-child)::after { content: " ·"; color: var(--iw-color-accent-muted); }
+  }
+  .iw-essence-pending, .iw-essence-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 7px 10px;
+    background: var(--iw-color-selected);
+    color: var(--iw-color-accent-bright);
+    border-left: 2px solid var(--tinta-accent);
+    font-size: var(--iw-caption);
+  }
+  .iw-essence-grant-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%, 228px),1fr));
+    gap: 4px;
+    .iw-essence-item-link {
+      background: var(--tinta-canvas);
+      padding: 5px 8px;
+      width: 100%;
+      height: 100%;
+      small { display: block; font-weight: 400; }
+      svg { width: 14px; height: 14px; margin-left: auto; color: var(--tinta-muted); }
+    }
+  }
+  .iw-essence-progression dd { font-weight: 500; }
+  .iw-essence-growth-stages {
+    margin-top: 10px;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0,1fr);
+    li { display: flex; align-items: baseline; gap: 8px; padding-top: 6px; border-top: 1px solid var(--iw-color-line-strong); }
+    .iw-essence-growth-mark { flex: none; width: 7px; height: 7px; border: 1px solid var(--tinta-muted); transform: rotate(45deg); }
+    div { min-width: 0; }
+    div > span { display: block; font-size: var(--iw-caption); color: var(--tinta-muted); }
+    .is-current {
+      color: var(--iw-color-accent-bright);
+      border-color: var(--tinta-accent);
+      .iw-essence-growth-mark { background: var(--tinta-accent); border-color: var(--tinta-accent); }
+    }
+  }
+
+  /* Shared traits precede the choices that differ by form. */
+  .iw-essence-weapons-row, .iw-essence-weapon-list, .iw-essence-weapon-list li {
+    display: flex;
+    align-items: center;
+    gap: 6px 12px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .iw-essence-weapon-list li { gap: 7px; flex-wrap: nowrap; }
+  .iw-essence-taxonomy {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid var(--tinta-line);
+    strong { margin-left: 5px; color: var(--tinta-text); }
+    .iw-essence-trait-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 0 12px; }
+  }
+  :is(.iw-essence-taxonomy,.iw-essence-lineage) p {
+    margin-top: 2px;
+    color: var(--tinta-muted);
+    font-size: var(--iw-caption);
+  }
+  .iw-essence-trait-list {
+    margin-top: 4px;
+    li:not(.iw-essence-empty-line) {
+      position: relative;
+      padding: 2px 0 2px 13px;
+      &::before {
+        content: "";
+        position: absolute;
+        top: .78em;
+        left: 2px;
+        width: 4px;
+        height: 4px;
+        background: var(--iw-color-accent-muted);
+        transform: rotate(45deg);
+      }
+    }
+    .is-locked { color: var(--tinta-muted); }
+    .is-locked small { color: var(--tinta-accent); display: block; }
+  }
+  .iw-essence-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: var(--essence-gap);
+    margin-top: var(--essence-gap);
+    align-items: start;
+  }
+  .iw-essence-form {
+    header { gap: 4px 8px; }
+    header .iw-essence-current-label { font-weight: 600; color: var(--iw-color-accent-bright); }
+    &.is-current > header { border-color: var(--iw-color-accent-muted); }
+    h4, .iw-essence-attack-list li > div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 7px;
+      > span { flex: none; font-size: var(--iw-caption); font-weight: 400; color: var(--tinta-muted); }
+    }
+    .iw-essence-lineage {
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--tinta-line);
+      > strong { display: block; margin-top: 3px; }
+    }
+    .iw-essence-attack-list {
+      li { margin-top: 5px; }
+      li:not(.iw-essence-empty-line) { padding: 6px 9px; border-radius: 3px; background: var(--tinta-canvas); }
+      small { display: block; }
+    }
+  }
+
+  .iw-essence-token {
+    grid-template-columns: 80px minmax(0,1fr);
+    img { width: 100%; height: auto; aspect-ratio: 1; }
+    .iw-essence-token-actions { margin: 6px 0 3px; }
+    input {
+      flex: 1 1 150px;
+      min-width: 0;
+      height: 32px;
+      padding-inline: 8px;
+      background: var(--tinta-canvas);
+      border: 1px solid var(--iw-color-line-strong);
+      border-radius: 3px;
+      font-size: var(--iw-reading);
+      color: var(--tinta-text);
+      &:focus { border-color: var(--tinta-accent); box-shadow: none; }
+    }
+  }
+  .iw-essence-empty-hero {
+    grid-template-columns: 94px minmax(0,1fr);
+    img { width: 100%; height: auto; }
+    h3 { font-size: calc(var(--iw-reading) + 5px); }
+    p { color: var(--tinta-muted); max-width: 64ch; margin-top: 5px; }
+  }
+  .iw-essence-owned-list {
+    > li {
+      display: grid;
+      grid-template-columns: auto minmax(0,1fr) auto;
+      align-items: center;
+      gap: 7px 11px;
+      padding: 9px 0;
+      > * { min-width: 0; }
+      &:not(:last-child) { border-bottom: 1px solid var(--tinta-line); }
+      &:last-child:not(.iw-essence-drop) { padding-bottom: 0; }
+      &:first-child:not(.iw-essence-drop) { padding-top: 0; }
+    }
+    .iw-essence-owned-copy {
+      > span, small { display: block; color: var(--tinta-muted); font-size: var(--iw-caption); }
+    }
+    .iw-essence-pending-label { color: var(--iw-color-accent-bright); font-weight: 600; }
+    .iw-essence-drop {
+      grid-template-columns: auto minmax(0,1fr);
+      background: var(--tinta-canvas);
+      padding: 16px;
+      border: 1px dashed var(--iw-color-line-strong);
+      border-radius: 3px;
+      svg { width: 26px; height: 26px; color: var(--tinta-accent); }
+      p { color: var(--tinta-muted); margin-top: 3px; }
+    }
+  }
+  .iw-essence-inventory > p { margin-bottom: 10px; }
+  .iw-essence-growth-guide {
+    border-block: 1px solid var(--tinta-line);
+    summary { padding-block: 9px; color: var(--tinta-accent); cursor: pointer; font-weight: 600; }
+    p { margin-bottom: 8px; color: var(--tinta-muted); }
+    table { width: 100%; margin: 0; border: none; border-collapse: collapse; font: inherit; }
+    :is(th,td) { padding: 6px 9px; text-align: left; border: 0; white-space: normal; }
+    th { background: var(--tinta-side); color: var(--tinta-muted); font: 600 var(--iw-caption)/1.4 "Segoe UI",sans-serif; text-shadow: none; }
+    tr { background: var(--tinta-head); }
+    tr:nth-child(even) { background: var(--iw-color-raised); }
+    tr.is-selected td { background: var(--iw-color-selected); color: var(--iw-color-accent-bright); font-weight: 600; }
+  }
+  .iw-essence-footer {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    p { color: var(--tinta-muted); font-size: var(--iw-caption); }
+    .iw-essence-remove { color: var(--iw-color-danger-light); }
+  }
+
+  @container iw-essence (max-width: 820px) {
+    .iw-essence-owned-list > li:has([data-action="beastEssenceEditGrowth"]) {
+      grid-template-columns: auto minmax(0,1fr);
+      .iw-essence-owned-actions { grid-column: 1/-1; }
+    }
+  }
+  @container iw-essence (max-width: 580px) {
+    .iw-essence-frame { padding: 10px; }
+    .iw-essence-integrated {
+      grid-template-columns: 82px minmax(0,1fr);
+      gap: 6px 11px;
+      .iw-essence-portrait { grid-row: 1/3; }
+      .iw-essence-controls { grid-column: 1/-1; }
+    }
+    .iw-essence-form-grid { grid-template-columns: minmax(0,1fr); }
+    .iw-essence-form.is-current { order: -1; }
+    .iw-essence-token {
+      grid-template-columns: 64px minmax(0,1fr);
+      gap: 10px;
+      input { flex-basis: 100%; }
+    }
+    .iw-essence-owned-list > li:not(.iw-essence-drop) {
+      grid-template-columns: auto minmax(0,1fr);
+      .iw-essence-owned-actions { grid-column: 1/-1; }
+    }
+  }
+  @container iw-essence (max-width: 485px) {
+    .iw-essence-owned-actions:has(button + button) button { flex-grow: 1; }
+    .iw-essence-benefits { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .iw-essence-benefit.iw-essence-affinities {
+      grid-column: 1/-1;
+      padding: 6px 0 0;
+      margin-top: 6px;
+      border-left: 0;
+      border-top: 1px solid var(--tinta-line);
+    }
+    :is(.iw-essence-progression,.iw-essence-growth-stages) {
+      grid-template-columns: minmax(0,1fr);
+      grid-auto-flow: row;
+      gap: 4px;
+    }
+    .iw-essence-progression > div, .iw-essence-growth-stages li > div {
+      display: flex;
+      flex: 1;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2px 8px;
+      align-items: baseline;
+    }
+  }
+  @container iw-essence (max-width: 390px) {
+    .iw-essence-heading::before { display: none; }
+    .iw-essence-integrated .iw-essence-portrait { grid-row: 1; }
+    .iw-essence-upkeep { grid-column: 1/-1; }
+    .iw-essence-empty-hero { grid-template-columns: 65px minmax(0,1fr); }
+    .iw-essence-token-actions button { flex: 1 1 100%; }
+  }
 }
-@container iw-sheet (max-width:640px) {
-  .dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-integrated { grid-template-columns:86px minmax(0,1fr); gap:12px; padding:12px; }
-  .dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-portrait img { height:110px; }
-  .dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-title h3 { font-size:21px; }
-  .dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-benefits { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-affinities { grid-column:1/-1; border-top:1px solid var(--iw-color-line-faint); padding-left:3px; }
-  .dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-benefit:nth-child(2) { border-right:0; }
-  .dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-form-grid,
-  .dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-grant-list { grid-template-columns:minmax(0,1fr); }
-  .dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-owned-list > li { flex-wrap:wrap; }
-  .dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-empty-hero { grid-template-columns:88px minmax(0,1fr); gap:14px; padding:16px; }
-  .dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-empty-hero > img { width:88px; height:110px; }
-  .dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-empty-hero h3 { font-size:21px; }
-}
-
-.iw-beast-essence .iw-essence-trait-list .is-locked { color: var(--iw-color-muted); }
-.iw-beast-essence .iw-essence-trait-list small { font-size: 0.8em; }
-
-/* Growth is a quiet, persistent record; the active step follows cultivation. */
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-growth-panel { margin:12px 0; padding:12px 14px; border:1px solid var(--iw-color-line); background:var(--iw-color-panel); border-radius:3px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-growth-panel > header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 12px; margin-bottom:12px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-growth-panel h3 { font:600 12px/1.5 "Segoe UI",Arial,sans-serif; color:var(--iw-color-text); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-growth-panel > header > span { color:var(--iw-color-bronze-light); font-size:11px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-growth-stages { display:flex; gap:12px; flex-wrap:wrap; padding:0; margin:0; list-style:none; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-growth-stages li { flex:1 1 140px; display:flex; gap:8px; align-items:start; padding-top:10px; border-top:1px solid var(--iw-color-line); min-width:0; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-growth-stages li.is-current { border-color:var(--iw-color-bronze); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-growth-mark { flex:none; width:8px; height:8px; margin-top:4px; border:1px solid var(--iw-color-subtle); transform:rotate(45deg); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .is-current .iw-essence-growth-mark { border-color:var(--iw-color-bronze-light); background:var(--iw-color-bronze-shadow); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-growth-stages strong { display:block; color:var(--iw-color-muted); font-size:11px; line-height:1.5; font-weight:600; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-growth-stages .is-current strong { color:var(--iw-color-text-warm); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-growth-stages li > div > span { color:var(--iw-color-muted); font-size:10px; line-height:1.6; overflow-wrap:anywhere; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-growth-guide { margin:16px 0; border-block:1px solid var(--iw-color-line-faint); padding:10px 2px; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-growth-guide summary { color:var(--iw-color-bronze-light); font-size:11px; cursor:pointer; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-growth-guide > p { margin:10px 0; color:var(--iw-color-muted); font-size:11px; line-height:1.65; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-growth-guide table { width:100%; margin:10px 0 0; background:var(--iw-color-panel); border:0; border-collapse:collapse; font:400 11px/1.5 "Segoe UI",Arial,sans-serif; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-growth-guide :is(th,td) { padding:7px 9px; text-align:left; border-bottom:1px solid var(--iw-color-line-faint); white-space:normal; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-growth-guide th { color:var(--iw-color-muted); font-weight:500; background:var(--iw-color-recess); text-shadow:none; }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-growth-guide tr.is-selected td { color:var(--iw-color-bronze-light); background:var(--iw-color-metal-surface); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-owned-copy > small { color:var(--iw-color-subtle); font-size:10px; line-height:1.5; }
-
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-growth-guide tbody tr { background:var(--iw-color-panel); }
-.dnd5e2.sheet.actor.character.iw-wuxia .iw-beast-essence .iw-essence-growth-guide tbody tr:nth-child(even) { background:var(--iw-color-raised); }

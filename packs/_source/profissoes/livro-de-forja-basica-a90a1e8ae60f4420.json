@@ -12,7 +12,7 @@
     },
     "quantity": 1,
     "description": {
-      "value": "<p>Existem diversos tipos de tesouros no mundo, mas eles não são criados a partir de um molde fixo e sim a partir dos materiais adquiridos e utilizados na sua criação. Você pode comprar um livro de forja básica que irá ajudar a criar seus primeiros tesouros por 10.000 PO.</p><p><strong>Resolução:</strong> A posse do livro fornece a referência descrita, mas não concede automaticamente talento nem nível profissional. Ferramenta ou suprimento da profissão; não concede talento, perícia, receita ou proficiência automaticamente. A fonte não define uma receita de fabricação para este objeto.</p>"
+      "value": "<p>Existem diversos tipos de tesouros no mundo, mas eles não são criados a partir de um molde fixo e sim a partir dos materiais adquiridos e utilizados na sua criação. Você pode comprar um livro de forja básica que irá ajudar a criar seus primeiros tesouros por 10.000 PO.</p>"
     },
     "price": {
       "value": 10000,

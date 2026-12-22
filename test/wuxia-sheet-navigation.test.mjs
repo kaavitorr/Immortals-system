@@ -2,9 +2,53 @@ import assert from "node:assert/strict";
 import {test} from "node:test";
 import {LEGACY2_TABS} from "../module/applications/actor/jj/legacy2-sheet.mjs";
 import {NPC2_TABS, npc2HiddenTabs} from "../module/applications/actor/jj/legacy2-npc-sheet.mjs";
-import {groupSheetTabs, jumpToSection, sheetSections} from "../module/applications/actor/jj/sheet-navigation.mjs";
+import {
+  groupSheetTabs, jumpToSection, sheetSections, hiddenSheetTabs, saveHiddenSheetTabs
+} from "../module/applications/actor/jj/sheet-navigation.mjs";
 
 const asTabs = list => list.map(([id, name]) => ({id, name}));
+
+function viewer() {
+  const flags = new Map();
+  return {
+    flags,
+    getFlag(scope, key) { return flags.get(scope + "." + key); },
+    async setFlag(scope, key, value) { flags.set(scope + "." + key, structuredClone(value)); }
+  };
+}
+
+test("hidden tab preferences follow the viewer and the specific sheet, including synthetic actors", async () => {
+  const user = viewer(), actor = {uuid: "Actor.monkey"};
+  const tabs = asTabs(LEGACY2_TABS);
+  const synthetic = {uuid: "Scene.forest.Token.alpha.Actor.monkey"};
+  const hidden = new Set(["features", "inventory"]);
+  await saveHiddenSheetTabs(user, actor, hidden);
+  assert.deepEqual(hiddenSheetTabs(user, actor, tabs), hidden);
+  assert.deepEqual(hiddenSheetTabs(viewer(), actor, tabs), new Set());
+  assert.deepEqual(hiddenSheetTabs(user, {uuid: "Actor.rabbit"}, tabs), new Set());
+  assert.deepEqual(hiddenSheetTabs(user, synthetic, tabs), new Set());
+  await saveHiddenSheetTabs(user, synthetic, new Set(["skills"]));
+  assert.deepEqual([...user.flags.keys()], [
+    "Immortals-system.sheetPrefs.hiddenTabs.Actor_monkey",
+    "Immortals-system.sheetPrefs.hiddenTabs.Scene_forest_Token_alpha_Actor_monkey"
+  ]);
+  await saveHiddenSheetTabs(user, actor, new Set());
+  assert.deepEqual(hiddenSheetTabs(user, actor, tabs), new Set());
+  assert.deepEqual(hiddenSheetTabs(user, synthetic, tabs), new Set(["skills"]));
+});
+
+test("losing access to tabs cannot leave a blank sheet or re-enable a restricted tab", async () => {
+  const user = viewer(), actor = {uuid: "Actor.tiger"};
+  const tabs = asTabs(NPC2_TABS).filter(tab => !["biography", "professions"].includes(tab.id));
+  await saveHiddenSheetTabs(user, actor, new Set([...tabs.map(tab => tab.id), "professions"]));
+  const hidden = hiddenSheetTabs(user, actor, tabs);
+  assert.deepEqual(tabs.filter(tab => !hidden.has(tab.id)).map(tab => tab.id), ["details"]);
+  assert.ok(hidden.has("professions"));
+  assert.ok(!tabs.some(tab => tab.id === "biography"));
+  assert.deepEqual(hiddenSheetTabs(user, actor, [{id: "new-tab"}]).has("new-tab"), false);
+  assert.deepEqual(hiddenSheetTabs({getFlag: () => "invalid"}, actor, tabs), new Set());
+  assert.deepEqual(hiddenSheetTabs(user, actor, []).size, tabs.length + 1);
+});
 
 test("named navigation retains every supplied tab and its native control exactly once", () => {
   for (const tabs of [asTabs(LEGACY2_TABS), asTabs(NPC2_TABS)]) {
@@ -55,6 +99,13 @@ test("feature destinations use section titles without counters or shortcuts for 
   const tab = {dataset: {tab: "features"}, querySelectorAll: selector =>
     selector === ".items-list > .items-section" ? sections : []};
   assert.deepEqual(sheetSections(tab).map(s => s.name), ["Habilidades de Qi", "Defeitos"]);
+});
+
+test("the pinned cultivation path selector leads to the top of the current path", () => {
+  const paths = {matches: selector => selector === ".cult-subtabs"};
+  const tab = {contains: item => item === paths, scrollTop: 580};
+  jumpToSection(tab, paths);
+  assert.equal(tab.scrollTop, 0);
 });
 
 test("jumping opens the selected details, respects scaling and leaves room for sticky search", () => {

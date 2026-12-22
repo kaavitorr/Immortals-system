@@ -1,0 +1,50 @@
+{
+  "_id": "d5d4c7c4a79004b2",
+  "name": "Convencido",
+  "img": "icons/skills/social/intimidation-impressing.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-convencido",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Seu tópico de conversação favorito é você mesmo. Você sempre tenta levar todas as conversas para o tópico das suas conquistas e sucessos, e nunca falha em tentar receber o crédito por qualquer coisa com a qual esteja remotamente relacionado. Você não consegue evitar lembrar de seus feitos.</p><p>Você recebe -2 em Testes de Atributo de Atuação.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [
+    {
+      "_id": "0beb14d03e314c84",
+      "type": "base",
+      "name": "Convencido",
+      "img": "icons/skills/social/intimidation-impressing.webp",
+      "disabled": false,
+      "transfer": true,
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "_id": "276a864b576a010f",
+            "priority": 100,
+            "phase": "initial",
+            "key": "check",
+            "type": "dnd5e.bonus",
+            "value": "-2",
+            "conditions": "[{\"k\":\"roll.skill\",\"o\":\"exact\",\"v\":\"prf\"}]"
+          }
+        ],
+        "magical": false
+      },
+      "_key": "!items.effects!d5d4c7c4a79004b2.0beb14d03e314c84"
+    }
+  ],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!d5d4c7c4a79004b2"
+}

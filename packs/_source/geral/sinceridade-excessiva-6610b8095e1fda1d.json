@@ -1,0 +1,50 @@
+{
+  "_id": "6610b8095e1fda1d",
+  "name": "Sinceridade Excessiva",
+  "img": "icons/skills/social/trading-justice-scale-gold.webp",
+  "type": "feat",
+  "folder": "4d12f45ab4daa824",
+  "system": {
+    "identifier": "desvantagem-sinceridade-excessiva",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você é incapaz de mentir, seja por valores morais ou simplesmente dificuldade em ocultar a verdade. E por mais que você se esforce para contar uma mentira, sempre será óbvio que não se trata da verdade.</p><p>Você tem desvantagem em Testes de Atributo de Presença (Enganação).</p>"
+    },
+    "activities": {}
+  },
+  "effects": [
+    {
+      "_id": "c0fda45145a4076b",
+      "type": "base",
+      "name": "Sinceridade Excessiva",
+      "img": "icons/skills/social/trading-justice-scale-gold.webp",
+      "disabled": false,
+      "transfer": true,
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "_id": "e60574c23eb44cd0",
+            "priority": 100,
+            "phase": "initial",
+            "key": "check",
+            "type": "dnd5e.advantage",
+            "value": "-1",
+            "conditions": "[{\"k\":\"roll.skill\",\"o\":\"exact\",\"v\":\"dec\"},{\"k\":\"roll.ability\",\"o\":\"exact\",\"v\":\"cha\"}]"
+          }
+        ],
+        "magical": false
+      },
+      "_key": "!items.effects!6610b8095e1fda1d.c0fda45145a4076b"
+    }
+  ],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 3
+    }
+  },
+  "_key": "!items!6610b8095e1fda1d"
+}

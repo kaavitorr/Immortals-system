@@ -12,7 +12,7 @@
     },
     "quantity": 1,
     "description": {
-      "value": "<p>Ferramentas de Mestre de Bestas: 3 Kits de Primeiros Socorros, 1 Livro Sobre Bestas Mágicas e Demoníacas, 10 pacotes de ração para bestas e 1 Livro sobre Biomas.</p><p><strong>Resolução:</strong> Ferramenta ou suprimento da profissão; não concede talento, perícia, receita ou proficiência automaticamente. A fonte não define uma receita de fabricação para este objeto.</p>"
+      "value": "<p>Ferramentas de Mestre de Bestas: 3 Kits de Primeiros Socorros, 1 Livro Sobre Bestas Mágicas e Demoníacas, 10 pacotes de ração para bestas e 1 Livro sobre Biomas.</p>"
     }
   },
   "flags": {

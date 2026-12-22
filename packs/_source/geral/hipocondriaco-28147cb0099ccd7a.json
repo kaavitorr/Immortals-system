@@ -1,0 +1,106 @@
+{
+  "_id": "28147cb0099ccd7a",
+  "name": "Hipocondríaco",
+  "img": "icons/equipment/head/mask-plague-grey.webp",
+  "type": "feat",
+  "folder": "4d12f45ab4daa824",
+  "system": {
+    "identifier": "desvantagem-hipocondriaco",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Quando qualquer pessoa fala de uma doença que você não conheça, mesmo se ela não existir, se você não passar em uma Salvaguarda de Vontade CD 16, logo após o próximo descanso longo, você começa a sentir os sintomas dessa doença por 1d4 dias.</p>"
+    },
+    "activities": {
+      "eb7261bf0c37049f": {
+        "name": "Vontade",
+        "type": "save",
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "16"
+          },
+          "visible": true
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": []
+        },
+        "_id": "eb7261bf0c37049f",
+        "img": "icons/equipment/head/mask-plague-grey.webp",
+        "activation": {
+          "type": "",
+          "value": 0
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {
+            "units": "m"
+          },
+          "prompt": false
+        },
+        "description": {
+          "value": "<p>Quando qualquer pessoa fala de uma doença que você não conheça, mesmo se ela não existir, se você não passar em uma Salvaguarda de Vontade CD 16, logo após o próximo descanso longo, você começa a sentir os sintomas dessa doença por 1d4 dias.</p>",
+          "chatFlavor": "Hipocondríaco — Vontade"
+        }
+      },
+      "fb140b005eb2537e": {
+        "name": "Dias com sintomas",
+        "type": "utility",
+        "roll": {
+          "formula": "1d4",
+          "name": "Dias com sintomas",
+          "prompt": false,
+          "visible": true
+        },
+        "_id": "fb140b005eb2537e",
+        "img": "icons/equipment/head/mask-plague-grey.webp",
+        "activation": {
+          "type": "",
+          "value": 0
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {
+            "units": "m"
+          },
+          "prompt": false
+        },
+        "description": {
+          "value": "<p>Quando qualquer pessoa fala de uma doença que você não conheça, mesmo se ela não existir, se você não passar em uma Salvaguarda de Vontade CD 16, logo após o próximo descanso longo, você começa a sentir os sintomas dessa doença por 1d4 dias.</p>",
+          "chatFlavor": "Hipocondríaco — Dias com sintomas"
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 3
+    }
+  },
+  "_key": "!items!28147cb0099ccd7a"
+}

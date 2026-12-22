@@ -1,0 +1,62 @@
+{
+  "_id": "b388fc046e060ee4",
+  "name": "Preguiçoso",
+  "img": "icons/sundries/survival/bedroll-worn-beige.webp",
+  "type": "feat",
+  "folder": "4d12f45ab4daa824",
+  "system": {
+    "identifier": "desvantagem-preguicoso",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>No início de cada dia, role 1d4. O resultado indica a quantidade máxima de tarefas que você consegue realizar sem sofrer penalidades. Após exceder esse limite, seus Pontos de Qi (PQ) atuais são reduzidos em 1/4 (arredondando para cima).</p><p>Esses são alguns exemplos de tarefas, mas o Narrador pode estipular outras:</p><ul><li>Realizar atividades não relacionadas ao seu trabalho atual;</li><li>Participar de um encontro de combate;</li><li>Executar pedidos, ordens ou favores que não tenham partido de você.</li></ul><p>Essa penalidade só pode ocorrer uma vez por dia e é redefinida ao final de um descanso longo.</p>"
+    },
+    "activities": {
+      "ec40635791ddaa7d": {
+        "name": "Limite diário de tarefas",
+        "type": "utility",
+        "roll": {
+          "formula": "1d4",
+          "name": "Limite diário de tarefas",
+          "prompt": false,
+          "visible": true
+        },
+        "_id": "ec40635791ddaa7d",
+        "img": "icons/sundries/survival/bedroll-worn-beige.webp",
+        "activation": {
+          "type": "",
+          "value": 0
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {
+            "units": "m"
+          },
+          "prompt": false
+        },
+        "description": {
+          "value": "<p>No início de cada dia, role 1d4. O resultado indica a quantidade máxima de tarefas que você consegue realizar sem sofrer penalidades. Após exceder esse limite, seus Pontos de Qi (PQ) atuais são reduzidos em 1/4 (arredondando para cima).</p><p>Esses são alguns exemplos de tarefas, mas o Narrador pode estipular outras:</p><ul><li>Realizar atividades não relacionadas ao seu trabalho atual;</li><li>Participar de um encontro de combate;</li><li>Executar pedidos, ordens ou favores que não tenham partido de você.</li></ul><p>Essa penalidade só pode ocorrer uma vez por dia e é redefinida ao final de um descanso longo.</p>",
+          "chatFlavor": "Preguiçoso — Limite diário de tarefas"
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 3
+    }
+  },
+  "_key": "!items!b388fc046e060ee4"
+}

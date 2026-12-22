@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades Especiais. <strong>Caminho:</strong> Cultivo da Alma.</p><h2>Proteção da Alma</h2><p><strong>Requisito:</strong> Avatar da Alma</p><p>No início de cada dia, você pode criar uma ressonância perfeita entre seu corpo e alma, protegendo os dois de forma simultânea. Você pode gastar 2 PQ para receber 5 Pontos de Vida temporários, até um máximo igual a 5 vezes o seu nível de cultivo.</p>"
+      "value": "<h2>Proteção da Alma</h2><p><strong>Requisito:</strong> Avatar da Alma</p><p>No início de cada dia, você pode criar uma ressonância perfeita entre seu corpo e alma, protegendo os dois de forma simultânea. Você pode gastar 2 PQ para receber 5 Pontos de Vida temporários, até um máximo igual a 5 vezes o seu nível de cultivo.</p>"
     },
     "activities": {
       "50f3d6cb0144df55": {
@@ -52,7 +52,7 @@
           ]
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Habilidades Especiais. <strong>Caminho:</strong> Cultivo da Alma.</p><h2>Proteção da Alma</h2><p><strong>Requisito:</strong> Avatar da Alma</p><p>No início de cada dia, você pode criar uma ressonância perfeita entre seu corpo e alma, protegendo os dois de forma simultânea. Você pode gastar 2 PQ para receber 5 Pontos de Vida temporários, até um máximo igual a 5 vezes o seu nível de cultivo.</p>",
+          "value": "<h2>Proteção da Alma</h2><p><strong>Requisito:</strong> Avatar da Alma</p><p>No início de cada dia, você pode criar uma ressonância perfeita entre seu corpo e alma, protegendo os dois de forma simultânea. Você pode gastar 2 PQ para receber 5 Pontos de Vida temporários, até um máximo igual a 5 vezes o seu nível de cultivo.</p>",
           "chatFlavor": "Proteção da Alma — Proteção da Alma"
         },
         "duration": {

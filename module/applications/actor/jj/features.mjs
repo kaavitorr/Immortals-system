@@ -38,7 +38,8 @@ export function unhideFeatureSections(element) {
   if ( !featuresTab ) return;
   ["jj-origin", "jj-combat", "jj-talents", "jj-flaws", "jj-benefits", "jj-curses"].forEach(id => {
     const section = featuresTab.querySelector(`[data-group-origin="${id}"]`);
-    if ( section ) section.removeAttribute("hidden");
+    // Native list controls own these sections, including restored filters and activation grouping.
+    if ( section && section.dataset.keepEmpty !== "true" ) section.removeAttribute("hidden");
   });
 }
 

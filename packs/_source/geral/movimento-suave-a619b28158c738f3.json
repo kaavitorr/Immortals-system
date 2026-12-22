@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Combate Veloz.</p><h2>Movimento Suave</h2><p>Toda vez que você executa uma técnica, você pode se mover 5 metros em qualquer direção e 2 metros se for um ataque comum. Adicionalmente, toda vez que você usar uma reação, você impõe uma desvantagem em uma rolagem de acerto contra você.</p>"
+      "value": "<h2>Movimento Suave</h2><p>Toda vez que você executa uma técnica, você pode se mover 5 metros em qualquer direção e 2 metros se for um ataque comum. Adicionalmente, toda vez que você usar uma reação, você impõe uma desvantagem em uma rolagem de acerto contra você.</p>"
     },
     "activities": {}
   },

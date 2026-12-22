@@ -12,8 +12,7 @@ system:
       <p>Ataque natural corpo a corpo. Dano Elétrico conforme a Escala de Dano do nível de cultivo, somado ao valor
       inteiro do atributo usado no ataque.</p><p>Adiciona 1 dado do mesmo tipo da escala a cada 4 níveis de cultivo
       completos.</p><p>Este ataque custa 1 Ponto de Ação adicional em relação ao ataque natural
-      comum.</p><p><strong>Custo:</strong> 3 Pontos de Ação. Não consome Qi Refinado; gastos opcionais de energia são
-      configurados no uso.</p>
+      comum.</p><p><strong>Custo:</strong> 3 Pontos de Ação. Não consome Qi Refinado.</p>
     chat: ''
   quantity: 1
   weight:

@@ -583,6 +583,22 @@ export function registerSystemSettings() {
   });
 
 
+  game.settings.register("Immortals-system", "lockCultivationPoints", {
+    name: "Bloquear edição de Pontos de Cultivo (PC)",
+    hint: "Somente o Narrador poderá editar o saldo de PC em todas as fichas. Os gastos e ganhos automáticos continuam funcionando. Ao desativar, voltam a valer os cadeados individuais.",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
+    onChange: () => {
+      for ( const app of foundry.applications.instances.values() ) {
+        if ( app.rendered && app.actor?.type === "character" && app.element?.querySelector?.(".cultivation-tab") ) {
+          app.render({parts: ["cultivation"]});
+        }
+      }
+    }
+  });
+
   // Combat Settings
   game.settings.registerMenu("Immortals-system", "combatConfiguration", {
     name: "SETTINGS.DND5E.COMBAT.Name",

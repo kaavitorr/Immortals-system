@@ -66,7 +66,7 @@ export function professionProductNativeData(id,configuration={}){
    if(id==='pilula-da-tranquilidade')Object.assign(meta,{nextBreakthroughPreventsHeartDemon:true});
    if(id==='pilula-do-mundo-ilimitado')Object.assign(meta,{nextSuccessfulRankAdvancePermanentQi:30});
    if(id==='pilula-da-explosao-de-vitalidade')Object.assign(meta,{rollAllRemainingHitDice:true,extraHitDice:3,manualAftereffect:{preventHitDiceRecoveryDays:5,exhaustion:2,days:5}});
-   activity('consume','Consumir pílula (resolver efeito)','utility',{meta});
+   activity('consume','Consumir pílula','utility',{meta});
    manual('O consumo usa uma unidade da pilha e registra as toxinas. Resolva o efeito descrito com o narrador, incluindo requisitos, duração e eventuais benefícios ou consequências permanentes. Possuir a pílula não concede seus efeitos.');
   }
  }else if(product.kind==='talisman'){
@@ -79,7 +79,7 @@ export function professionProductNativeData(id,configuration={}){
    case 'talisma-de-selamento':activity('seal','Criar barreira de selamento','utility',{actions:1,target:'creature',count:null,template:'radius',size:30,meta:{rule:'sealingTalisman',barrierHitPoints:150*level,blocksRanksAtMost:level,damagedOnlyByHigherRank:true,manualGeometry:true}});manual('Desenhe a barreira de raio de 30 metros e acompanhe seus '+150*level+' PV. O narrador aplica os limites de rank; nenhum muro ou ator é criado automaticamente.');break;
    case 'talisma-de-ocultacao':activity('conceal','Rasgar e ocultar','utility',{meta:{rule:'concealmentTalisman',condition:'invisible',maximumMovementMetersPerRound:3,divineSenseMaximumRank:level}});manual('Aplique Invisível e confira o movimento a cada rodada e o rank de quem usa Sentido Divino.');break;
    case 'talisma-de-estagnacao':activity('stagnate','Rasgar e criar área de estagnação','utility',{target:'creature',count:null,template:'radius',size:120,meta:{rule:'stagnationTalisman',movementMultiplier:0.5,maximumAffectedRank:level+2,manualGeometry:true}});manual('Marque o raio de 120 metros e aplique metade do deslocamento somente a criaturas dentro do limite de rank.');break;
-   case 'talisma-de-aviso':activity('bind','Vincular aviso à alma (manual)','utility',{consumeItem:false,range:100000*2**(level-5),meta:{rule:'warningTalisman',manualSoulBinding:true,consumeOnDeath:true,imageRadiusMeters:210,maximumRangeMeters:100000*2**(level-5)}});manual('Vincule o portador e o destinatário. O talismã é destruído somente quando a morte desencadeia o envio; o vínculo não consome a unidade. O narrador resolve a imagem e o alcance.');break;
+   case 'talisma-de-aviso':activity('bind','Vincular aviso à alma','utility',{consumeItem:false,range:100000*2**(level-5),meta:{rule:'warningTalisman',manualSoulBinding:true,consumeOnDeath:true,imageRadiusMeters:210,maximumRangeMeters:100000*2**(level-5)}});manual('Vincule o portador e o destinatário. O talismã é destruído somente quando a morte desencadeia o envio; o vínculo não consome a unidade. O narrador resolve a imagem e o alcance.');break;
    case 'talisma-de-controle':activity('control','Rasgar e tentar controlar','utility',{target:'creature',count:1,duration:1,units:'minute',meta:{rule:'controlTalisman',manualHit:true,manualSave:'Intelecto (Reflexo); CD definida pelo narrador.',condition:'stunned',maximumAffectedRank:level,endsWhen:['damagedAtTurnEnd','moved']}});manual('Confirme o acerto e a salvaguarda de Intelecto (Reflexo) antes de aplicar Atordoado; a fonte não fornece CD nem alcance.');break;
    case 'talisma-de-defesa-suprema':activity('defend','Resolver defesa suprema','utility',{range:300*level,condition:'Ao sofrer um ataque total de criatura ao menos 2 ranks acima do seu, dentro do limite do talismã.',meta:{rule:'supremeDefenseTalisman',negateTriggeringDamage:true,automaticTrigger:true,maximumAttackerRank:level,minimumAttackerRanksAboveUser:2,manualDestination:true}});manual('O narrador confirma o gatilho, anula o dano e move o usuário até '+300*level+' metros na direção escolhida.');break;
    case 'talisma-de-ataque-supremo':activity('release','Liberar ataque armazenado','utility',{actions:1,target:'creature',count:null,meta:{rule:'supremeAttackTalisman',requiresStoredAttack:true,manualStoredAttack:true}});manual('Armazene previamente um ataque válido e registre o Qi Refinado pago pela criatura que o carregou. Ao liberar, use os dados, área e alcance desse ataque; nenhum ataque genérico é inventado.');break;
@@ -93,7 +93,7 @@ export function professionProductNativeData(id,configuration={}){
    a.damage.parts[0].custom.formula='42';a.damage.parts[0].scaling={mode:'whole',number:0,formula:'6'};
    manual('Aplique à arma o aumento de um passo de dano. Para Violent Strike, escolha o dano físico da arma, avance 3 metros e confirme com o narrador o acerto e a salvaguarda de Fortitude contra Sangramento.');
   }else{
-   activity('apply','Aplicar inscrição (resolução manual)','utility',{meta:{rule:id,requiresAppliedInscription:true}});
+   activity('apply','Aplicar inscrição','utility',{meta:{rule:id,requiresAppliedInscription:true}});
    manual('A inscrição só concede seu benefício depois de aplicada ao suporte indicado e confirmada pelo narrador. Possuí-la no inventário não concede bônus nem condições.');
    if(id==='simbolo-da-mente-calma')manual('A inscrição concede +2 em Intelecto (Reflexo), Sabedoria (Fortitude) e Presença (Vontade), uma vez em cada salvaguarda.');
   }
@@ -111,7 +111,7 @@ export function professionProductNativeData(id,configuration={}){
    if(id==='matriz-de-selamento')Object.assign(meta,{peqPerDay:5,maximumPrisonerRank:level+2,condition:'unconscious',manualCrystalConsumption:true});
    if(id==='matriz-de-voo')Object.assign(meta,{peqPerDay:level,maximumWeightTons:50,radiusMeters:9*5**(level-1),manualCrystalConsumption:true});
    if(id==='matriz-de-aceleracao-temporal')Object.assign(meta,{radiusMeters:60,timeMultiplier:10*2**(level-4),affectsCultivators:level>=8});
-   activity('operate','Operar matriz (resolução manual)','utility',{meta});
+   activity('operate','Operar matriz','utility',{meta});
    manual('Instale e delimite a matriz junto ao narrador. Registre operadores, alvos, recursos externos e manutenção conforme a descrição; nenhum ator, cristal ou local é alterado automaticamente.');
   }
  }else if(product.kind==='treasure'){

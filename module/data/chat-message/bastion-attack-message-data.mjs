@@ -1,4 +1,5 @@
 import ChatMessageDataModel from "../abstract/chat-message-data-model.mjs";
+import { COMPACT_ROLL_TEMPLATE } from "../../dice/roll-details.mjs";
 
 const { BooleanField, DocumentIdField, NumberField } = foundry.data.fields;
 
@@ -17,7 +18,7 @@ export default class BastionAttackMessageData extends ChatMessageDataModel {
    * Template used to render each individual roll within the message.
    * @type {string}
    */
-  static ROLL_TEMPLATE = "systems/Immortals-system/templates/chat/parts/roll-compact.hbs";
+  static ROLL_TEMPLATE = COMPACT_ROLL_TEMPLATE;
 
   /* -------------------------------------------- */
   /*  Model Configuration                         */
@@ -81,8 +82,8 @@ export default class BastionAttackMessageData extends ChatMessageDataModel {
     const key = this.undefended ? "Undefended" : this.deaths ? `Deaths.${plurals.select(this.deaths)}` : "NoDeaths";
     const isPrivate = !this.parent.isContentVisible;
     context.description = _loc(`DND5E.Bastion.Attack.Result.${key}`, { deaths: this.deaths });
-    context.rolls = await Promise.all(this.parent.rolls.map(roll => roll.render({
-      isPrivate, message: this.parent, template: this.constructor.ROLL_TEMPLATE
+    context.rolls = await Promise.all(this.parent.rolls.map((roll, rollIndex) => roll.render({
+      isPrivate, rollIndex, message: this.parent, template: this.constructor.ROLL_TEMPLATE
     })));
     const buttons = {};
     if ( !this.resolved && (this.deaths || this.undefended) ) {

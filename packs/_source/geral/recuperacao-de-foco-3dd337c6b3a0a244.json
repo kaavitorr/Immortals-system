@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Combate Veloz.</p><h2>Recuperação de Foco</h2><p><strong>Requisito:</strong> Reutilização de Energia</p><p>Toda vez que você tiver um resultado de 20 natural em uma rolagem de ataque, você recupera 2 Pontos de Ação [2 ações] no fim do seu turno. Esse efeito não se soma.</p>"
+      "value": "<h2>Recuperação de Foco</h2><p><strong>Requisito:</strong> Reutilização de Energia</p><p>Toda vez que você tiver um resultado de 20 natural em uma rolagem de ataque, você recupera 2 Pontos de Ação [2 ações] no fim do seu turno. Esse efeito não se soma.</p>"
     },
     "activities": {}
   },

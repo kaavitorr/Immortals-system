@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import Handlebars from "handlebars";
 import {elementalConceptActions} from "../module/applications/actor/jj/elemental-concepts-sheet.mjs";
-import {bindProfessionsSheet} from "../module/applications/actor/jj/professions-sheet.mjs";
+import {bindProfessionsSheet, prepareProfessionsContext} from "../module/applications/actor/jj/professions-sheet.mjs";
 import {CONCEITOS_ELEMENTOS} from "../module/systems/elemental-concepts-data.mjs";
 import {ELEMENT_ABILITIES} from "../module/systems/elemental-abilities-data.mjs";
 
@@ -74,4 +74,67 @@ test("catalog level and text filters compose and remain local to each craft afte
   panels[0].input.value = "superior";
   panels[0].input.dispatchEvent(new Event("input"));
   assert.equal(panels[0].empty.hidden, false);
+});
+
+test("player workspaces give direct access to records and keep each recipe beside its actions", t => {
+  const previousGame = globalThis.game;
+  t.after(() => { if (previousGame) globalThis.game = previousGame; else delete globalThis.game; });
+  globalThis.game = {settings: {get: () => "2.0"}};
+  const engine = Handlebars.create();
+  engine.registerHelper("eq", (a, b) => a === b);
+  engine.registerHelper("and", (...args) => args.slice(0, -1).every(Boolean));
+  engine.registerHelper("or", (...args) => args.slice(0, -1).some(Boolean));
+  engine.registerHelper("not", value => !value);
+  engine.registerHelper("disabled", value => value ? "disabled" : "");
+  for (const icon of ["jj2-icon", "profession-art", "profession-icon"]) {
+    engine.registerPartial("systems/Immortals-system/templates/actors/parts/" + icon + ".hbs", "");
+  }
+  const render = engine.compile(readFileSync(new URL("../templates/actors/tabs/character-professions.hbs", import.meta.url), "utf8"));
+  const actor = {type: "character", system: {}, isOwner: true, flags: {"Immortals-system": {
+    pillToxins: {value: 12.4, highestValue: 120, blockedUntilClear: true},
+    professions: {alchemy: {level: 5, notes: "Receita <privada>"}}
+  }}};
+  const page = () => render(prepareProfessionsContext.call({actor, id: "player", isEditable: true}, {}));
+  const html = page();
+  assert.equal(html.match(/class="iw-profession-columns"/g).length, 5);
+  assert.equal(html.match(/class="iw-profession-recipe"/g).length, 63);
+  assert.equal(html.match(/data-profession-section="\w+-records"/g).length, 4);
+  assert.ok(!html.includes("beasts-records"));
+  assert.ok(html.indexOf("alchemy-records") < html.indexOf('aria-label="Catálogo de Alquimista"'));
+  assert.match(html, /Receita &lt;privada&gt;/);
+  assert.match(html, /12,4 pontos de toxina/);
+  assert.match(html, /Cultivo bloqueado até zerar/);
+  assert.match(html, /data-action="professionCraft"/);
+  actor.isOwner = false;
+  const readOnly = page();
+  assert.match(readOnly, /data-action="professionOpenProduct"/);
+  assert.doesNotMatch(readOnly, /data-action="profession(Craft|AddRecord|Configure|Toxins)"/);
+  actor.type = "npc";
+  const npc = page();
+  assert.doesNotMatch(npc, /iw-profession-recipe|data-profession-section=/);
+  assert.equal(npc.match(/class="iw-profession-columns"/g).length, 5);
+  actor.limited = true;
+  assert.doesNotMatch(page(), /Receita|12,4|data-profession-panel/);
+});
+
+test("open ledger and guide sections survive rerenders without changing the actor or another sheet", () => {
+  const section = key => Object.assign(new EventTarget(), {dataset: {professionSection: key}});
+  let sections;
+  const root = {querySelectorAll: selector => selector === "details[data-profession-section]" ? sections : []};
+  const sheet = {element: {querySelector: () => root}};
+  function render(instance) {
+    sections = ["alchemy-records", "alchemy-kit", "artisan-records"].map(section);
+    bindProfessionsSheet(instance);
+    return sections.map(s => s.open);
+  }
+  assert.deepEqual(render(sheet), [false, false, false]);
+  for (const item of sections.slice(0, 2)) {
+    item.open = true;
+    item.dispatchEvent(new Event("toggle"));
+  }
+  assert.deepEqual(render(sheet), [true, true, false]);
+  sections[0].open = false;
+  sections[0].dispatchEvent(new Event("toggle"));
+  assert.deepEqual(render({element: sheet.element}), [false, false, false]);
+  assert.deepEqual(render(sheet), [false, true, false]);
 });

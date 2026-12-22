@@ -104,6 +104,267 @@
   }
 }
 
+/* Tinta on the character sheet. NPCs share the template and keep their resource inputs. */
+.application.dnd5e2.sheet.actor.character.iw-wuxia.jj2-ruptura .window-content .tab-body > .tab.elemental-concepts-tab {
+  --tinta-edge-size: 21px;
+  --concept-inset: 13px;
+  --concept-title: calc(var(--iw-discipline-text) + 1px);
+  font-variant-numeric: tabular-nums;
+  padding: 0 2px 12px 0;
+  > * { min-width: 0; flex-shrink: 0; }
+  :is(.iw-element-page-heading,.iw-concept-navigation h3) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    &::after {
+      content: "";
+      height: var(--tinta-divider-size, 1px);
+      flex: 1;
+      background: var(--tinta-accent);
+      mask: var(--tinta-stroke, none) center / 100% 100% no-repeat;
+      opacity: .45;
+    }
+  }
+  .iw-element-page-heading {
+    border: 0;
+    padding: 0;
+    margin-bottom: 10px;
+    h2 { font-size: calc(var(--iw-discipline-text) + 4px); }
+    .iw-concept-jump { order: 1; }
+  }
+  select, .iw-element-settings select {
+    min-width: 0;
+    max-width: 100%;
+    border: 1px solid var(--iw-color-line-strong);
+    border-radius: 3px;
+    background-color: var(--tinta-head);
+    color: var(--tinta-text);
+    box-shadow: none;
+  }
+  .iw-element-resources {
+    padding: 8px 9px;
+    > div { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 9px; padding: 0 6px; }
+    > div > small { display: none; }
+    span { font-size: var(--iw-discipline-detail); color: var(--tinta-muted); }
+    strong { font-size: calc(var(--iw-discipline-text) + 5px); line-height: 1.4; }
+    strong small { color: var(--tinta-muted); }
+  }
+  .iw-element-help {
+    margin: 4px 0 0;
+    > summary { flex-wrap: wrap; padding: 5px 8px; border-color: var(--tinta-line); }
+    > div { background: var(--tinta-head); border: 0; padding: 10px 12px; }
+    .iw-element-help { margin-bottom: 10px; }
+    .iw-element-help > div, .iw-element-settings select { background: var(--tinta-canvas); }
+    .iw-element-general { margin: 5px 0; padding: 8px; background: var(--tinta-canvas); }
+  }
+  :is(.iw-element-general,.iw-element-active,.iw-element-grants,.iw-element-orbs) {
+    min-width: 0;
+    :is(article,article > div,button) { min-width: 0; max-width: 100%; }
+    :is(strong,button,h3) { font-size: var(--iw-discipline-text); }
+    :is(span,small) { font-size: var(--iw-discipline-detail); }
+    article > div { flex-wrap: wrap; }
+  }
+  > :is(.iw-element-note,.iw-element-general) { margin: 6px 0 0; font-size: var(--iw-discipline-text); }
+  summary { border-radius: 2px; }
+  summary:focus-visible { outline: 2px solid var(--tinta-accent); outline-offset: -2px; }
+  button:disabled { color: var(--tinta-muted); background: var(--tinta-canvas); }
+  .iw-concept-atlas { gap: 10px; margin-top: 10px; }
+  .iw-concept-navigation {
+    padding: 9px 8px;
+    section { min-width: 0; margin: 0; }
+    h3 { padding: 0 3px; margin: 0 0 4px; color: var(--tinta-accent); }
+    section > div { gap: 1px; }
+    button.iw-concept-tab {
+      position: relative;
+      padding: 3px 5px;
+      gap: 4px;
+      min-height: 33px;
+      height: auto;
+      justify-content: start;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      font-weight: 400;
+      color: var(--tinta-muted);
+      background: none;
+      .iw-element-icon { width: 25px; height: 25px; }
+      small { display: flex; gap: 3px; align-items: center; color: var(--tinta-muted); }
+      .iw-concept-clock {
+        display: flex;
+        position: absolute;
+        left: 1px;
+        bottom: 1px;
+        color: var(--tinta-accent);
+        background: var(--tinta-side);
+        border-radius: 50%;
+      }
+      .iw-concept-clock svg { width: 13px; height: 13px; }
+      &.learned { color: var(--tinta-text); }
+      &.learned small { color: var(--iw-color-accent-bright); }
+      &:hover { background: var(--iw-color-hover); }
+      &.active {
+        background: var(--iw-color-selected);
+        border-color: var(--iw-color-accent-muted);
+        color: var(--tinta-text);
+        font-weight: 600;
+      }
+    }
+  }
+  .iw-concept-workspace:not([hidden]) { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .iw-concept-overview, .iw-concept-skills { min-width: 0; padding: 10px var(--concept-inset); }
+  .iw-concept-heading {
+    gap: 10px;
+    padding: 0;
+    background: none;
+    border: 0;
+    > .iw-element-icon { width: 48px; height: 48px; flex-basis: 48px; }
+    h3 { margin: 0; font-size: calc(var(--iw-discipline-text) + 7px); }
+    .iw-concept-rank strong { font-size: calc(var(--iw-discipline-text) + 12px); color: var(--tinta-accent); }
+  }
+  .iw-concept-comprehension {
+    padding: 9px 0;
+    background: none;
+    border: 0;
+    .iw-element-progress { gap: 3px; }
+    .iw-element-progress i { background: var(--iw-color-line); }
+    .iw-element-progress .filled { background: var(--tinta-accent); }
+    p { margin: 6px 0 0; font-size: var(--iw-discipline-detail); }
+  }
+  .iw-concept-training {
+    padding: 9px 0 0;
+    gap: 6px;
+    margin: 0;
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--tinta-line);
+    grid-template-columns: minmax(0,1fr);
+    .iw-concept-training-title { gap: 2px 8px; }
+    .iw-concept-training-title strong { font-size: var(--concept-title); }
+    .iw-element-cost {
+      border: 0;
+      background: var(--tinta-canvas);
+      padding: 6px 0;
+      border-radius: 3px;
+      align-items: stretch;
+      > div { grid-template-rows: 1fr auto; align-items: center; text-align: center; padding: 0 3px; }
+      > div + div { border-left: 1px solid var(--tinta-line); }
+      dd { font-size: calc(var(--iw-discipline-text) + 3px); }
+    }
+    .iw-element-train { width: 100%; }
+    .iw-element-job {
+      padding: 0;
+      border: 0;
+      gap: 4px;
+      strong { font-size: var(--concept-title); }
+      button { background: var(--tinta-canvas); border-color: var(--iw-color-line-strong); }
+    }
+    .iw-concept-requirement { color: var(--iw-color-accent-bright); }
+    .iw-element-complete { margin: 0; min-height: 0; color: var(--iw-color-accent-bright); font-size: var(--iw-discipline-text); }
+  }
+  :is(.iw-element-train, [data-action="advanceElementalAbility"], .iw-concept-uses button):enabled {
+    background: var(--iw-color-selected);
+    border-color: var(--iw-color-accent-muted);
+    color: var(--iw-color-accent-bright);
+    font-weight: 600;
+    &:hover { background: var(--iw-color-hover); border-color: var(--tinta-accent); color: var(--tinta-text); }
+  }
+  .iw-concept-skills {
+    padding-block-end: 5px;
+    .iw-concept-abilities-heading {
+      padding-bottom: 7px;
+      margin-bottom: 0;
+      border-bottom: 1px solid var(--tinta-line);
+      h4 { font-size: var(--concept-title); color: var(--tinta-text); }
+      strong { color: var(--tinta-accent); }
+    }
+    .iw-concept-abilities {
+      grid-template-columns: minmax(0,1fr);
+      gap: 0;
+      .iw-element-ability {
+        min-width: 0;
+        border: 0;
+        background: none;
+        &:not(:last-child) { border-bottom: 1px solid var(--tinta-line); }
+        > summary {
+          min-height: 40px;
+          padding: 7px 4px;
+          > span:first-child { font-weight: 500; }
+          .iw-element-tier { color: var(--tinta-muted); }
+          small { font-size: var(--iw-discipline-detail); color: var(--tinta-accent); }
+          &:hover { background: var(--iw-color-hover); }
+        }
+        &.learned > summary {
+          .iw-element-tier { color: var(--iw-color-accent-bright); }
+          > span:first-child { font-weight: 600; }
+        }
+        &[open] > summary { background: var(--tinta-canvas); color: var(--iw-color-accent-bright); }
+      }
+      .iw-element-ability-body {
+        grid-template-columns: minmax(0,1fr);
+        margin: 0 0 10px;
+        padding: 9px 0 0;
+        border: 0;
+        gap: 10px;
+        > * { min-width: 0; }
+      }
+    }
+    .iw-concept-uses { margin: 0; padding: 0; border: 0; }
+    .iw-concept-uses:empty, .iw-element-ability-actions:empty { display: none; }
+    .iw-concept-uses :is(button,p) { white-space: normal; overflow-wrap: anywhere; }
+    .iw-concept-uses .iw-inline-action { flex: none; }
+    .iw-element-description {
+      border-left: 2px solid var(--iw-color-line-strong);
+      h5 { margin-bottom: 3px; }
+      &.active { border-color: var(--iw-color-accent-muted); }
+      &.active h5 { color: var(--iw-color-accent-bright); }
+      &.active :is(p,li) { color: var(--tinta-text); }
+    }
+    .iw-concept-resolution { margin: 0; background: var(--tinta-canvas); }
+    .iw-element-ability-actions { gap: 5px; }
+    .iw-element-ability-actions button { flex-basis: 115px; }
+  }
+  .iw-concept-limit { margin: 9px 0 0; padding: 8px 2px 0; }
+  @container iw-concepts (min-width: 540px) {
+    .iw-concept-atlas { grid-template-columns: clamp(166px,26%,188px) minmax(0,1fr); }
+    .iw-concept-navigation section + section { margin-top: 8px; }
+  }
+  @container iw-concepts (max-width: 600px) {
+    .iw-element-resources > div { flex-direction: column; }
+    .iw-concept-abilities .iw-element-ability > summary .iw-element-tier { max-width: 10ch; white-space: normal; text-align: right; }
+  }
+  @container iw-concepts (max-width: 539.98px) {
+    .iw-element-page-heading .iw-concept-jump { flex: 1 1 176px; }
+    .iw-element-page-heading::after { display: none; }
+    .iw-concept-navigation {
+      grid-template-columns: minmax(0,1fr) minmax(0,1.16fr) minmax(0,1fr);
+      gap: 6px;
+      padding: 8px;
+      h3 { justify-content: center; padding: 0; }
+      h3::after { display: none; }
+      section > div { grid-template-columns: minmax(0,1fr); }
+      button.iw-concept-tab {
+        grid-template-columns: 22px minmax(0,1fr) auto;
+        gap: 3px;
+        min-height: 30px;
+        padding: 2px 3px;
+        text-align: left;
+        .iw-element-icon { width: 22px; height: 22px; }
+        > span, small { grid-area: auto; }
+        small { justify-self: end; }
+      }
+    }
+  }
+  @container iw-concepts (max-width: 415px) {
+    .iw-concept-navigation button.iw-concept-tab {
+      grid-template-columns: minmax(0,1fr) auto;
+      min-height: 34px;
+      .iw-element-icon { display: none; }
+      .iw-concept-clock { position: static; background: none; }
+    }
+    .iw-concept-training .iw-element-cost { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .iw-concept-training .iw-element-cost > div:nth-child(3) { border-left: 0; }
+  }
+}
+
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .window-content .tab-body > .tab.iw-professions.iw-professions-content {
   font-size: var(--iw-discipline-text);
   overflow-wrap: anywhere;
@@ -187,5 +448,332 @@
     & .iw-profession-tabs { grid-template-columns: repeat(auto-fit,minmax(min(100%,80px),1fr)); }
     & .iw-profession-kit summary > span { float: none; display: block; margin-left: 16px; }
     & .iw-profession-level-gallery li { padding-inline: 0; }
+  }
+}
+
+/* Tinta — keep the five trades, their tools and personal ledgers local to the character. */
+.application.dnd5e2.sheet.actor.character.iw-wuxia.jj2-ruptura .window-content .tab-body > .tab.iw-professions.iw-professions-content {
+  --tinta-edge-size: 21px;
+  --trade-title: calc(var(--iw-discipline-text) + 1px);
+  --trade-inset: 13px;
+  font-variant-numeric: tabular-nums;
+  padding: 0 2px 12px 0;
+
+  h3 { padding: 0; border: 0; }
+  .iw-professions-heading {
+    border: 0;
+    padding: 0;
+    gap: 6px 10px;
+    h2 { font-size: calc(var(--iw-discipline-text) + 4px); }
+  }
+  .iw-professions-heading::before, .iw-profession-product-group > header::after {
+    content: "";
+    flex: 1;
+    height: var(--tinta-divider-size, 1px);
+    background: var(--tinta-accent);
+    mask: var(--tinta-stroke, none) center / 100% 100% no-repeat;
+    opacity: .5;
+  }
+  .iw-profession-global-state {
+    gap: 5px 10px;
+    > span strong { font-size: var(--trade-title); }
+  }
+  .iw-profession-rank-benefit {
+    margin: 0 0 8px;
+    padding: 4px 8px;
+    background: none;
+    border: 0;
+    font-size: var(--iw-discipline-detail);
+    strong { color: var(--tinta-text); }
+  }
+  .iw-profession-tabs {
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 3px;
+    margin: 0 0 8px;
+    border-bottom: 1px solid var(--tinta-line);
+    .iw-profession-tab {
+      flex-direction: row;
+      gap: 6px;
+      min-height: 41px;
+      padding: 4px 2px;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      line-height: 1.35;
+      &:hover { background: var(--tinta-hover); }
+      &.active { color: var(--tinta-text); font-weight: 600; background: var(--tinta-hover); }
+      &.active::after {
+        content: "";
+        position: absolute;
+        inset: auto 3px -1px;
+        height: var(--tinta-divider-size, 1px);
+        background: var(--tinta-accent);
+        mask: var(--tinta-stroke, none) center / 100% 100% no-repeat;
+      }
+    }
+  }
+  :is(button,summary,input,select,textarea):focus-visible { outline: 2px solid var(--tinta-accent); outline-offset: -2px; }
+  :is(input,select,textarea) {
+    color: var(--tinta-text);
+    background-color: var(--tinta-canvas);
+    border-color: var(--iw-color-line-strong);
+    border-radius: 3px;
+  }
+  :is(input,textarea)::placeholder { color: var(--tinta-muted); }
+  :is(.iw-profession-catalog-action,.iw-profession-add,.iw-profession-start,.iw-profession-icon-button) {
+    background: var(--tinta-canvas);
+    border: 1px solid var(--iw-color-line-strong);
+    border-radius: 3px;
+    color: var(--tinta-text);
+    &:hover { background: var(--iw-color-hover); border-color: var(--tinta-accent); }
+    svg { color: var(--tinta-accent); }
+  }
+  .iw-profession-workspace:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 9px;
+    > * { min-width: 0; margin: 0; }
+  }
+  .iw-profession-overview {
+    padding: 9px var(--trade-inset) 2px;
+    .iw-profession-hero {
+      display: flex;
+      gap: 10px;
+      background: none;
+      padding: 0 0 8px;
+      margin: 0;
+      border: 0;
+      &::before { content: none; }
+    }
+    .iw-profession-hero-art { order: -1; flex: none; width: 56px; height: 56px; }
+    .iw-profession-hero-copy {
+      flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+    }
+    .iw-profession-title-line {
+      margin: 0;
+      h2 { font-size: calc(var(--iw-discipline-text) + 5px); }
+      .iw-profession-rank-label { color: var(--tinta-muted); }
+      strong { color: var(--tinta-accent); font-weight: 600; }
+    }
+    .iw-profession-hero-actions { margin: 0; }
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    color: var(--tinta-text);
+    cursor: pointer;
+    &::marker { content: ""; }
+    &::after {
+      content: "";
+      flex: none;
+      width: 6px;
+      height: 6px;
+      margin: 0 4px 3px 1px;
+      border: solid var(--tinta-accent);
+      border-width: 0 1px 1px 0;
+      transform: rotate(45deg);
+    }
+    &:hover { background: var(--tinta-hover); }
+  }
+  details[open] > summary::after { transform: rotate(225deg); margin-block: 3px 0; }
+  .iw-profession-kit, .iw-profession-personal, .iw-refinement-reference details {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: none;
+    > summary {
+      display: flex;
+      padding: 5px 1px;
+      min-height: 33px;
+      font-size: var(--iw-discipline-text);
+      font-weight: 600;
+      > span {
+        float: none;
+        flex-shrink: 0;
+        margin-left: auto;
+        color: var(--tinta-muted);
+        font-size: var(--iw-discipline-detail);
+        font-weight: 400;
+      }
+    }
+  }
+  .iw-profession-kit, .iw-refinement-reference details { border-top: 1px solid var(--tinta-line); }
+  .iw-profession-description { color: var(--tinta-muted); margin-bottom: 10px; }
+  .iw-profession-level-gallery {
+    padding: 0;
+    li { margin: 0; border: 0; border-bottom: 2px solid var(--iw-color-line); background: var(--tinta-canvas); color: var(--tinta-muted); }
+    li.attained { border-color: var(--iw-color-accent-muted); color: var(--iw-color-accent-bright); }
+    li.current { background: var(--iw-color-selected); color: var(--tinta-text); border-color: var(--tinta-accent); }
+    li.next { border-bottom-style: dashed; border-color: var(--tinta-muted); }
+    strong { font-size: var(--trade-title); }
+  }
+  .iw-profession-study-line { padding-inline: 0; }
+  .iw-profession-kit-content {
+    gap: 14px;
+    padding: 10px 0 8px;
+    ul { line-height: 1.45; }
+    h3 { font-weight: 600; }
+    .iw-profession-tool-list li { align-items: center; gap: 5px; }
+    img { flex: none; object-fit: contain; background: none; border: 0; }
+    button { flex: 1; line-height: 1.35; }
+  }
+  .iw-profession-tool-quantity { min-width: 0; }
+  .iw-profession-beast-work, .iw-profession-toxicity, .iw-refinement-reference {
+    padding: 9px var(--trade-inset);
+    h3 { font-size: var(--trade-title); }
+  }
+  .iw-profession-toxicity {
+    .iw-profession-toxicity-title { gap: 3px 10px; margin-bottom: 6px; }
+    strong { font-size: calc(var(--iw-discipline-text) + 3px); color: var(--tinta-accent); }
+    .iw-profession-toxin-meter { background: var(--iw-color-line); }
+    .iw-profession-toxin-meter > span { background: var(--tinta-accent); }
+    &:has(.blocked) .iw-profession-toxin-meter > span { background: var(--iw-color-danger-light); }
+    .iw-profession-toxicity-details { margin-top: 5px; gap: 2px 15px; }
+  }
+  .iw-profession-beast-work { flex-wrap: wrap; gap: 6px 10px; }
+  .iw-profession-beast-work > div { flex: 1 1 300px; gap: 9px; }
+  .iw-refinement-reference {
+    padding-bottom: 3px;
+    > header { margin-bottom: 6px; }
+    details[open] { padding-bottom: 10px; }
+    table { margin: 0; }
+    :is(th,td) { padding: 5px; }
+    thead { background: var(--tinta-canvas); }
+  }
+
+  /* The index can open the records disclosure directly. Bestas always shows the ledger. */
+  .iw-profession-ledger-label {
+    padding: 0 5px;
+    border: 0;
+    min-height: 28px;
+    align-items: center;
+    h3 { color: var(--tinta-text); font-size: var(--trade-title); }
+  }
+  details.iw-profession-personal {
+    display: block;
+    padding: 0;
+    border-bottom: 1px solid var(--tinta-line);
+    > summary { padding-inline: var(--trade-inset); font-size: var(--trade-title); }
+    &[open] { padding-bottom: 10px; }
+    &[open] > summary { margin-bottom: 6px; }
+  }
+  .iw-profession-columns, .iw-profession-ledgers { gap: 9px; }
+  .iw-profession-panel {
+    .iw-profession-panel-heading { padding: 8px var(--trade-inset); background: none; gap: 6px; min-height: 40px; }
+    .iw-profession-panel-heading h3 { font-size: var(--trade-title); }
+    .iw-profession-panel-heading svg { color: var(--tinta-accent); }
+    .iw-profession-profile { gap: 9px; }
+    .iw-profession-records { padding-block: 0 4px; }
+    .iw-profession-record { padding-block: 8px; }
+    .iw-profession-record-name { overflow-wrap: anywhere; }
+    .iw-profession-record[data-status="active"] .iw-profession-record-name { color: var(--tinta-accent); }
+    .iw-profession-record-tools { min-width: 0; }
+    .iw-profession-empty { align-items: flex-start; text-align: left; gap: 2px; }
+    .iw-profession-empty-mark { display: none; }
+    .iw-profession-empty p { max-width: none; line-height: 1.4; }
+    .iw-profession-icon-button:hover { color: var(--iw-color-danger-light); border-color: currentColor; }
+    .iw-profession-icon-button:hover svg { color: currentColor; }
+  }
+
+  .iw-profession-catalog-heading {
+    padding: 5px;
+    margin-bottom: 3px;
+    border: 0;
+    background: var(--tinta-canvas);
+    h3 { color: var(--tinta-text); }
+    .iw-profession-level-filter, .iw-profession-search input { background-color: var(--tinta-head); }
+  }
+  .iw-profession-product-group {
+    padding: 7px var(--trade-inset) 4px;
+    &:only-of-type > header { display: none; }
+    & + .iw-profession-product-group { margin-top: 9px; }
+    > header {
+      justify-content: flex-start;
+      align-items: center;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--tinta-line);
+      h4 { color: var(--tinta-accent); font-weight: 600; }
+    }
+  }
+  .iw-profession-product-grid { grid-template-columns: minmax(0,1fr); }
+  .iw-profession-product {
+    grid-template-columns: 40px minmax(0,1fr);
+    align-items: start;
+    padding: 7px 0;
+    gap: 10px;
+    &:last-child { border: 0; }
+    .iw-profession-product-art { width: 40px; height: 40px; }
+    .iw-profession-product-copy {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto;
+      align-items: start;
+      gap: 5px 10px;
+    }
+    .iw-profession-recipe {
+      min-width: 0;
+      summary {
+        display: grid;
+        grid-template-columns: minmax(0,1fr) auto;
+        gap: 2px 4px;
+        min-height: 40px;
+        scroll-margin-block-start: 54px;
+        &::after { grid-area: 1 / 2 / 3; }
+      }
+      .iw-profession-recipe-name { font-weight: 600; line-height: 1.4; }
+      .iw-profession-product-meta { gap: 2px 12px; }
+      p { margin: 5px 0 2px; color: var(--tinta-muted); line-height: 1.45; }
+    }
+    .iw-profession-product-actions {
+      min-height: 40px;
+      justify-content: flex-end;
+      max-width: 195px;
+      .iw-profession-produce { background: var(--iw-color-selected); border-color: var(--iw-color-accent-muted); color: var(--iw-color-accent-bright); }
+      .iw-profession-produce:hover { border-color: var(--tinta-accent); color: var(--tinta-text); }
+    }
+  }
+  .iw-profession-search-empty { padding: 14px; text-align: center; background: var(--tinta-head); }
+  @container iw-professions (max-width: 720px) {
+    .iw-profession-columns { grid-template-columns: minmax(0,1fr); }
+    .iw-profession-profile { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .iw-profession-notes { grid-column: 1 / -1; }
+    .iw-profession-profile textarea { min-height: 100px; }
+  }
+  @container iw-professions (max-width: 625px) {
+    .iw-profession-tabs .iw-profession-tab { flex-direction: column; gap: 3px; padding-block: 5px; font-size: var(--iw-discipline-detail); }
+    .iw-profession-tabs .iw-profession-icon-painted { width: 28px; height: 28px; }
+    .iw-profession-overview .iw-profession-hero-art { width: 62px; height: 62px; }
+    .iw-profession-catalog-heading .iw-profession-search { flex: 1 1 130px; min-width: 0; }
+    .iw-profession-product .iw-profession-product-actions { max-width: 160px; }
+  }
+  @container iw-professions (max-width: 550px) {
+    .iw-profession-catalog-heading > div:first-child { flex-basis: 100%; }
+    .iw-profession-product :is(.iw-profession-recipe summary,.iw-profession-product-actions button) { scroll-margin-block-start: 86px; }
+    .iw-profession-kit-content { grid-template-columns: minmax(0,1fr); gap: 9px; }
+    .iw-profession-record { gap: 4px; }
+    .iw-profession-product { gap: 7px; }
+    .iw-profession-product .iw-profession-product-copy { column-gap: 4px; }
+    .iw-profession-product .iw-profession-product-actions { max-width: 135px; }
+    .iw-profession-product .iw-profession-recipe .iw-profession-product-meta { column-gap: 8px; }
+  }
+  @container iw-professions (max-width: 440px) {
+    .iw-professions-heading::before { display: none; }
+    .iw-profession-tabs { grid-template-columns: repeat(auto-fit,minmax(min(100%,90px),1fr)); }
+    .iw-profession-profile { grid-template-columns: minmax(0,1fr); }
+    .iw-profession-product .iw-profession-product-copy { grid-template-columns: minmax(0,1fr); }
+    .iw-profession-product .iw-profession-product-actions { justify-content: flex-start; max-width: none; min-height: 0; }
+    :is(.iw-profession-personal,.iw-profession-kit,.iw-refinement-reference details) > summary {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto;
+      gap: 1px 4px;
+      > span { margin-left: 0; }
+      &::after { grid-area: 1 / 2 / 3; }
+    }
   }
 }

@@ -55,7 +55,7 @@
       }
     },
     "description": {
-      "value": "<table><tbody><tr><th>Categoria</th><td>Lança</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>1 · Reação</td></tr><tr><th>Alcance</th><td>Pessoal</td></tr><tr><th>Duração</th><td>Até o fim do turno atual</td></tr><tr><th>Arma</th><td>Lança</td></tr><tr><th>Requisito do quadro</th><td>Lança, Reação</td></tr></tbody></table><p>Quando uma criatura realizar uma jogada de ataque (Comum) corpo-a-corpo, você pode usar sua reação para realizar um ataque contra ela, anulando o dano se a criatura for de mesmo rank que você ou reduzindo 30 de dano do ataque.</p><h3>Observações</h3><p>Resolva o contra-ataque comum com a lança contra o ataque corpo a corpo desencadeador, sem cobrar novamente esta ativação. Se a criatura tiver o mesmo reino, anule o dano; nos demais casos reduza 30 apenas desse golpe.</p>"
+      "value": "<table><tbody><tr><th>Categoria</th><td>Lança</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>1 · Reação</td></tr><tr><th>Alcance</th><td>Pessoal</td></tr><tr><th>Duração</th><td>Até o fim do turno atual</td></tr><tr><th>Arma</th><td>Lança</td></tr><tr><th>Requisito do quadro</th><td>Lança, Reação</td></tr></tbody></table><p>Quando uma criatura realizar uma jogada de ataque (Comum) corpo-a-corpo, você pode usar sua reação para realizar um ataque contra ela, anulando o dano se a criatura for de mesmo rank que você ou reduzindo 30 de dano do ataque.</p>"
     },
     "activities": {
       "7001cb07d85219a5": {
@@ -88,7 +88,7 @@
           ]
         },
         "description": {
-          "value": "<table><tbody><tr><th>Categoria</th><td>Lança</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>1 · Reação</td></tr><tr><th>Alcance</th><td>Pessoal</td></tr><tr><th>Duração</th><td>Até o fim do turno atual</td></tr><tr><th>Arma</th><td>Lança</td></tr><tr><th>Requisito do quadro</th><td>Lança, Reação</td></tr></tbody></table><p>Quando uma criatura realizar uma jogada de ataque (Comum) corpo-a-corpo, você pode usar sua reação para realizar um ataque contra ela, anulando o dano se a criatura for de mesmo rank que você ou reduzindo 30 de dano do ataque.</p><h3>Observações</h3><p>Resolva o contra-ataque comum com a lança contra o ataque corpo a corpo desencadeador, sem cobrar novamente esta ativação. Se a criatura tiver o mesmo reino, anule o dano; nos demais casos reduza 30 apenas desse golpe.</p>",
+          "value": "<table><tbody><tr><th>Categoria</th><td>Lança</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>1 · Reação</td></tr><tr><th>Alcance</th><td>Pessoal</td></tr><tr><th>Duração</th><td>Até o fim do turno atual</td></tr><tr><th>Arma</th><td>Lança</td></tr><tr><th>Requisito do quadro</th><td>Lança, Reação</td></tr></tbody></table><p>Quando uma criatura realizar uma jogada de ataque (Comum) corpo-a-corpo, você pode usar sua reação para realizar um ataque contra ela, anulando o dano se a criatura for de mesmo rank que você ou reduzindo 30 de dano do ataque.</p>",
           "chatFlavor": "Accurate Thrust"
         },
         "duration": {

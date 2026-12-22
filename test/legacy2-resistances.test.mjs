@@ -15,6 +15,18 @@ test("the original damage types plus Thunder and Void have zero defaults and sta
   assert.equal(cards.find(card=>card.key==="slashing").valuePath,"system.legacy2.resistances.slashing.value");
   assert.equal(cards.find(card=>card.key==="soul").immunePath,"system.legacy2.resistances.soul.immune");
 });
+test("Void and Acid have separate manual resistances, immunities and elemental bonuses",()=>{
+  const a=actor({void:{value:2},acid:{value:1,immune:true}});
+  a.system.conceitos={escuridao:{level:1},madeira:{level:1}};
+  const cards=resistance.resistanceCards(a);
+  const dark=cards.find(c=>c.key==="void");
+  assert.equal(dark.valuePath,"system.legacy2.resistances.void.value");
+  assert.equal(dark.value,5);
+  assert.equal(cards.find(c=>c.key==="acid").value,3);
+  const parts=[{type:"void",value:9},{type:"acid",value:9}];
+  resistance.applyNumericResistances(a,parts);
+  assert.deepEqual(parts.map(p=>p.value),[4,0]);
+});
 test("the user's resistance, capped vulnerability and immunity examples apply exactly",()=>{
   assert.equal(resistance.resistedDamage(13,5,false),8);
   assert.equal(resistance.resistedDamage(7,-20,false),14);

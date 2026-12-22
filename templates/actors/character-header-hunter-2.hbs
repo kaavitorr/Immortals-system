@@ -1,5 +1,4 @@
 <header class="sheet-header jj2-header jj2-hero {{#if jj2.isRestringido}}jj2-hero-stamina{{/if}}">
-  <img class="iw-wuxia-landscape" src="systems/Immortals-system/assets/wuxia/sheet-header.webp" alt="" aria-hidden="true">
   <div class="jj2-hero-art">
     <div class="jj2-portrait portrait {{#if portrait.token}}token{{/if}}">
       {{#with portrait}}
@@ -13,7 +12,10 @@
     <div class="jj2-nameplate">
       {{#if editable}}<input type="text" name="name" class="document-name" value="{{ actor._source.name }}" aria-label="Nome do personagem">{{else}}<h1 class="document-name">{{ actor.name }}</h1>{{/if}}
     </div>
-    <div class="jj2-header-meta"><span>Classe · {{#if jj2.estiloNome}}{{ jj2.estiloNome }}{{else}}Cultivador{{/if}}</span></div>
+    <div class="jj2-header-meta">
+      <span>{{#if jj2.estiloNome}}{{ jj2.estiloNome }}{{else}}Cultivador{{/if}}</span>
+      <span class="iw-class-level">Nível {{ wuxia.level }}</span>
+    </div>
     {{#if jj2.isRestringido}}
     <div class="jj2-hero-resources jj2-stamina-resources">
       <div class="jj2-stamina-bars">
@@ -36,7 +38,7 @@
         {{> "systems/Immortals-system/templates/actors/parts/jj2-resource.hbs" id="wounds" label="Ferimentos" path="system.legacy2.wounds.value" value=jj2.wounds.value max=jj2.wounds.max pct=jj2.wounds.pct }}
       </div>
       <div class="jj2-header-emblems">
-      {{> "systems/Immortals-system/templates/actors/parts/jj2-resource.hbs" id="refinement" label="Qi refinado" path="system.energy.generated" value=jj2.energyAvailable max=jj2.refinement unbounded=true sigil=true sigilLabel="Refinar Qi" sigilLotus=true }}
+      {{> "systems/Immortals-system/templates/actors/parts/jj2-resource.hbs" id="refinement" label="Qi refinado" path="system.energy.generated" value=jj2.energyAvailable max=jj2.refinement unbounded=true sigil=true sigilLabel="Refinar Qi" sigilImage="systems/Immortals-system/assets/wuxia/refinement-lotus.svg" }}
       {{> "systems/Immortals-system/templates/actors/parts/jj2-action-ring.hbs" }}
       {{> "systems/Immortals-system/templates/actors/parts/jj2-shield.hbs" }}
       </div>
@@ -45,6 +47,16 @@
   </div>
   <div class="jj2-hero-actions">
     {{#if wuxia.realm}}<div class="iw-wuxia-realm"><span>Reino de Cultivo</span><strong>{{wuxia.realm.name}}</strong><small>Estágio {{wuxia.realm.stage}} de 3</small><span class="iw-illumination">{{wuxia.realm.illumination}} PI</span></div>{{/if}}
-    {{#if (or showRests jj2.creationPending)}}<div class="jj2-rests">{{#if jj2.creationPending}}<button type="button" data-action="jj2Creation" class="jj2-action always-interactive" aria-label="Continuar criação do personagem" data-tooltip="Continuar criação do personagem">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="personalization"}}</button>{{/if}}{{#if showRests}}{{#each CONFIG.restTypes}}<button type="button" data-action="rest" data-type="{{ @key }}" class="jj2-action always-interactive" aria-label="{{ localize label }}" data-tooltip="{{ localize label }}">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key=@key }}</button>{{/each}}{{/if}}</div>{{/if}}
+    {{#if (or showRests jj2.creationPending)}}
+    <div class="jj2-rests">
+      {{#if jj2.creationPending}}<button type="button" data-action="jj2Creation" class="jj2-action always-interactive" aria-label="Continuar criação do personagem" data-tooltip="Continuar criação do personagem">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="personalization"}}</button>{{/if}}
+      {{#if showRests}}{{#each CONFIG.restTypes}}
+      <button type="button" data-action="rest" data-type="{{ @key }}" class="jj2-action always-interactive" aria-label="{{ localize label }}" data-tooltip="{{ localize label }}">
+        {{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key=@key }}
+        {{#if (eq @key "short")}}<span>Curto</span>{{else if (eq @key "long")}}<span>Longo</span>{{/if}}
+      </button>
+      {{/each}}{{/if}}
+    </div>
+    {{/if}}
   </div>
 </header>

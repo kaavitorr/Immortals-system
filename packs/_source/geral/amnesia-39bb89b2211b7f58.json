@@ -1,0 +1,25 @@
+{
+  "_id": "39bb89b2211b7f58",
+  "name": "Amnésia",
+  "img": "icons/magic/time/hourglass-tilted-gray.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-amnesia",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você simplesmente não consegue guardar informação por muito tempo, mesmo que sejam coisas bobas ou muito importantes. Pode até esquecer que perdeu um braço.</p><p>Você tem desvantagem em qualquer Teste de Atributo de Sabedoria para se lembrar de algo.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!39bb89b2211b7f58"
+}

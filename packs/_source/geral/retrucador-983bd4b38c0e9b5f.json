@@ -1,0 +1,50 @@
+{
+  "_id": "983bd4b38c0e9b5f",
+  "name": "Retrucador",
+  "img": "icons/magic/sonic/scream-wail-shout-teal.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-retrucador",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você não fica quieto um segundo e tem que responder a tudo que as pessoas falam, muitas vezes fazendo pouco dos outros.</p><p>Você recebe -2 em Testes de Atributo de Presença (Persuasão).</p>"
+    },
+    "activities": {}
+  },
+  "effects": [
+    {
+      "_id": "8a9704f5b68274c5",
+      "type": "base",
+      "name": "Retrucador",
+      "img": "icons/magic/sonic/scream-wail-shout-teal.webp",
+      "disabled": false,
+      "transfer": true,
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "_id": "d1fc38069d5ad20e",
+            "priority": 100,
+            "phase": "initial",
+            "key": "check",
+            "type": "dnd5e.bonus",
+            "value": "-2",
+            "conditions": "[{\"k\":\"roll.skill\",\"o\":\"exact\",\"v\":\"per\"},{\"k\":\"roll.ability\",\"o\":\"exact\",\"v\":\"cha\"}]"
+          }
+        ],
+        "magical": false
+      },
+      "_key": "!items.effects!983bd4b38c0e9b5f.8a9704f5b68274c5"
+    }
+  ],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!983bd4b38c0e9b5f"
+}

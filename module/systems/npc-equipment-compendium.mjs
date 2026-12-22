@@ -1,3 +1,4 @@
+import {prepareDescriptionUpdate} from "./compendium-descriptions.mjs";
 import {configureCompendium} from "./compendium-configuration.mjs";
 const PACK_ID = 'Immortals-system.equipamentos-pdn';
 const pending = new WeakMap();
@@ -30,7 +31,7 @@ export function prepareNpcEquipmentArtworkUpdate(item, reference) {
   return Object.keys(update).length > 1 ? update : null;
 }
 
-/** Complete the stock catalogue and refresh only the artwork of its existing equipment. */
+/** Refresh stock artwork and remove generated implementation notes. */
 export async function ensureNpcEquipmentCompendium({game = globalThis.game, Item = globalThis.Item,
   Folder = globalThis.Folder, load = loadCatalogue} = {}) {
   if (!activeGM(game)) return empty();
@@ -48,8 +49,12 @@ export async function ensureNpcEquipmentCompendium({game = globalThis.game, Item
     const knownIds = [...catalogue.keys()].filter(id => ids.has(id));
     const existing = knownIds.length && typeof pack.getDocuments === 'function'
       ? list(await pack.getDocuments({_id__in: knownIds})) : index;
-    const artwork = existing.map(item => prepareNpcEquipmentArtworkUpdate(item, catalogue.get(idOf(item)))).filter(Boolean);
-    if ((!items.length && !folders.length && !artwork.length) || !activeGM(game)) return empty();
+    const updates = existing.filter(item => catalogue.has(idOf(item))).map(item => {
+      const source = item.toObject?.() ?? item;
+      const artwork = prepareNpcEquipmentArtworkUpdate(source, catalogue.get(idOf(item)));
+      return prepareDescriptionUpdate(source, "equipamentos-pdn", artwork);
+    }).filter(Boolean);
+    if ((!items.length && !folders.length && !updates.length) || !activeGM(game)) return empty();
     const locked = pack.locked;
     const options = {pack: pack.collection, keepId: true};
     const itemApi = Item?.implementation ?? Item;
@@ -67,11 +72,11 @@ export async function ensureNpcEquipmentCompendium({game = globalThis.game, Item
           folders.splice(folders.findIndex(document => document._id === folder._id), 1);
         }
       }
-      if (artwork.length && activeGM(game)) await itemApi.updateDocuments(artwork, {pack: pack.collection});
-      else if (artwork.length) return empty();
+      if (updates.length && activeGM(game)) await itemApi.updateDocuments(updates, {pack: pack.collection});
+      else if (updates.length) return empty();
       if (items.length && activeGM(game)) await itemApi.createDocuments(items, options);
       else if (items.length) return empty();
-      return {created: items.length, folders: folderCount, updated: artwork.length};
+      return {created: items.length, folders: folderCount, updated: updates.length};
     } finally {
       if (locked) await configureCompendium(pack, {locked: true});
     }

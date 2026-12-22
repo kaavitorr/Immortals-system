@@ -1,0 +1,62 @@
+{
+  "_id": "8c18cb874f92da1d",
+  "name": "Sonolência",
+  "img": "icons/magic/control/sleep-bubble-purple.webp",
+  "type": "feat",
+  "folder": "4712eae82f754baa",
+  "system": {
+    "identifier": "desvantagem-sonolencia",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Por algum motivo, você está sempre com sono, não importa se dormiu normalmente no dia anterior ou se acabou de acordar.</p><p>No início de um encontro de combate, você deve rolar 1d6, e em um resultado 3 ou menor, você passa a primeira rodada do combate com a condição “Inconsciente”. Esse teste pode ser solicitado pelo Narrador em qualquer outro momento também.</p>"
+    },
+    "activities": {
+      "5a05648f61a33ce1": {
+        "name": "Sonolência",
+        "type": "utility",
+        "roll": {
+          "formula": "1d6",
+          "name": "Sonolência",
+          "prompt": false,
+          "visible": true
+        },
+        "_id": "5a05648f61a33ce1",
+        "img": "icons/magic/control/sleep-bubble-purple.webp",
+        "activation": {
+          "type": "",
+          "value": 0
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {
+            "units": "m"
+          },
+          "prompt": false
+        },
+        "description": {
+          "value": "<p>Por algum motivo, você está sempre com sono, não importa se dormiu normalmente no dia anterior ou se acabou de acordar.</p><p>No início de um encontro de combate, você deve rolar 1d6, e em um resultado 3 ou menor, você passa a primeira rodada do combate com a condição “Inconsciente”. Esse teste pode ser solicitado pelo Narrador em qualquer outro momento também.</p>",
+          "chatFlavor": "Sonolência — Sonolência"
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 5
+    }
+  },
+  "_key": "!items!8c18cb874f92da1d"
+}

@@ -1,0 +1,25 @@
+{
+  "_id": "c67817e85e83f322",
+  "name": "Curioso",
+  "img": "icons/skills/trades/academics-investigation-study-blue.webp",
+  "type": "feat",
+  "folder": "4d12f45ab4daa824",
+  "system": {
+    "identifier": "desvantagem-curioso",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você simplesmente é curioso demais em um assunto específico, sempre que algo te chama atenção sobre ele, você sente uma vontade incontrolável para descobrir tudo que pode sobre o assunto, muitas vezes deixando para trás o seu bom senso.</p><p>Caso você ignore esses mistérios você não consegue se concentrar em mais nada, recebe -1 em todos os Testes de Atributo.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 3
+    }
+  },
+  "_key": "!items!c67817e85e83f322"
+}

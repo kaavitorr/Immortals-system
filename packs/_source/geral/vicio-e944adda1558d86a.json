@@ -1,0 +1,25 @@
+{
+  "_id": "e944adda1558d86a",
+  "name": "Vício",
+  "img": "icons/sundries/survival/hip-flask.webp",
+  "type": "feat",
+  "folder": "4d12f45ab4daa824",
+  "system": {
+    "identifier": "desvantagem-vicio",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você é dependente de uma substância específica, como álcool, nicotina, açúcar, drogas, determinados alimentos ou compostos similares. Sempre que deixa de consumir essa substância, os efeitos da abstinência passam a se acumular da seguinte forma:</p><ul><li>1 Dia Sem Consumo: você recebe desvantagem nas jogadas para determinar a iniciativa.</li><li>2 Dias Sem Consumo: você não recebe nenhum benefício ao finalizar descansos curtos.</li><li>A Partir do 3º Dia: para cada dia adicional sem consumir a substância, você perde 5 Pontos de Qi (PQ) do seu valor máximo.</li></ul><p>Os PQ perdidos dessa forma só são recuperados após o término de um descanso longo, desde que o vício tenha sido satisfeito antes desse descanso.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 3
+    }
+  },
+  "_key": "!items!e944adda1558d86a"
+}

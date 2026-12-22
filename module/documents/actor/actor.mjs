@@ -1,5 +1,6 @@
 import {elementalVortexRestRecovery,elementalOrdinaryExhaustion} from '../../systems/elemental-regional-vortex.mjs';
 import {immortalsRestRecovery} from "../../systems/rest-recovery.mjs";
+import {allowCultivationPointChange} from "../../systems/cultivation.mjs";
 import {recoverInactiveBeastEssenceUses} from "../../systems/beast-essence-rest.mjs";
 import {elementalRollData} from "../../systems/elemental-roll-data.mjs";
 import {prepareElementalDamage, elementalBarrierAbsorption} from "../../systems/elemental-damage.mjs";
@@ -3642,6 +3643,10 @@ export default class Actor5e extends SystemDocumentMixin(Actor) {
   /** @inheritDoc */
 async _preUpdate(changed, options, user) {
     if ( (await super._preUpdate(changed, options, user)) === false ) return false;
+    if ( !allowCultivationPointChange(this, changed, user) ) {
+      ui.notifications.warn("Somente o Narrador pode alterar o bloqueio ou editar um saldo de PC bloqueado.");
+      return false;
+    }
 
     // Record previous exhaustion level.
     if ( Number.isFinite(foundry.utils.getProperty(changed, "system.attributes.exhaustion")) ) {

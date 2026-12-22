@@ -21,7 +21,7 @@
   "system": {
     "identifier": "martelo-meteoro",
     "description": {
-      "value": "<p>Peso de metal preso a uma corda.</p><p><strong>Configuração pendente:</strong> dano, tipo de dano, alcance, peso e preço serão definidos pelo Narrador.</p>",
+      "value": "<p>Peso de metal preso a uma corda.</p>",
       "chat": ""
     },
     "source": {

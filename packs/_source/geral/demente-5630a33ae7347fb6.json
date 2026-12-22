@@ -1,0 +1,49 @@
+{
+  "_id": "5630a33ae7347fb6",
+  "name": "Demente",
+  "img": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
+  "type": "feat",
+  "folder": "4d12f45ab4daa824",
+  "system": {
+    "identifier": "desvantagem-demente",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Sua inteligência e capacidade de aprendizado são reduzidas. Por conta disso, não consegue aprender nada sozinho. Seu limite para o atributo Sabedoria se torna 8 e nada pode aumenta-lo, nem mesmo feitiços Inatos.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [
+    {
+      "_id": "42126c84037b552c",
+      "type": "base",
+      "name": "Demente",
+      "img": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
+      "disabled": false,
+      "transfer": true,
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "_id": "41c6acbfde045427",
+            "priority": 100,
+            "phase": "initial",
+            "key": "system.abilities.wis.value",
+            "type": "downgrade",
+            "value": "8"
+          }
+        ],
+        "magical": false
+      },
+      "_key": "!items.effects!5630a33ae7347fb6.42126c84037b552c"
+    }
+  ],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 3
+    }
+  },
+  "_key": "!items!5630a33ae7347fb6"
+}

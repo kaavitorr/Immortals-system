@@ -1,0 +1,25 @@
+{
+  "_id": "f20e7a4e4e0e7060",
+  "name": "Trapalhão",
+  "img": "icons/magic/control/silhouette-fall-slip-prone.webp",
+  "type": "feat",
+  "folder": "4d12f45ab4daa824",
+  "system": {
+    "identifier": "desvantagem-trapalhao",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Sempre que você se move, sai esbarrando em tudo pela sua frente ou tropeça no nada, não consegue carregar qualquer coisa sem que tudo acabe no chão.</p><p>Ao realizar uma falha crítica em uma jogada de ataque, você não só erra o golpe como também desencadeia um dos seguintes efeitos, de acordo com o Narrador:</p><ul><li>Acerta a si mesmo ou um aliado próximo, causando até 5 pontos de dano na criatura;</li><li>Deixa a arma cair no chão;</li><li>Tropeça e recebe a condição “Caído”.</li></ul>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 3
+    }
+  },
+  "_key": "!items!f20e7a4e4e0e7060"
+}

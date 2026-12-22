@@ -55,7 +55,7 @@
       }
     },
     "description": {
-      "value": "<table><tbody><tr><th>Categoria</th><td>Wok</td></tr><tr><th>Técnica</th><td>2º Grau</td></tr><tr><th>Custo</th><td>4 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>3</td></tr><tr><th>Alcance</th><td>Até 5 metros de raio, Esfera</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Wok</td></tr><tr><th>Requisito do quadro</th><td>Wok</td></tr><tr><th>Ataque Combinado</th><td>Impossível</td></tr></tbody></table><p>Você dá um pulo antes de cair no chão acertando seu Wok com toda força. Todas as criaturas dentro da área da técnica devem realizar uma Salvaguarda de Agilidade para não sofrerem todo dano e receberem a condição “Caído” ou metade do dano sem receber nenhuma condição.</p><h3>Observações</h3><p>Use a mesma salvaguarda de Agilidade para o dano e Caído: falha sofre o dano total e fica Caído; sucesso sofre metade e não cai. Não faça uma segunda salvaguarda para a condição.</p>"
+      "value": "<table><tbody><tr><th>Categoria</th><td>Wok</td></tr><tr><th>Técnica</th><td>2º Grau</td></tr><tr><th>Custo</th><td>4 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>3</td></tr><tr><th>Alcance</th><td>Até 5 metros de raio, Esfera</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Wok</td></tr><tr><th>Requisito do quadro</th><td>Wok</td></tr><tr><th>Ataque Combinado</th><td>Impossível</td></tr></tbody></table><p>Você dá um pulo antes de cair no chão acertando seu Wok com toda força. Todas as criaturas dentro da área da técnica devem realizar uma Salvaguarda de Agilidade para não sofrerem todo dano e receberem a condição “Caído” ou metade do dano sem receber nenhuma condição.</p>"
     },
     "activities": {
       "2a1bf0727cfb4fe0": {
@@ -88,7 +88,7 @@
           ]
         },
         "description": {
-          "value": "<table><tbody><tr><th>Categoria</th><td>Wok</td></tr><tr><th>Técnica</th><td>2º Grau</td></tr><tr><th>Custo</th><td>4 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>3</td></tr><tr><th>Alcance</th><td>Até 5 metros de raio, Esfera</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Wok</td></tr><tr><th>Requisito do quadro</th><td>Wok</td></tr><tr><th>Ataque Combinado</th><td>Impossível</td></tr></tbody></table><p>Você dá um pulo antes de cair no chão acertando seu Wok com toda força. Todas as criaturas dentro da área da técnica devem realizar uma Salvaguarda de Agilidade para não sofrerem todo dano e receberem a condição “Caído” ou metade do dano sem receber nenhuma condição.</p><h3>Observações</h3><p>Use a mesma salvaguarda de Agilidade para o dano e Caído: falha sofre o dano total e fica Caído; sucesso sofre metade e não cai. Não faça uma segunda salvaguarda para a condição.</p>",
+          "value": "<table><tbody><tr><th>Categoria</th><td>Wok</td></tr><tr><th>Técnica</th><td>2º Grau</td></tr><tr><th>Custo</th><td>4 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>3</td></tr><tr><th>Alcance</th><td>Até 5 metros de raio, Esfera</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Wok</td></tr><tr><th>Requisito do quadro</th><td>Wok</td></tr><tr><th>Ataque Combinado</th><td>Impossível</td></tr></tbody></table><p>Você dá um pulo antes de cair no chão acertando seu Wok com toda força. Todas as criaturas dentro da área da técnica devem realizar uma Salvaguarda de Agilidade para não sofrerem todo dano e receberem a condição “Caído” ou metade do dano sem receber nenhuma condição.</p>",
           "chatFlavor": "Wok Shake"
         },
         "duration": {

@@ -1,0 +1,50 @@
+{
+  "_id": "3ea32e06ce72a3da",
+  "name": "Má Fama",
+  "img": "icons/skills/social/thumbs-down.webp",
+  "type": "feat",
+  "folder": "4d12f45ab4daa824",
+  "system": {
+    "identifier": "desvantagem-ma-fama",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você é infame. Talvez você tenha fracassado em alguma missão importante, foi derrotado ou humilhado publicamente, é um ex-criminoso tentando se reformar. Por algum motivo, ninguém acredita ou confia em você, além de terem grandes suspeitas sobre seus atos, seja de forma merecida ou não. Ao escolher este defeito, você pode definir uma alcunha inicial, com aprovação do Narrador.</p><p>Você recebe -2 em Testes de Atributo de Persuasão.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [
+    {
+      "_id": "5cc053fc23337200",
+      "type": "base",
+      "name": "Má Fama",
+      "img": "icons/skills/social/thumbs-down.webp",
+      "disabled": false,
+      "transfer": true,
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "_id": "e0de99c78f1ec81b",
+            "priority": 100,
+            "phase": "initial",
+            "key": "check",
+            "type": "dnd5e.bonus",
+            "value": "-2",
+            "conditions": "[{\"k\":\"roll.skill\",\"o\":\"exact\",\"v\":\"per\"}]"
+          }
+        ],
+        "magical": false
+      },
+      "_key": "!items.effects!3ea32e06ce72a3da.5cc053fc23337200"
+    }
+  ],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 3
+    }
+  },
+  "_key": "!items!3ea32e06ce72a3da"
+}

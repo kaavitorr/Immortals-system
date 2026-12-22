@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Combate Veloz.</p><h2>Aceleração Súbita</h2><p><strong>Requisito:</strong> Reflexo Aprimorado</p><p>Sempre que ativar Reutilização de Energia, você pode gastar 1 Ponto de Ação [1 ação] adicional ao realizar um ataque para se mover em alta velocidade e atingir todas as criaturas a até 5 metros do alvo inicial do ataque com o mesmo ataque.</p><p>O Ponto de Ação utilizado para ativar esta característica pode ser um dos recebidos por Recuperação de Foco.</p><p><strong>Resolução:</strong> Esta atividade paga apenas o acréscimo do talento. Aplique a alteração à técnica ou ataque escolhido e pague normalmente sua ativação; nenhuma cópia ou segundo dano é criado. A área é medida ao redor do alvo inicial.</p>"
+      "value": "<h2>Aceleração Súbita</h2><p><strong>Requisito:</strong> Reflexo Aprimorado</p><p>Sempre que ativar Reutilização de Energia, você pode gastar 1 Ponto de Ação [1 ação] adicional ao realizar um ataque para se mover em alta velocidade e atingir todas as criaturas a até 5 metros do alvo inicial do ataque com o mesmo ataque.</p><p>O Ponto de Ação utilizado para ativar esta característica pode ser um dos recebidos por Recuperação de Foco.</p>"
     },
     "activities": {
       "2033fc555505ebcb": {
@@ -33,7 +33,7 @@
           "targets": []
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Combate Veloz.</p><h2>Aceleração Súbita</h2><p><strong>Requisito:</strong> Reflexo Aprimorado</p><p>Sempre que ativar Reutilização de Energia, você pode gastar 1 Ponto de Ação [1 ação] adicional ao realizar um ataque para se mover em alta velocidade e atingir todas as criaturas a até 5 metros do alvo inicial do ataque com o mesmo ataque.</p><p>O Ponto de Ação utilizado para ativar esta característica pode ser um dos recebidos por Recuperação de Foco.</p><p><strong>Resolução:</strong> Esta atividade paga apenas o acréscimo do talento. Aplique a alteração à técnica ou ataque escolhido e pague normalmente sua ativação; nenhuma cópia ou segundo dano é criado. A área é medida ao redor do alvo inicial.</p>",
+          "value": "<h2>Aceleração Súbita</h2><p><strong>Requisito:</strong> Reflexo Aprimorado</p><p>Sempre que ativar Reutilização de Energia, você pode gastar 1 Ponto de Ação [1 ação] adicional ao realizar um ataque para se mover em alta velocidade e atingir todas as criaturas a até 5 metros do alvo inicial do ataque com o mesmo ataque.</p><p>O Ponto de Ação utilizado para ativar esta característica pode ser um dos recebidos por Recuperação de Foco.</p>",
           "chatFlavor": "Aceleração Súbita — Expandir o ataque em alta velocidade"
         },
         "duration": {

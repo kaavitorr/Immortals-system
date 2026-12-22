@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades Especiais. <strong>Caminho:</strong> Cultivo da Alma.</p><h2>Criação de Corpo Físico</h2><p><strong>Requisito:</strong> 9º Revolução</p><p>Você se torna capaz de criar um corpo físico perfeito usando sua alma como molde. Ao gastar 30 dias, você pode sacrificar 1 Ponto de Constituição para formar um novo corpo físico. Você recupera o Ponto de Constituição sacrificado após 10 anos.</p><p><strong>Resolução:</strong> O narrador confirma os 30 dias e o sacrifício de 1 Constituição, recuperável em 10 anos. Nenhum atributo ou corpo é criado automaticamente.</p>"
+      "value": "<h2>Criação de Corpo Físico</h2><p><strong>Requisito:</strong> 9º Revolução</p><p>Você se torna capaz de criar um corpo físico perfeito usando sua alma como molde. Ao gastar 30 dias, você pode sacrificar 1 Ponto de Constituição para formar um novo corpo físico. Você recupera o Ponto de Constituição sacrificado após 10 anos.</p>"
     },
     "activities": {
       "3c2161ed9f580833": {
@@ -33,7 +33,7 @@
           "targets": []
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Habilidades Especiais. <strong>Caminho:</strong> Cultivo da Alma.</p><h2>Criação de Corpo Físico</h2><p><strong>Requisito:</strong> 9º Revolução</p><p>Você se torna capaz de criar um corpo físico perfeito usando sua alma como molde. Ao gastar 30 dias, você pode sacrificar 1 Ponto de Constituição para formar um novo corpo físico. Você recupera o Ponto de Constituição sacrificado após 10 anos.</p><p><strong>Resolução:</strong> O narrador confirma os 30 dias e o sacrifício de 1 Constituição, recuperável em 10 anos. Nenhum atributo ou corpo é criado automaticamente.</p>",
+          "value": "<h2>Criação de Corpo Físico</h2><p><strong>Requisito:</strong> 9º Revolução</p><p>Você se torna capaz de criar um corpo físico perfeito usando sua alma como molde. Ao gastar 30 dias, você pode sacrificar 1 Ponto de Constituição para formar um novo corpo físico. Você recupera o Ponto de Constituição sacrificado após 10 anos.</p>",
           "chatFlavor": "Criação de Corpo Físico — Criar Corpo Físico"
         },
         "duration": {

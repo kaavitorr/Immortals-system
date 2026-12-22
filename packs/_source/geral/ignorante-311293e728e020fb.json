@@ -1,0 +1,25 @@
+{
+  "_id": "311293e728e020fb",
+  "name": "Ignorante",
+  "img": "icons/skills/trades/academics-investigation-puzzles.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-ignorante",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você acha que já possui quase todo o conhecimento necessário para atingir seus objetivos e, precisa apenas continuar seguindo seu caminho atual até o fim, vendo todo resto apenas como perca de tempo.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!311293e728e020fb"
+}

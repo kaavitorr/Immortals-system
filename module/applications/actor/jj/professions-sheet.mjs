@@ -37,7 +37,7 @@ export function prepareProfessionsContext(context) {
   }));
   const active = items.some(profession => profession.key === this._professionTab) ? this._professionTab : items[0]?.key;
   context.professions = {
-    editable: editable(this), active,
+    editable: editable(this), active, isNpc: this.actor.type === "npc",
     toxins: prepareProfessionToxinContext(this.actor),
     pcAvailable: this.actor.limited ? 0 : Math.max(0, Number.isFinite(Number(this.actor.system?.cultivation?.points)) ? Number(this.actor.system.cultivation.points) : 0),
     rankDifficultyReduction:this.actor.limited ? 0 : professionDifficultyReduction(this.actor,5),
@@ -217,6 +217,18 @@ export function bindProfessionsSheet(sheet) {
   };
   choose(sheet._professionTab);
   bindProfessionCatalogSearch(sheet, root);
+  // Keep the current work visible when saving a record causes a sheet render.
+  for (const section of root.querySelectorAll("details[data-profession-section]")) {
+    if (section.dataset.professionBound) continue;
+    section.dataset.professionBound = "1";
+    const open = sheet._professionOpenSections ??= new Set();
+    const key = section.dataset.professionSection;
+    section.open = open.has(key);
+    section.addEventListener("toggle", () => {
+      if (section.open) open.add(key);
+      else open.delete(key);
+    });
+  }
   for (const button of buttons) {
     if (button.dataset.professionBound) continue;
     button.dataset.professionBound = "1";

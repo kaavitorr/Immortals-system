@@ -1,0 +1,25 @@
+{
+  "_id": "eb3732c1c28b4aa3",
+  "name": "Cleptomaníaco",
+  "img": "icons/skills/social/theft-pickpocket-bribery-brown.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-cleptomaniaco",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você rouba coisas de que não precisa, não por seu valor, apenas por serem interessantes. Sempre que surgir a chance de roubar algo, você irá roubar. Um cleptomaníaco nunca devolve para os donos o produto de seus roubos, e lutará para evitar que isso aconteça.</p><p>Se ignorar sua vontade de roubar, você recebe -1 em todas as suas jogadas até que roube o objeto cobiçado (não cumulativo).</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!eb3732c1c28b4aa3"
+}

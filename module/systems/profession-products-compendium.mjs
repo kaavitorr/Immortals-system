@@ -1,3 +1,4 @@
+import {prepareDescriptionUpdate} from "./compendium-descriptions.mjs";
 import {configureCompendium} from "./compendium-configuration.mjs";
 import {prepareWeaponRarityArtworkUpdate} from './weapon-rarity-artwork.mjs';
 import {beastCoreCompendiumDocuments} from "./beast-cores.mjs";
@@ -48,7 +49,7 @@ export async function ensureProfessionProductsCompendium({game = globalThis.game
         const artwork=prepareArmorArtworkUpdate(source) ?? prepareWeaponRarityArtworkUpdate(source) ?? prepareWeaponArtworkUpdate(source);
         const category=prepareChineseWeaponCategoryUpdate(source);
         const refinement=prepareRefinedTreasureUpdate(source);
-        return update || artwork || category || refinement ? {...update,...artwork,...category,...refinement} : null;
+        return prepareDescriptionUpdate(source, "equipamentos", {...update,...artwork,...category,...refinement});
       }).filter(Boolean);
     if (!missing.length && !folders.length && !migrations.length) return empty();
     if (!game.user.isGM || game.users?.activeGM && game.users.activeGM.id !== game.user.id) return empty();

@@ -14,4 +14,10 @@
     </span>
     {{/if}}
 </button>
+{{#unless isPrivate}}
+{{#if rollIndex includeZero=true}}
+<div class="roll-breakdown" popover data-immortals-roll="{{ rollIndex }}"></div>
+{{else}}
 <div class="roll-breakdown" popover>{{{ tooltip }}}</div>
+{{/if}}
+{{/unless}}

@@ -55,7 +55,7 @@
       }
     },
     "description": {
-      "value": "<table><tbody><tr><th>Categoria</th><td>Leque</td></tr><tr><th>Técnica</th><td>2º Grau</td></tr><tr><th>Custo</th><td>3 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>3</td></tr><tr><th>Alcance</th><td>Até 18 metros, Linha</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Leque</td></tr><tr><th>Requisito do quadro</th><td>Citara</td></tr><tr><th>Ataque Combinado</th><td>Possível</td></tr></tbody></table><p>Você carrega seu Qi em seu leque antes de balançar ele com força liberando lâminas de vento que avançam na direção do seu alvo.</p><h3>Observações</h3><p>O quadro traz Citara como requisito; foi corrigido para Leque, conforme a categoria e a descrição.</p>"
+      "value": "<table><tbody><tr><th>Categoria</th><td>Leque</td></tr><tr><th>Técnica</th><td>2º Grau</td></tr><tr><th>Custo</th><td>3 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>3</td></tr><tr><th>Alcance</th><td>Até 18 metros, Linha</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Leque</td></tr><tr><th>Requisito do quadro</th><td>Leque</td></tr><tr><th>Ataque Combinado</th><td>Possível</td></tr></tbody></table><p>Você carrega seu Qi em seu leque antes de balançar ele com força liberando lâminas de vento que avançam na direção do seu alvo.</p>"
     },
     "activities": {
       "cd06169ec3b2b3b0": {
@@ -88,7 +88,7 @@
           ]
         },
         "description": {
-          "value": "<table><tbody><tr><th>Categoria</th><td>Leque</td></tr><tr><th>Técnica</th><td>2º Grau</td></tr><tr><th>Custo</th><td>3 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>3</td></tr><tr><th>Alcance</th><td>Até 18 metros, Linha</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Leque</td></tr><tr><th>Requisito do quadro</th><td>Citara</td></tr><tr><th>Ataque Combinado</th><td>Possível</td></tr></tbody></table><p>Você carrega seu Qi em seu leque antes de balançar ele com força liberando lâminas de vento que avançam na direção do seu alvo.</p><h3>Observações</h3><p>O quadro traz Citara como requisito; foi corrigido para Leque, conforme a categoria e a descrição.</p>",
+          "value": "<table><tbody><tr><th>Categoria</th><td>Leque</td></tr><tr><th>Técnica</th><td>2º Grau</td></tr><tr><th>Custo</th><td>3 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>3</td></tr><tr><th>Alcance</th><td>Até 18 metros, Linha</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Leque</td></tr><tr><th>Requisito do quadro</th><td>Leque</td></tr><tr><th>Ataque Combinado</th><td>Possível</td></tr></tbody></table><p>Você carrega seu Qi em seu leque antes de balançar ele com força liberando lâminas de vento que avançam na direção do seu alvo.</p>",
           "chatFlavor": "Lâminas de Vento"
         },
         "duration": {

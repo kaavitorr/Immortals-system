@@ -1,0 +1,73 @@
+{
+  "_id": "ba113cae1c293db4",
+  "name": "Falta de Sorte",
+  "img": "icons/magic/control/modify-luck-fortune-red.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-falta-de-sorte",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>A vida parece sempre querer rir da sua cara, não importa o quanto você tente e se prepare, alguma coisa sempre acaba dando errada.</p><p>Uma vez por dia, o Narrador pode transformar uma rolagem bem-sucedida em uma falha, essa rolagem pode ser sua ou de qualquer outro, desde que seja para atrapalhar sua vida.</p>"
+    },
+    "activities": {
+      "53cbe5e8e6b476a6": {
+        "name": "Falta de Sorte",
+        "type": "utility",
+        "uses": {
+          "spent": 0,
+          "max": "1",
+          "recovery": [
+            {
+              "period": "day",
+              "type": "recoverAll",
+              "formula": ""
+            }
+          ]
+        },
+        "_id": "53cbe5e8e6b476a6",
+        "img": "icons/magic/control/modify-luck-fortune-red.webp",
+        "activation": {
+          "type": "",
+          "value": 0
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {
+            "units": "m"
+          },
+          "prompt": false
+        },
+        "description": {
+          "value": "<p>A vida parece sempre querer rir da sua cara, não importa o quanto você tente e se prepare, alguma coisa sempre acaba dando errada.</p><p>Uma vez por dia, o Narrador pode transformar uma rolagem bem-sucedida em uma falha, essa rolagem pode ser sua ou de qualquer outro, desde que seja para atrapalhar sua vida.</p>",
+          "chatFlavor": "Falta de Sorte — Falta de Sorte"
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!ba113cae1c293db4"
+}

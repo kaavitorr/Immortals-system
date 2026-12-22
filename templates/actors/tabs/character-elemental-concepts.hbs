@@ -1,5 +1,5 @@
 <section class="tab {{tab.cssClass}} elemental-concepts-tab" data-tab="{{tab.id}}" data-group="{{tab.group}}">
-  <header class="iw-element-page-heading"><h2><img class="iw-element-heading-art" src="{{jj2.tabImages.concepts}}" alt="" aria-hidden="true" width="28" height="28">Treino elemental</h2>
+  <header class="iw-element-page-heading"><h2><img class="iw-element-heading-art" src="{{jj2.tabImages.concepts}}" alt="" aria-hidden="true" width="28" height="28">{{#if elemental.isNpc}}Treino elemental{{else}}Conceitos Elementais{{/if}}</h2>
     <select class="iw-concept-jump always-interactive" data-element-jump aria-label="Ir para uma habilidade elemental">
       <option value="">Ir para uma habilidade…</option>
       {{#each elemental.elements as |element|}}
@@ -14,7 +14,7 @@
   <div class="iw-element-resources" aria-label="Recursos para treinamento">
     <div><span>Pontos de Cultivo</span><strong>{{#if (and elemental.isNpc elemental.canGrant)}}<input type="number" name="system.cultivation.points" value="{{elemental.pt}}" min="0" step="1" data-dtype="Number" aria-label="Pontos de Cultivo disponíveis">{{else}}{{elemental.pt}}{{/if}}</strong><small>Disponíveis para treino</small></div>
     <div><span>Qi Refinado</span><strong>{{elemental.qi}}</strong><small>Saldo disponível</small></div>
-    <div><span>Iluminação</span><strong>{{#if (and elemental.isNpc elemental.canGrant)}}<input type="number" name="system.cultivation.illumination" value="{{elemental.illumination}}" min="0" step="1" data-dtype="Number" aria-label="Pontos de Iluminação">{{else}}{{elemental.illumination}}{{/if}} <small>PI</small></strong><small>Reduz a CD e o custo em PC</small></div>
+    <div data-tooltip="Cada PI usado no treino reduz a CD e o custo em PC em 3."><span>Iluminação</span><strong>{{#if (and elemental.isNpc elemental.canGrant)}}<input type="number" name="system.cultivation.illumination" value="{{elemental.illumination}}" min="0" step="1" data-dtype="Number" aria-label="Pontos de Iluminação">{{else}}{{elemental.illumination}}{{/if}} <small>PI</small></strong><small>Reduz a CD e o custo em PC</small></div>
   </div>
   <details class="iw-element-help iw-concept-adjustments" data-element-section="settings"><summary>Treino geral e ajustes {{#if elemental.general.active}}<span class="iw-concept-training-status">{{#if elemental.general.paused}}Pausado{{else}}Em curso{{/if}} · {{elemental.general.days}} / 10 dias</span>{{/if}}{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="collapse"}}</summary><div>  <div class="iw-element-settings">
     <label>Especialização elemental<select data-element-setting="focus" {{#unless elemental.editable}}disabled{{/unless}}><option value="" {{#unless elemental.focus}}selected{{/unless}}>Sem especialização</option>{{#each elemental.focusOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select><small>Um único elemento permite aprender os graus um reino antes.</small></label>
@@ -58,7 +58,7 @@
   {{#if elemental.orbs}}<section class="iw-element-grants iw-element-orbs" aria-label="Orbes ativos"><h3>Orbes de luz <small>18 m por turno · mover até marcador</small></h3><div class="iw-element-orb-grid">{{#each elemental.orbs as |orb|}}<button type="button" data-action="moveElementalOrb" data-orb="{{orb.id}}" aria-label="Mover orbe {{orb.index}} até um marcador" {{#unless @root.elemental.editable}}disabled{{/unless}}><span>Orbe</span><strong>{{orb.index}}</strong></button>{{/each}}</div></section>{{/if}}
   {{#if elemental.illusions}}<section class="iw-element-grants" aria-label="Ilusões"><h3>Ilusões ativas</h3>{{#each elemental.illusions as |illusion|}}<article><div><strong>{{illusion.label}}</strong><span>{{#if illusion.count}}{{illusion.count}} · {{illusion.sizeLabel}}{{/if}}{{#if illusion.areaM2}}{{illusion.areaM2}} m²{{/if}}</span><small>{{illusion.description}}{{#if illusion.sound}} · Sons: {{illusion.sound}}{{/if}}</small></div><div>{{#if @root.elemental.canPlaceAreas}}<button type="button" data-action="reviewElementalIllusion">Reconhecimento</button>{{/if}}<button type="button" data-action="endElementalIllusion" data-illusion="{{illusion.id}}" {{#unless @root.elemental.editable}}disabled{{/unless}}>Encerrar</button></div></article>{{/each}}</section>{{/if}}
   {{#if elemental.projections}}<section class="iw-element-grants" aria-label="Projeções"><h3>Projeções</h3>{{#each elemental.projections as |copy|}}<article><div><strong>{{copy.label}}</strong><span>{{copy.tokenCount}} projeção(ões) no mapa · {{#if (eq copy.kind "illusionDouble")}}Qi próprio{{else}}ações e Qi compartilhados{{/if}}</span></div>{{#if copy.canReview}}<button type="button" data-action="reviewElementalProjectionRecognition" data-projection="{{copy.id}}">Reconhecimento · Narrador</button>{{/if}}{{#if (eq copy.kind "illusionDouble")}}<button type="button" data-action="openElementalProjection" data-projection="{{copy.id}}">Abrir duplo</button>{{/if}}</article>{{/each}}</section>{{/if}}
-  {{#if elemental.realms}}<section class="iw-element-grants" aria-label="Reinos Místicos"><h3>Reinos Místicos</h3>{{#each elemental.realms as |realm|}}<article><div><strong>{{#if realm.name}}{{realm.name}}{{else}}Reino Místico{{/if}}</strong><span>Cultivo de origem {{realm.originalCultivation.level}} · raio de {{realm.radiusKm}} km{{#if realm.qiCeiling}} · teto de Qi {{realm.qiCeiling}}{{/if}}</span>{{#if realm.miniaturized}}<small>Miniaturizado · pode ser transportado</small>{{/if}}{{#if realm.description}}<small>{{realm.description}}</small>{{/if}}</div><div><button type="button" data-action="configureElementalRealm" data-realm="{{realm.id}}" {{#unless @root.elemental.editable}}disabled{{/unless}}>Configurar reino</button></div></article>{{/each}}</section>{{/if}}
+  {{#if elemental.realms}}<section class="iw-element-grants" aria-label="Reinos Místicos"><h3>Reinos Místicos</h3>{{#each elemental.realms as |realm|}}<article><div><strong>{{#if realm.name}}{{realm.name}}{{else}}Reino Místico{{/if}}</strong>{{#if realm.originalCultivation.level includeZero=true}}<span>Cultivo de origem {{realm.originalCultivation.level}}</span>{{/if}}{{#if realm.radiusKm}}<span>Raio de {{realm.radiusKm}} km{{#if realm.qiCeiling}} · teto de Qi {{realm.qiCeiling}}{{/if}}</span>{{else if realm.qiCeiling}}<span>Teto de Qi {{realm.qiCeiling}}</span>{{/if}}{{#if realm.miniaturized}}<small>Miniaturizado · pode ser transportado</small>{{/if}}{{#if realm.description}}<small>{{realm.description}}</small>{{/if}}</div><div><button type="button" data-action="configureElementalRealm" data-realm="{{realm.id}}" {{#unless @root.elemental.editable}}disabled{{/unless}}>Configurar reino</button></div></article>{{/each}}</section>{{/if}}
   {{#if elemental.history}}<aside class="iw-element-general"><div><strong>Rewind · histórico do corpo</strong><span>{{#if (and elemental.history.available (eq elemental.history.pending.length 0))}}Estado de uma hora atrás registrado. A ativação mostra a prévia de restauração e o custo de Qi total.{{else}}Aguardando uma hora de histórico completo real do corpo e dos consumos.{{/if}}</span></div></aside>{{/if}}
   {{#if elemental.preparations}}<section class="iw-element-grants" aria-label="Preparações elementais"><h3>Preparações e efeitos do calendário</h3>{{#each elemental.preparations as |job|}}<article><div><strong>{{job.label}}</strong><span>{{#if (eq job.status "preparing")}}Preparando · {{job.remainingSeconds}} segundos restantes{{else}}{{#if (eq job.status "ready")}}Preparação concluída · defina a área ou destino com o narrador{{else}}Ativo{{/if}}{{/if}}{{#if job.maturedDays}} · {{job.maturedDays}} dias de maturação{{/if}}{{#if job.transitRounds}} · trânsito de {{job.transitRounds}} rodadas{{/if}}</span></div>{{#if job.transit}}<small>{{#if (eq job.transit.status "moving")}}Chegada em conferência; não repita o pagamento.{{else}}Travessia em curso · chegada após três rodadas{{/if}}</small>{{else}}{{#if (and @root.elemental.canPlaceAreas (eq job.kind "spaceRip"))}}<button type="button" data-action="beginElementalTransit" data-job="{{job.key}}" {{#if (eq job.status "preparing")}}disabled{{/if}}>Destino e travessia</button>{{/if}}{{/if}}{{#if (and @root.elemental.canPlaceAreas (eq job.kind "timeFreeze"))}}<button type="button" data-action="configureElementalArea" data-record="{{job.key}}" data-record-type="calendar">Área no mapa</button>{{/if}}</article>{{/each}}</section>{{/if}}
   {{#if elemental.timeZones}}<section class="iw-element-grants" aria-label="Zonas temporais"><h3>Zonas Slow/Quick</h3>{{#each elemental.timeZones as |zone|}}<article><div><strong>{{zone.flowLabel}} ×{{zone.multiplier}}</strong><span>{{zone.occupantCount}} ocupante(s) registrados</span><small>Dias locais · prevalece a zona mais forte</small></div><div>{{#if zone.canManage}}<button type="button" data-action="editElementalTimeZone" data-zone="{{zone.id}}">Ocupantes</button>{{/if}}<button type="button" data-action="endElementalTimeZone" data-zone="{{zone.id}}" {{#unless @root.elemental.editable}}disabled{{/unless}}>Encerrar zona</button></div></article>{{/each}}</section>{{/if}}
@@ -67,17 +67,72 @@
   </div></details>{{/if}}
   <div class="iw-concept-atlas">
     <nav class="iw-concept-navigation" role="tablist" aria-label="Elementos">
-      {{#each elemental.groups as |group|}}<section><h3>{{group.label}}</h3><div>{{#each group.elements as |element|}}<button type="button" id="{{@root.rootId}}-concept-tab-{{element.id}}" data-action="selectElementalConcept" data-element="{{element.id}}" class="iw-concept-tab always-interactive {{#if element.selected}}active{{/if}} {{#if element.level}}learned{{/if}}" role="tab" tabindex="{{#if element.selected}}0{{else}}-1{{/if}}" aria-label="{{element.label}}, nível {{element.level}}" aria-selected="{{#if element.selected}}true{{else}}false{{/if}}" aria-controls="{{@root.rootId}}-concept-panel-{{element.id}}">{{> "systems/Immortals-system/templates/actors/parts/elemental-concept-icon.hbs" key=element.id}}<span>{{element.label}}</span><small>{{element.level}}</small></button>{{/each}}</div></section>{{/each}}
+      {{#each elemental.groups as |group|}}
+      <section>
+        <h3>{{group.label}}</h3>
+        <div>
+          {{#each group.elements as |element|}}
+          <button type="button" id="{{@root.rootId}}-concept-tab-{{element.id}}" data-action="selectElementalConcept" data-element="{{element.id}}"
+                  class="iw-concept-tab always-interactive {{#if element.selected}}active{{/if}} {{#if element.level}}learned{{/if}}"
+                  role="tab" tabindex="{{#if element.selected}}0{{else}}-1{{/if}}"
+                  aria-label="{{element.label}}, nível {{element.level}}{{#if element.job}}, treino {{#if element.job.paused}}pausado{{else}}em curso{{/if}}{{/if}}"
+                  aria-selected="{{#if element.selected}}true{{else}}false{{/if}}" aria-controls="{{@root.rootId}}-concept-panel-{{element.id}}">
+            {{> "systems/Immortals-system/templates/actors/parts/elemental-concept-icon.hbs" key=element.id}}
+            <span>{{element.label}}</span>
+            <small>{{#unless @root.elemental.isNpc}}{{#if element.job}}<span class="iw-concept-clock" data-tooltip="{{#if element.job.paused}}Treino pausado{{else}}Treino em curso{{/if}}" aria-hidden="true">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="time"}}</span>{{/if}}{{/unless}}{{element.level}}</small>
+          </button>
+          {{/each}}
+        </div>
+      </section>
+      {{/each}}
     </nav>
     <div class="iw-concept-workspaces">
       {{#each elemental.elements as |element|}}
       <section class="iw-concept-workspace" id="{{@root.rootId}}-concept-panel-{{element.id}}" role="tabpanel" aria-labelledby="{{@root.rootId}}-concept-tab-{{element.id}}" data-element-workspace="{{element.id}}" {{#unless element.selected}}hidden{{/unless}}>
-        <header class="iw-concept-heading">{{> "systems/Immortals-system/templates/actors/parts/elemental-concept-icon.hbs" key=element.id}}<div><span>{{element.category}}</span><h3>{{element.label}}</h3></div><div class="iw-concept-rank"><strong>{{element.level}}</strong><span>/ 10</span></div></header>
-        <div class="iw-concept-comprehension"><div class="iw-element-progress" role="progressbar" aria-label="Compreensão de {{element.label}}" aria-valuemin="0" aria-valuemax="10" aria-valuenow="{{element.level}}">{{#each element.segments}}<i class="{{#if this}}filled{{/if}}"></i>{{/each}}</div><p>{{element.resistance}}</p></div>
-        <section class="iw-concept-training" aria-label="Treinamento de {{element.label}}">
-          {{#if element.job}}<div class="iw-element-job"><strong>{{#if element.job.paused}}Treinamento pausado{{else}}Treinando nível {{element.job.targetLevel}}{{/if}}</strong><span>{{element.job.remainingDays}} dia(s) restante(s) · {{element.job.qiPerDay}} Qi Refinado por dia</span>{{#if element.job.paused}}<small role="status">{{element.job.reason}}</small>{{/if}}<button type="button" data-action="cancelElementalTraining" data-element="{{element.id}}" {{#unless @root.elemental.editable}}disabled{{/unless}}>Interromper treino</button></div>
-          {{else}}{{#unless element.atMax}}<div class="iw-concept-training-title"><strong>Treinar nível {{element.nextLevel}}</strong><span>Controle de Qi · Constituição</span></div><dl class="iw-element-cost"><div><dt>PC</dt><dd>{{element.ptCost}}</dd></div><div><dt>Qi por dia</dt><dd>{{element.cost.qi}}</dd></div><div><dt>CD</dt><dd>{{element.cd}}</dd></div><div><dt>Dias</dt><dd>{{element.cost.dias}}</dd></div></dl><button type="button" class="iw-element-train" data-action="trainElementalConcept" data-element="{{element.id}}" {{#unless element.canTrain}}disabled{{/unless}}>{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="add"}}Treinar {{element.label}}</button>{{#unless element.canTrain}}<small class="iw-concept-requirement">{{element.hint}}</small>{{/unless}}{{#if element.failCount}}<small>{{element.failCount}} falha(s) neste nível{{#if (gte element.failCount 3)}} · próximas tentativas sem PC{{/if}}</small>{{/if}}{{else}}<p class="iw-element-complete">Compreensão completa</p>{{/unless}}{{/if}}
-        </section>
+        <div class="iw-concept-overview">
+          <header class="iw-concept-heading">
+            {{> "systems/Immortals-system/templates/actors/parts/elemental-concept-icon.hbs" key=element.id}}
+            <div>
+              <span>{{element.category}}{{#unless @root.elemental.isNpc}}{{#if element.specialized}} · Especialização{{/if}}{{/unless}}</span>
+              <h3>{{element.label}}</h3>
+            </div>
+            <div class="iw-concept-rank"><strong>{{element.level}}</strong><span>/ 10</span></div>
+          </header>
+          <div class="iw-concept-comprehension">
+            <div class="iw-element-progress" role="progressbar" aria-label="Compreensão de {{element.label}}" aria-valuemin="0" aria-valuemax="10" aria-valuenow="{{element.level}}">
+              {{#each element.segments}}<i class="{{#if this}}filled{{/if}}"></i>{{/each}}
+            </div>
+            <p>{{#unless @root.elemental.isNpc}}Resistência por nível · {{/unless}}{{element.resistance}}</p>
+          </div>
+          <section class="iw-concept-training" aria-label="Treinamento de {{element.label}}">
+            {{#if element.job}}
+            <div class="iw-element-job">
+              <strong>{{#if element.job.paused}}Treino pausado · nível {{element.job.targetLevel}}{{else}}Treinando nível {{element.job.targetLevel}}{{/if}}</strong>
+              <span>{{element.trainingDays}} · {{element.job.qiPerDay}} Qi Refinado por dia</span>
+              {{#if element.job.paused}}<small role="status">{{element.job.reason}}</small>{{/if}}
+              <button type="button" data-action="cancelElementalTraining" data-element="{{element.id}}" {{#unless @root.elemental.editable}}disabled{{/unless}}>Interromper treino</button>
+            </div>
+            {{else if element.atMax}}
+            <p class="iw-element-complete">Compreensão completa</p>
+            {{else}}
+            <div class="iw-concept-training-title"><strong>Treinar nível {{element.nextLevel}}</strong><span>Controle de Qi · Constituição</span></div>
+            <dl class="iw-element-cost">
+              <div><dt>PC</dt><dd>{{element.ptCost}}</dd></div>
+              <div><dt>Qi por dia</dt><dd>{{element.cost.qi}}</dd></div>
+              <div><dt>CD</dt><dd>{{element.cd}}</dd></div>
+              <div><dt>Dias</dt><dd>{{element.cost.dias}}</dd></div>
+            </dl>
+            {{#unless @root.elemental.isNpc}}
+              {{#if element.supportRequired}}<small class="iw-concept-support">Requer Matriz ou Núcleo de Besta · {{element.label}}, nível {{element.nextLevel}}.</small>{{/if}}
+              {{#if element.minimumPI}}<small class="iw-concept-requirement">Com o saldo atual, selecione pelo menos {{element.minimumPI}} PI ao treinar.</small>{{/if}}
+            {{/unless}}
+            {{#if element.failCount}}<small>{{element.failuresLabel}} neste nível{{#if (gte element.failCount 3)}} · próximas tentativas sem PC{{/if}}</small>{{/if}}
+            <button type="button" class="iw-element-train" data-action="trainElementalConcept" data-element="{{element.id}}" {{#unless element.canTrain}}disabled{{/unless}}>{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="add"}}Treinar {{element.label}}</button>
+            {{#unless element.canTrain}}<small class="iw-concept-requirement">{{element.hint}}</small>{{/unless}}
+            {{/if}}
+          </section>
+        </div>
+        <div class="iw-concept-skills">
         <header class="iw-concept-abilities-heading"><h4>Habilidades de {{element.label}}</h4><span><strong>{{element.available}}</strong> / {{element.level}} pontos livres</span></header>
         <div class="iw-concept-abilities">
           {{#each element.abilities as |ability|}}
@@ -90,6 +145,7 @@
             {{#unless ability.canAdvance}}{{#if (lt ability.tier ability.maxTier)}}<small class="iw-concept-requirement">{{ability.reason}}</small>{{/if}}{{/unless}}
           </div></details>
           {{/each}}
+        </div>
         </div>
       </section>
       {{/each}}

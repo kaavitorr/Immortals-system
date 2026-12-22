@@ -29,17 +29,15 @@ export function elementalFeatureDocument(elementId,abilityId,tier=1,{qiPool='gen
   const sections=[['Inicial',ability.desc],...(!ability.level10?[['Dominado',ability.dominado],['Perfeição',ability.perfeicao]]:[])];
   const rules=sections.filter(([,html])=>html).map(([label,html])=>'<h3>'+label+'</h3>'+bookHtml(html)).join('');
   const current=bookHtml(ability.desc+(tier>1?(ability.dominado??''):'')+(tier>2?(ability.perfeicao??''):''));
-  const boundaries=native.manual.length?'<p><strong>Resolução:</strong> '+native.manual.map(escape).join(' ')+'</p>':'';
-  const pending=native.pending.length?'<p><strong>Regra pendente:</strong> '+native.pending.map(escape).join(' ')+'</p>':'';
   for(const activity of Object.values(native.activities)) {
     activity.img=concept.icon;
-    activity.description.value='<p><strong>'+escape(ability.name)+' — '+(ability.level10?'Nível 10':TIER_NAMES[tier-1])+'</strong></p>'+current+boundaries+pending;
+    activity.description.value='<p><strong>'+escape(ability.name)+' — '+(ability.level10?'Nível 10':TIER_NAMES[tier-1])+'</strong></p>'+current;
     activity.description.chatFlavor=ability.name+' — '+activity.name;
   }
   return {_id:elementalStableId('elemental:'+elementId+':'+abilityId),name:ability.name,type:'feat',
     folder:elementalStableId('elemental:folder:'+elementId),img:concept.icon,effects:native.effects,
     system:{identifier:'elemental-'+elementId+'-'+abilityId.replace(/[A-Z]/g,l=>'-'+l.toLowerCase()),
-      type:{value:'class'},description:{value:'<p><strong>Conceito:</strong> '+escape(concept.label)+'. <strong>Forma atual:</strong> '+(ability.level10?'Nível 10':TIER_NAMES[tier-1])+'.</p>'+rules+boundaries+pending},
+      type:{value:'class'},description:{value:'<p><strong>Conceito:</strong> '+escape(concept.label)+'. <strong>Forma atual:</strong> '+(ability.level10?'Nível 10':TIER_NAMES[tier-1])+'.</p>'+rules},
       activities:native.activities,...(native.uses?{uses:native.uses}:{})},
     flags:{[SCOPE]:{elementalManaged:true,elementalAbility:{elementId,abilityId,tier},elementalContentVersion:ELEMENTAL_CONTENT_VERSION,
       elementalAutomation:{rules:native.rules,manual:native.manual,pending:native.pending},featureSection:'jj-elemental'}}};

@@ -1,10 +1,10 @@
-/* Inventário, Técnicas e Efeitos retain Foundry's list controls and responsive columns. */
+/* Inventário, Características, Técnicas e Efeitos share native controls and responsive columns. */
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .window-content {
   /* The labeled header action replaces the duplicate floating + above the last row. */
   &:has(.tab.active > .iw-tab-heading > :is(.iw-inventory-add,.iw-list-add)[data-action="addDocument"])
     > .create-child[data-action="addDocument"] { display: none; }
 
-  & .tab-body > .tab:is(.iw-inventory-page,.iw-techniques-page,.jj2-effects-page)[data-tab] {
+  & .tab-body > .tab:is(.iw-inventory-page,.iw-techniques-page,.jj2-effects-page,:where(.character) .jj2-features)[data-tab] {
     --iw-row-body: 13px;
     --iw-row-note: 12px;
     --iw-row-heading: 14px;
@@ -60,7 +60,8 @@
        Keep all normal drag targets at rest and preserve slot configuration even during a search. */
     .inventory-element:has(.filter-control[data-action="clear"].active)
       .items-section:not(:has(.item:not([hidden]),.items-header button)) { display: none; }
-    &:not(:has(.filter-control[data-action="clear"].active)) .iw-inventory-status { display: none; }
+    &:not(:has(.filter-control[data-action="clear"].active)) .iw-inventory-status,
+    &:has(.items-section:not([hidden])) .iw-features-status { display: none; }
     .iw-list-status {
       color: var(--iw-secondary); margin: 0; padding: 4px 0;
       font: 400 var(--iw-row-body)/1.5 "Segoe UI",Arial,sans-serif;
@@ -140,4 +141,785 @@
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-large-text .window-content
   .tab-body > .tab:is(.iw-inventory-page,.iw-techniques-page,.jj2-effects-page)[data-tab] {
   --iw-row-body: 15px; --iw-row-note: 14px; --iw-row-heading: 16px;
+}
+
+/* Tinta on the character sheet. NPCs and containers also use the native list templates. */
+.application.dnd5e2.sheet.actor.character.iw-wuxia.jj2-ruptura .window-content .tab-body >
+  .tab:is(.iw-inventory-page[data-tab="inventory"],.jj2-features[data-tab="features"],.iw-techniques-page[data-tab="spells"],.jj2-effects-page[data-tab="effects"]) {
+  --tinta-stroke-width: 23px;
+  --tinta-title-gap: 7px;
+  --tinta-title-size: calc(var(--iw-row-heading) + 1px);
+  --tinta-edge-size: 23px;
+  padding-inline: 0;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+  :is(.iw-inventory-heading,.jj2-features-heading,.iw-techniques-heading,.jj2-effects-heading) {
+    padding: 0;
+    border: 0;
+    &::before {
+      background: var(--tinta-accent);
+      mask: var(--tinta-stroke, none) center / 100% 100% no-repeat;
+      height: var(--tinta-divider-size, 1px);
+      opacity: .45;
+    }
+    :is(.iw-inventory-add,.iw-features-add,.iw-list-add) {
+      color: var(--iw-color-accent-bright);
+      background: var(--iw-color-selected);
+      border: 1px solid var(--iw-color-accent-muted);
+      border-radius: 3px;
+      box-shadow: none;
+    }
+  }
+  :is(.iw-inventory-add,.iw-currency-manage,.iw-features-add,.iw-features-map,.iw-list-add):enabled:is(:hover,:focus-visible) {
+    border-color: var(--tinta-accent);
+    color: var(--tinta-text);
+    background: var(--iw-color-hover);
+    box-shadow: none;
+  }
+  :is(button,a,input):focus-visible { outline: 1px solid var(--tinta-accent); outline-offset: -1px; }
+}
+
+.application.dnd5e2.sheet.actor.character.iw-wuxia.jj2-ruptura .window-content .tab-body > .tab.iw-inventory-page[data-tab="inventory"] {
+  --inventory-inset: 14px;
+  .top.iw-inventory-overview {
+    gap: 0;
+    grid-template-columns: minmax(0,1fr) minmax(0,1.1fr);
+    padding: 10px 0;
+  }
+  :is(.iw-carry-panel,.iw-container-panel) {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 0 var(--inventory-inset);
+    border: none;
+    background: none;
+  }
+  .iw-carry-panel .encumbrance {
+    margin-block: auto;
+    .meter.progress {
+      height: auto;
+      padding-bottom: 11px;
+      border: 0;
+      background: transparent;
+      &::before, &::after {
+        content: "";
+        position: absolute;
+        inset: auto auto 0 0;
+        height: 6px;
+        border: none;
+        border-radius: 2px;
+        box-shadow: none;
+        clip-path: none;
+      }
+      &::before {
+        width: clamp(0%,var(--bar-percentage),100%);
+        background: color-mix(in srgb, var(--tinta-accent), var(--iw-color-danger-light) clamp(0%, (var(--bar-percentage) - var(--breakpoint-high)) * 3, 100%));
+        z-index: 1;
+      }
+      &::after { width: 100%; background: #ffffff16; }
+      .breakpoint.arrow-down { display: none; }
+      .breakpoint.arrow-up {
+        bottom: 0;
+        height: 6px;
+        border: 0;
+        border-left: 1px solid var(--tinta-side);
+        z-index: 2;
+      }
+      .label {
+        justify-content: center;
+        gap: 5px;
+        padding: 0;
+        font-size: var(--iw-row-body);
+        color: var(--tinta-muted);
+        i { color: var(--tinta-accent); font-size: var(--iw-row-note); }
+        .value { font-size: calc(var(--iw-row-heading) + 3px); font-weight: 600; color: var(--tinta-text); }
+        .value, .max { text-shadow: none; }
+        .separator { color: var(--tinta-muted); }
+      }
+    }
+    .info {
+      margin: 8px 0 0;
+      padding: 0;
+      border: 0;
+      > div { gap: 1px; border-color: var(--tinta-line); }
+      .value { font-size: var(--iw-row-heading); }
+      .sign { color: var(--tinta-muted); }
+    }
+  }
+  .iw-container-panel {
+    border-left: 1px solid var(--tinta-line);
+    .iw-container-empty { text-align: center; margin: auto; max-width: 34ch; text-wrap: balance; }
+    .containers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(min(100%, 10em),1fr));
+      align-items: stretch;
+      font-size: var(--iw-row-body);
+      gap: 5px;
+      flex: none;
+      margin-block: auto;
+      &:empty { display: none; }
+    }
+    .container {
+      width: auto;
+      height: auto;
+      min-width: 0;
+      max-width: none;
+      max-height: none;
+      aspect-ratio: auto;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      a {
+        display: grid;
+        grid-template-columns: 34px minmax(0,1fr);
+        gap: 3px 8px;
+        align-content: center;
+        align-items: center;
+        padding: 5px 7px;
+        border: 1px solid var(--tinta-line);
+        border-radius: 3px;
+        background: var(--tinta-canvas);
+        color: var(--tinta-text);
+        &:is(:hover,:focus-visible) { background: var(--iw-color-hover); border-color: var(--iw-color-accent-muted); }
+      }
+      img { grid-area: 1 / 1 / 3; width: 34px; height: 34px; border: 0; border-radius: 3px; }
+      .iw-container-name {
+        grid-area: 1 / 2 / 3;
+        font: 500 var(--iw-row-body)/1.3 "Segoe UI",Arial,sans-serif;
+        overflow-wrap: anywhere;
+      }
+      .meter ~ .iw-container-name { grid-row: 1; align-self: end; }
+      .meter {
+        grid-area: 2 / 2;
+        width: 100%;
+        height: 4px;
+        align-self: start;
+        border-radius: 2px;
+        background: #ffffff16;
+        box-shadow: none;
+        &::before { background: var(--tinta-accent); border: 0; }
+      }
+      .equipped {
+        inset: calc(50% + 5px) auto auto 32px;
+        color: var(--tinta-accent);
+        font-size: 10px;
+        border: 0;
+        box-shadow: none;
+        background: var(--tinta-side);
+      }
+    }
+  }
+  .currency.iw-wallet {
+    padding: 8px var(--inventory-inset) 11px;
+    .iw-wallet-heading {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+      margin: 0 0 6px;
+      h3 { grid-area: 1 / 2; }
+      .iw-currency-rate { grid-area: 1 / 1; }
+      .iw-currency-manage {
+        grid-area: 1 / 3;
+        justify-self: end;
+        border-radius: 3px;
+        width: 32px;
+        max-width: none;
+        height: 26px;
+        background: var(--tinta-canvas);
+        svg { width: 17px; height: 17px; }
+      }
+    }
+    .iw-currency-fields { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+    .iw-currency-field {
+      gap: 5px;
+      border: 1px solid var(--tinta-line);
+      border-radius: 3px;
+      background: var(--tinta-side);
+      padding: 4px 9px;
+      &:has(input:not([readonly])):is(:hover,:focus-within) { border-color: var(--iw-coin-color); }
+      input { font-size: calc(var(--iw-row-heading) + 2px); outline: 0; box-shadow: none; }
+      input[readonly] { cursor: default; }
+    }
+    .iw-currency-label { gap: 6px; strong { font-size: var(--iw-row-body); } }
+  }
+}
+
+.application.dnd5e2.sheet.actor.character.iw-wuxia.jj2-ruptura .window-content .tab-body >
+  .tab:is(.iw-inventory-page[data-tab="inventory"],.jj2-features[data-tab="features"],.iw-techniques-page[data-tab="spells"],.jj2-effects-page[data-tab="effects"]) {
+  /* The sticky search belongs immediately above the list it filters. */
+  .inventory-element > .middle, .effects-element > item-list-controls { order: 0; background: var(--tinta-canvas); }
+  item-list-controls > search {
+    border: 1px solid var(--iw-color-line-strong) !important;
+    border-radius: 3px !important;
+    padding-inline-end: 4px;
+    &:focus-within { border-color: var(--tinta-accent) !important; }
+    &::before { color: var(--tinta-muted); }
+    > input[type=text] {
+      padding-block: 7px;
+      &:is(:hover,:focus-visible) { outline: 0; box-shadow: none; }
+    }
+    .controls { gap: 2px; padding: 4px 0; }
+    .filter-control {
+      padding: 0 7px;
+      min-width: 30px;
+      border: 0;
+      border-radius: 3px;
+      font-size: 14px;
+      color: var(--tinta-muted);
+      &:is(:hover,:focus-visible), &.active:not([data-action=sort]) {
+        color: var(--tinta-accent);
+        background: var(--iw-color-selected);
+        text-shadow: none;
+      }
+      &[data-action=clear]:not(.active) { visibility: hidden; }
+    }
+  }
+  /* A consistent inset keeps headings, item values and expanded activities on the same columns. */
+  .items-section.card {
+    --inventory-gutter: 10px;
+    --item-control-color: var(--tinta-muted);
+    --item-control-active-color: var(--tinta-accent);
+    --item-control-interactive-color: var(--tinta-text);
+    --tinta-edge-size: 20px;
+    background-image: none !important;
+    padding: 0 var(--inventory-gutter) 3px;
+    .items-header {
+      min-height: 36px;
+      padding: 6px 0;
+      gap: 0;
+      border-bottom: 1px solid var(--tinta-line);
+      background: none;
+      .item-name { padding-left: 4px; }
+      .iw-category-icon { color: var(--tinta-accent); }
+      .item-header { color: var(--tinta-muted); }
+    }
+    .item-list > .item { border-color: var(--tinta-line); }
+    .item-row {
+      min-height: 46px;
+      gap: 0;
+      background: transparent;
+      font-size: var(--iw-row-body);
+      &:is(:hover,:focus-within) { background: var(--tinta-hover); }
+      .item-name {
+        gap: 9px;
+        padding: 6px 4px;
+        .name-stacked {
+          display: flex;
+          flex-flow: row wrap;
+          align-items: baseline;
+          gap: 1px 8px;
+          line-height: 1.35;
+        }
+        .title { flex: 1 0 100%; min-width: 0; text-shadow: none; }
+        .subtitle { min-width: 0; }
+        .tags:empty { display: none; }
+        .item-image {
+          border: 1px solid var(--tinta-line);
+          border-radius: 3px;
+          background-color: var(--tinta-side);
+          box-shadow: none;
+        }
+      }
+      .iw-armor-rarity-tag {
+        align-self: baseline;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        color: var(--tinta-accent);
+        background: none;
+        font: 400 var(--iw-row-note)/1.4 "Segoe UI",Arial,sans-serif;
+        &.iw-unassigned { color: var(--tinta-muted); }
+        &::before { content: ""; flex: none; width: 4px; height: 4px; margin: 0 6px 0 1px; background: currentColor; transform: rotate(45deg); }
+      }
+      &:has([data-action=equip].active) .item-image { border-color: var(--iw-color-accent-muted); }
+      .item-detail.empty::after, .item-weight i, .item-uses .max { color: var(--tinta-muted); }
+      .item-detail.empty::after { opacity: .55; }
+      .item-uses .separator { color: var(--tinta-accent); }
+      .item-detail input {
+        height: 27px;
+        color: var(--tinta-text);
+        font-size: var(--iw-row-body);
+        background: var(--tinta-side);
+        border: 1px solid transparent;
+        border-radius: 3px;
+        box-shadow: none;
+        &:is(:hover,:focus-visible) { border-color: var(--iw-color-accent-muted); }
+      }
+      .item-quantity input { width: 36px; }
+      .item-uses input { width: 30px; text-align: center; }
+      .item-formula .row { max-width: 100%; overflow-wrap: anywhere; }
+      .item-formula .formula { min-width: 0; }
+    }
+    /* Respect the native hidden-width and hidden-column states when the pane shrinks. */
+    /* A section without rechargeable items has no charge values to compare. */
+    &:not(:has(.item-uses:not(.empty))) [data-column-id="charges"] { display: none; }
+    [data-column-id] { flex-shrink: 0; }
+    [data-column-id="quantity"] { width: 80px; }
+    [data-column-id="price"] {
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      gap: 2px 4px;
+      padding: 0;
+      overflow-wrap: anywhere;
+      i.currency { flex: none; font-size: 16px; }
+    }
+    [data-column-id="controls"] {
+      width: 96px;
+      padding: 0;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1px;
+    }
+    :is(.item-controls,.effect-controls) > .item-control, .item-quantity > .adjustment-button {
+      position: static;
+      inset: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 22px;
+      height: 29px;
+      padding: 0;
+      color: var(--tinta-muted);
+      border: 0;
+      border-radius: 3px;
+      background: none;
+      font-size: 13px;
+      text-shadow: none;
+      box-shadow: none;
+      &.active { color: var(--tinta-accent); background: var(--iw-color-selected); }
+      &:not([aria-disabled="true"]):is(:hover,:focus-visible) {
+        color: var(--iw-color-accent-bright);
+        background: var(--iw-color-hover);
+        &[data-action=delete] { color: var(--iw-color-danger-light); }
+      }
+    }
+    .item-quantity > .adjustment-button { flex-basis: 20px; }
+    .item-description .item-summary {
+      padding: 9px 12px;
+      font: 400 var(--iw-row-body)/1.55 "Segoe UI",Arial,sans-serif;
+      background: var(--tinta-canvas);
+      border-left: 2px solid var(--iw-color-accent-muted);
+      .item-properties .tag { font-size: var(--iw-row-note); }
+    }
+    .activities .activity-row {
+      min-height: 38px;
+      border-color: var(--tinta-line);
+      &::before { color: var(--tinta-accent); }
+    }
+  }
+  :is(.iw-inventory-status,.iw-features-status,.iw-list-status) { padding: 12px; text-align: center; }
+  @container (max-width: 535px) {
+    .items-section.card {
+      --inventory-gutter: 7px;
+      [data-column-id="controls"] { width: 84px; }
+      .item-controls > .item-control { flex-basis: 20px; }
+    }
+  }
+}
+
+.application.dnd5e2.sheet.actor.character.iw-wuxia.jj2-ruptura .window-content .tab-body > .tab.iw-techniques-page[data-tab="spells"] {
+  container: iw-techniques / inline-size;
+  .iw-technique-summary {
+    padding: 10px 6px;
+    grid-template-columns: 1.15fr 1fr 1fr;
+    > div {
+      position: relative;
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: end;
+      gap: 2px;
+      border: 0;
+      text-wrap: balance;
+    }
+    > div + div::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 42px;
+      height: var(--tinta-divider-size, 1px);
+      transform: translate(-50%, -50%) rotate(90deg);
+      background: var(--tinta-accent);
+      mask: var(--tinta-stroke, none) center / 100% 100% no-repeat;
+      opacity: .32;
+    }
+    dd {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      margin: 0;
+      color: var(--tinta-text);
+      font-size: calc(var(--iw-row-heading) + 5px);
+      line-height: 1.4;
+      .jj2-icon { flex: none; width: 19px; height: 19px; color: var(--tinta-accent); }
+    }
+    dt { color: var(--tinta-muted); font-size: var(--iw-row-body); }
+  }
+
+  /* Group the optional classes into one table, keeping their native radio buttons. */
+  .top {
+    grid-template-columns: minmax(0,1fr);
+    gap: 0;
+    padding: 2px 12px;
+    --tinta-edge-size: 18px;
+    .spellcasting.card {
+      display: grid;
+      grid-template-columns: minmax(0,.95fr) minmax(0,1.2fr) minmax(0,1fr);
+      align-items: center;
+      gap: 4px 10px;
+      padding: 7px 0;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: none !important;
+      & + .spellcasting { border-top: 1px solid var(--tinta-line) !important; }
+      .header {
+        padding: 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
+        flex-wrap: nowrap;
+        justify-content: start;
+        min-width: 0;
+        gap: 7px;
+        h3 { padding: 0; font-size: var(--iw-row-body); }
+        .radio-button {
+          flex: none;
+          order: -1;
+          width: 18px;
+          height: 18px;
+          margin: 0;
+          border: 1px solid var(--iw-color-accent-muted);
+          background: var(--tinta-canvas);
+          box-shadow: none;
+          &[aria-pressed=true]::before { background: var(--tinta-accent); }
+        }
+      }
+      .info {
+        display: contents;
+        > div { flex-flow: row wrap; padding: 0; border: 0; min-width: 0; }
+        .prepared { justify-content: flex-end; }
+        .label { text-align: center; }
+        .value { color: var(--iw-color-accent-bright); white-space: nowrap; }
+        .value :is(.separator,.max) { color: var(--tinta-muted); }
+      }
+    }
+    &:not(:has(.prepared)) .spellcasting.card {
+      grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+      .info .ability { justify-content: flex-end; }
+    }
+  }
+  .items-section.card {
+    .items-header {
+      position: relative;
+      align-items: center;
+      h3.item-name { padding: 0 4px; }
+      .jj-collapse-icon, > .config-button { position: absolute; inset: auto 4px auto auto; color: var(--tinta-muted); }
+      > .config-button { right: 24px; width: 24px; height: 24px; }
+      &:hover :is(h3,.jj-collapse-icon), > .config-button:hover { color: var(--tinta-accent); }
+    }
+    &:not(:has(.item:not([hidden]))) .items-header {
+      padding-right: 50px;
+      .item-header { display: none; }
+    }
+    &.jj-collapsed .items-header, &:not(:has(.item)) .items-header { border: 0; }
+    /* Match the widths used by the character spellbook's ResizeObserver. */
+    [data-column-id=time] { width: 50px; }
+    [data-column-id=range] { width: 62px; }
+    [data-column-id=roll] { width: 46px; }
+    .item-row {
+      .item-detail, .condensed { font: 400 var(--iw-row-body)/1.35 "Segoe UI",Arial,sans-serif; }
+      .item-detail:not(.item-controls) { overflow-wrap: anywhere; padding-inline: 2px; }
+      .item-name { gap: 7px; padding: 5px 2px 5px 4px; }
+      .item-name .tags { flex-wrap: wrap; max-width: 36px; }
+      .item-name .tags:not(:has(> *)) { display: none; }
+      .item-time .condensed, .item-roll .value { color: var(--iw-color-accent-bright); font-weight: 600; }
+      .item-roll .value { font-size: var(--iw-row-heading); }
+      .item-roll .ability, .item-range .unit { color: var(--tinta-muted); font-size: var(--iw-row-note); }
+      .item-roll .sign { color: inherit; }
+      .item-school { --icon-fill: var(--tinta-accent); }
+      .item-uses .max { width: auto; }
+      .item-uses input { padding: 0; }
+    }
+  }
+  /* Leave the space freed by unavailable actions to the technique names. */
+  .items-list:not(:has(.item-controls > :nth-child(4))) [data-column-id=controls] { width: 72px; }
+  .items-list:not(:has(.item-controls > :nth-child(3))) [data-column-id=controls] { width: 50px; }
+  .iw-list-status { text-wrap: balance; }
+  @container iw-techniques (max-width: 515px) {
+    .iw-technique-summary {
+      dd { font-size: calc(var(--iw-row-heading) + 2px); }
+      dd .jj2-icon { display: none; }
+      dt { font-size: var(--iw-row-note); }
+    }
+    .top .spellcasting.card {
+      .info > div { gap: 4px; }
+      .info .value.max-preparations { min-width: 0; }
+    }
+  }
+}
+
+/* Efeitos. Durations stay with their names and controls have their own space. */
+.application.dnd5e2.sheet.actor.character.iw-wuxia.jj2-ruptura .window-content .tab-body > .tab.jj2-effects-page[data-tab="effects"] {
+  --tinta-edge-size: 20px;
+  .jj2-effects-heading {
+    &::before { display: block; }
+    output {
+      order: 2;
+      gap: 5px;
+      padding: 0 3px;
+      background: none;
+      border: 0;
+      color: var(--tinta-accent);
+      font-size: calc(var(--iw-row-heading) + 4px);
+    }
+  }
+  .effects-element, .effects-list { gap: 10px; }
+  .effects-element > item-list-controls { box-shadow: 0 4px var(--tinta-canvas); }
+  .iw-list-status { text-wrap: balance; }
+  .items-header, .jj-cond-header {
+    background: none !important;
+    border-bottom-color: var(--tinta-line) !important;
+    box-shadow: none;
+    :is(h3,strong) { font-size: var(--iw-row-heading) !important; }
+  }
+  .items-section.card {
+    .items-header {
+      h3.item-name { padding: 0 4px; }
+      .item-header { color: var(--tinta-muted) !important; font-family: "Segoe UI",sans-serif !important; }
+    }
+    .item-list > .item { background: transparent; }
+    .item-row {
+      padding: 0;
+      .effect-name {
+        display: grid;
+        grid-template-columns: auto minmax(0,1fr);
+        align-content: center;
+        gap: 1px 9px;
+        padding: 5px 4px;
+        .item-image { grid-area: 1 / 1 / span 2; }
+        .name { grid-area: 1 / 2; }
+        .name:last-child { grid-row: 1 / span 2; }
+        .duration {
+          grid-area: 2 / 2;
+          justify-self: start;
+          flex-wrap: wrap;
+          gap: 1px 5px;
+          min-width: 0;
+          max-width: 100%;
+          margin: 0;
+          padding: 0;
+          border: 0;
+          background: none;
+          color: var(--tinta-muted);
+          white-space: normal;
+          line-height: 1.35;
+          i { color: var(--tinta-accent); font-size: 10px; }
+          .separator { color: var(--iw-color-accent-muted); }
+          .least-significant { color: inherit; }
+        }
+      }
+    }
+    .effect-detail {
+      flex: 0 0 130px;
+      padding-inline: 4px;
+      .effect-source { white-space: normal; overflow-wrap: anywhere; text-align: center; }
+      .effect-source a { color: var(--iw-color-accent-bright); }
+      .jj2-effect-value svg { width: 17px; height: 17px; }
+    }
+    .effect-controls {
+      flex: 0 0 104px;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 0;
+      gap: 2px;
+      > .effect-control {
+        flex-basis: 24px;
+        width: 24px;
+        height: 30px;
+        svg { width: 17px; height: 17px; }
+      }
+    }
+    &:is([data-effect-type=inactive],[data-effect-type=inactiveEnchantment],[data-effect-type=suppressed]) {
+      .effect-name .title { color: var(--tinta-muted); }
+      .effect-name img { filter: grayscale(.75); }
+    }
+    .collapsible:not(.collapsed) > .item-description > .wrapper {
+      padding: 0;
+      background: var(--tinta-canvas);
+      border-color: var(--tinta-line);
+    }
+    .riders .activity-row { padding-left: 19px; }
+    .changes .change-row {
+      min-height: 34px;
+      padding-left: 30px;
+      border-color: var(--tinta-line);
+      &::before { color: var(--tinta-accent); left: 10px; }
+      .item-name { padding-block: 4px; }
+      .item-name .title { font-size: var(--iw-row-note); font-weight: 500; }
+      .effect-controls { justify-content: center; }
+      .application-status { color: var(--tinta-accent); }
+    }
+  }
+  @container iw-effects (max-width: 600px) {
+    .items-section.card .item-row {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) 104px;
+      align-content: center;
+      padding-block: 4px;
+      .effect-name { padding-block: 0; }
+      .effect-controls { grid-area: 1 / 2 / span 2; justify-self: end; }
+      .effect-detail {
+        grid-area: 2 / 1;
+        justify-content: flex-start;
+        padding: 0 6px 0 45px;
+        .effect-source { text-align: left; }
+        &.empty { display: none; }
+      }
+      &.change-row {
+        grid-template-columns: minmax(0,1fr) auto 32px;
+        .effect-detail { grid-area: 1 / 2; width: auto; min-width: 0; padding: 0; }
+        .effect-controls { grid-area: 1 / 3; width: auto; justify-self: center; }
+      }
+    }
+  }
+
+  .jj-conditions-section {
+    padding: 0 12px 8px;
+    background-image: none !important;
+    .jj-cond-header {
+      padding: 7px 0;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      .iw-condition-count {
+        font: 400 var(--iw-row-note)/1.4 "Segoe UI",sans-serif !important;
+        color: var(--tinta-muted) !important;
+        text-transform: none !important;
+        letter-spacing: 0 !important;
+      }
+      .iw-condition-search {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: clamp(138px, 30%, 220px);
+        margin-left: auto;
+        padding: 0 8px;
+        border: 1px solid var(--iw-color-line);
+        border-radius: 3px;
+        background: var(--tinta-canvas);
+        &:focus-within { border-color: var(--tinta-accent); }
+        i { font-family: var(--font-awesome) !important; font-weight: 900 !important; color: var(--tinta-muted) !important; }
+        input {
+          min-width: 0;
+          width: 100%;
+          height: 29px;
+          padding: 0;
+          border: 0;
+          background: none;
+          box-shadow: none;
+          outline: none;
+          color: var(--tinta-text) !important;
+          font: 400 var(--iw-row-body)/1.4 "Segoe UI",sans-serif !important;
+          text-transform: none !important;
+          letter-spacing: 0 !important;
+        }
+      }
+      .jj-cond-custom-btn {
+        border-radius: 3px;
+        background: var(--tinta-canvas);
+        font-size: var(--iw-row-body) !important;
+        &:enabled:is(:hover,:focus-visible) { background: var(--iw-color-hover); }
+      }
+    }
+    .iw-conditions-empty { padding: 10px 0; color: var(--tinta-muted); text-align: center; }
+    .jj-cond-grupo {
+      border: 0;
+      padding: 8px 0 2px;
+      .jj-cond-grupo-titulo {
+        margin: 0 0 4px;
+        letter-spacing: 0;
+        color: var(--tinta-accent);
+        &::after {
+          height: var(--tinta-divider-size, 1px);
+          background: var(--tinta-accent);
+          mask: var(--tinta-stroke, none) center / 100% 100% no-repeat;
+          opacity: .3;
+        }
+      }
+      .jj-cond-grid {
+        font-size: var(--iw-row-body);
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.85em),1fr));
+        gap: 4px;
+      }
+      .jj-cond-item {
+        min-height: 34px;
+        padding: 5px 7px;
+        gap: 7px;
+        border: 1px solid transparent;
+        border-radius: 3px;
+        background: var(--tinta-canvas);
+        box-shadow: none;
+        > svg { color: var(--tinta-muted); }
+        > span:first-of-type { font-size: var(--iw-row-body); font-weight: 400; }
+        &:enabled:is(:hover,:focus-visible) { background: var(--iw-color-hover); border-color: var(--iw-color-line-strong); }
+        &.active {
+          background: var(--iw-color-selected);
+          border-color: var(--iw-color-accent-muted);
+          > svg, .jj2-condition-state { color: var(--iw-color-accent-bright); }
+          > span:first-of-type { font-weight: 600; }
+        }
+        .jj-cond-nivel { min-width: 0; padding: 0; border: 0; font-size: var(--iw-row-note); }
+        .jj-cond-nivel + .jj2-condition-state { margin-left: 0; }
+      }
+    }
+    .jj-cond-grupo[hidden], .jj-cond-grupo .jj-cond-item[hidden] { display: none; }
+  }
+  @container iw-effects (max-width: 470px) {
+    .jj-conditions-section .jj-cond-header .iw-condition-search { order: 1; width: 100%; }
+  }
+}
+
+.application.dnd5e2.sheet.actor.character.iw-wuxia.jj2-ruptura .window-content .tab-body > .tab.iw-inventory-page[data-tab="inventory"] {
+  /* Keep unfiltered, empty categories available for drops. */
+  .inventory-element:not(:has(.filter-control[data-action=clear].active))
+    .items-section:not([hidden],[data-iw-fallback],:has(.item:not([hidden]))) {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    padding-block: 3px;
+    .items-header { border: none; }
+    .item-header { display: none; }
+    .item-list { grid-column: 1 / -1; grid-row: 2; }
+    .iw-inventory-empty { grid-area: 1 / 2; align-self: center; padding: 4px; }
+  }
+  .top.iw-inventory-overview:has(.container:nth-child(5)) {
+    grid-template-columns: minmax(0,1fr);
+    gap: 9px;
+    .iw-container-panel { padding-top: 8px; border: 0; border-top: 1px solid var(--tinta-line); }
+  }
+  @container iw-inventory (min-width: 536px) {
+    .iw-inventory-overview:has(.container:nth-child(5)) .encumbrance {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) minmax(0,1.15fr);
+      align-items: center;
+      gap: 14px;
+      .info { margin: 0; }
+    }
+  }
+  @container iw-inventory (max-width: 535px) {
+    .top.iw-inventory-overview { grid-template-columns: minmax(0,1fr); gap: 9px; }
+    .iw-container-panel { padding-top: 8px; border: 0; border-top: 1px solid var(--tinta-line); }
+    .iw-container-panel .iw-container-empty { max-width: none; }
+    .iw-carry-panel .encumbrance .info > div { display: flex; flex-flow: row wrap; align-items: baseline; justify-content: center; gap: 1px 5px; }
+    .currency.iw-wallet .iw-wallet-heading {
+      display: flex;
+      h3 { flex: none; }
+      .iw-currency-rate { margin-inline-start: auto; }
+    }
+    .currency.iw-wallet {
+      .iw-currency-fields { gap: 5px; }
+      .iw-currency-label { gap: 3px; }
+      .iw-currency-field { padding-inline: 5px; gap: 3px; }
+      .iw-currency-field input { font-size: var(--iw-row-heading); }
+    }
+  }
 }

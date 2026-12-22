@@ -24,7 +24,7 @@ export const ELEMENT_ABILITIES = {
       dominado: `<p>Seu bônus de Pontos de Vida Base adicionais igual a 2.</p>`,
       perfeicao: `<p>Seu Bônus de Pontos de Vida Base adicionais igual a 3.</p>` },
     { id: "coracaoMadeira", name: "Coração de Madeira", level10: true,
-      desc: `<p>Uma habilidade de nível único que só pode ser alcançada ao atingir o 10º nível do conceito da madeira. Para pegar a habilidade única de 10º nível, você deve ter pelo menos a forma dominada de todas as habilidades da Madeira.</p><p><strong>Característica:</strong> Você pode sacrificar 100 Pontos de Qi máximo e 1 Ponto de Constituição para criar um núcleo de madeira. Quando você morrer, você tem seu corpo recriado após 30 dias, com PV e Qi total completos. Você demora 1/100 do seu tempo de vida para recriar um coração de madeira e recuperar seu Qi máximo. O narrador confere esse prazo manualmente. Você recupera a Constituição após 10 anos do sacrifício.</p>` },
+      desc: `<p>Uma habilidade de nível único que só pode ser alcançada ao atingir o 10º nível do conceito da madeira. Para pegar a habilidade única de 10º nível, você deve ter pelo menos a forma dominada de todas as habilidades da Madeira.</p><p><strong>Característica:</strong> Você pode sacrificar 100 Pontos de Qi máximo e 1 Ponto de Constituição para criar um núcleo de madeira. Quando você morrer, você tem seu corpo recriado após 30 dias, com PV e Qi total completos. Você demora 1/100 do seu tempo de vida para recriar um coração de madeira e recuperar seu Qi máximo. Você recupera a Constituição após 10 anos do sacrifício.</p>` },
   ],
 
   fogo: [

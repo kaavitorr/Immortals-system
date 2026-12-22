@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades Especiais. <strong>Caminho:</strong> Cultivo da Alma.</p><h2>Relação Simbiótica</h2><p><strong>Requisito:</strong> 7º Revolução</p><p>Você se torna capaz de entrar no corpo de uma criatura voluntária ou muito mais fraca que você (2 ranks abaixo ou mais) e dividir o corpo dela. Você não tem nenhum controle sobre o corpo, mas consegue manter sua alma por tempo indefinido dessa forma até que consiga um novo corpo.</p><p><strong>Resolução:</strong> O narrador confirma a permissão ou diferença de reinos e acompanha a alma hospedada; a atividade não transfere controle de ator.</p>"
+      "value": "<h2>Relação Simbiótica</h2><p><strong>Requisito:</strong> 7º Revolução</p><p>Você se torna capaz de entrar no corpo de uma criatura voluntária ou muito mais fraca que você (2 ranks abaixo ou mais) e dividir o corpo dela. Você não tem nenhum controle sobre o corpo, mas consegue manter sua alma por tempo indefinido dessa forma até que consiga um novo corpo.</p>"
     },
     "activities": {
       "c6e406ee5cadfad8": {
@@ -33,7 +33,7 @@
           "targets": []
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Habilidades Especiais. <strong>Caminho:</strong> Cultivo da Alma.</p><h2>Relação Simbiótica</h2><p><strong>Requisito:</strong> 7º Revolução</p><p>Você se torna capaz de entrar no corpo de uma criatura voluntária ou muito mais fraca que você (2 ranks abaixo ou mais) e dividir o corpo dela. Você não tem nenhum controle sobre o corpo, mas consegue manter sua alma por tempo indefinido dessa forma até que consiga um novo corpo.</p><p><strong>Resolução:</strong> O narrador confirma a permissão ou diferença de reinos e acompanha a alma hospedada; a atividade não transfere controle de ator.</p>",
+          "value": "<h2>Relação Simbiótica</h2><p><strong>Requisito:</strong> 7º Revolução</p><p>Você se torna capaz de entrar no corpo de uma criatura voluntária ou muito mais fraca que você (2 ranks abaixo ou mais) e dividir o corpo dela. Você não tem nenhum controle sobre o corpo, mas consegue manter sua alma por tempo indefinido dessa forma até que consiga um novo corpo.</p>",
           "chatFlavor": "Relação Simbiótica — Relação Simbiótica"
         },
         "duration": {

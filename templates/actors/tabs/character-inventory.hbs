@@ -17,7 +17,7 @@
     </section>
     <section class="iw-container-panel" aria-label="Recipientes">
       <h3>{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="inventory" }}Recipientes</h3>
-      {{> "systems/Immortals-system/templates/inventory/containers.hbs" }}
+      {{> "systems/Immortals-system/templates/inventory/containers.hbs" iwNamedContainers=true }}
       {{#unless containers.length}}<p class="iw-container-empty">Nenhum recipiente.{{#if (and owner (not locked))}} Adicione uma bolsa para organizar os itens.{{/if}}</p>{{/unless}}
     </section>
   </div>

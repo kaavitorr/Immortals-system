@@ -1,0 +1,62 @@
+{
+  "_id": "3c97409f0548e653",
+  "name": "Dívida de Jogo",
+  "img": "icons/sundries/gaming/gaming-set-chips.webp",
+  "type": "feat",
+  "folder": "4d12f45ab4daa824",
+  "system": {
+    "identifier": "desvantagem-divida-de-jogo",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você deve uma quantia absurda de dinheiro a uma ou mais figuras extremamente poderosas e influentes. Trata-se de uma dívida tão elevada que talvez nunca consiga quitá-la. Além disso, qualquer tentativa de enganar ou despistar seus credores apenas aumenta a determinação deles em capturá-lo.</p><p>Uma vez por semana, em um dia predefinido pelo Narrador, um emissário aparecerá para cobrar 30d20 mil Iene (¥). Caso o pagamento não seja realizado, no início do dia seguinte você deverá fazer uma Salvaguarda de Fortitude com CD igual ao seu nível + o número de semanas em atraso.</p><p>Se falhar nessa salvaguarda, independentemente de onde esteja, você nunca estará verdadeiramente seguro: o personagem é considerado perdido, podendo morrer por envenenamento, sabotagem ou sequestro, a critério do Narrador.</p>"
+    },
+    "activities": {
+      "a5e71da9437c225d": {
+        "name": "Cobrança semanal",
+        "type": "utility",
+        "roll": {
+          "formula": "30d20 * 1000",
+          "name": "Cobrança semanal",
+          "prompt": false,
+          "visible": true
+        },
+        "_id": "a5e71da9437c225d",
+        "img": "icons/sundries/gaming/gaming-set-chips.webp",
+        "activation": {
+          "type": "",
+          "value": 0
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {
+            "units": "m"
+          },
+          "prompt": false
+        },
+        "description": {
+          "value": "<p>Você deve uma quantia absurda de dinheiro a uma ou mais figuras extremamente poderosas e influentes. Trata-se de uma dívida tão elevada que talvez nunca consiga quitá-la. Além disso, qualquer tentativa de enganar ou despistar seus credores apenas aumenta a determinação deles em capturá-lo.</p><p>Uma vez por semana, em um dia predefinido pelo Narrador, um emissário aparecerá para cobrar 30d20 mil Iene (¥). Caso o pagamento não seja realizado, no início do dia seguinte você deverá fazer uma Salvaguarda de Fortitude com CD igual ao seu nível + o número de semanas em atraso.</p><p>Se falhar nessa salvaguarda, independentemente de onde esteja, você nunca estará verdadeiramente seguro: o personagem é considerado perdido, podendo morrer por envenenamento, sabotagem ou sequestro, a critério do Narrador.</p>",
+          "chatFlavor": "Dívida de Jogo — Cobrança semanal"
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 3
+    }
+  },
+  "_key": "!items!3c97409f0548e653"
+}

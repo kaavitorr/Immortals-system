@@ -1,0 +1,70 @@
+{
+  "_id": "deaa1eafc9529e47",
+  "name": "Consumidor Compulsivo",
+  "img": "icons/commodities/currency/coins-plain-pouch-gold.webp",
+  "type": "feat",
+  "folder": "4712eae82f754baa",
+  "system": {
+    "identifier": "desvantagem-consumidor-compulsivo",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você é impulsivo quando se trata de compras e gasta dinheiro de maneira descontrolada em itens que, muitas vezes, são inúteis ou prejudiciais.</p><p>Sempre que falarem em compras, você é o primeiro a se voluntariar a acompanhar a pessoa e ao entrar em uma loja ou mercado, você deve fazer uma Salvaguarda de Fortitude CD 18 para evitar gastar 50% do dinheiro total que você possuir.</p><p>Se a loja não tiver produtos o suficiente para fazê-lo gastar 50%, você compra a loja.</p>"
+    },
+    "activities": {
+      "6f5a0a9da32b009f": {
+        "name": "Fortitude",
+        "type": "save",
+        "save": {
+          "ability": [
+            "str"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "18"
+          },
+          "visible": true
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": []
+        },
+        "_id": "6f5a0a9da32b009f",
+        "img": "icons/commodities/currency/coins-plain-pouch-gold.webp",
+        "activation": {
+          "type": "",
+          "value": 0
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {
+            "units": "m"
+          },
+          "prompt": false
+        },
+        "description": {
+          "value": "<p>Você é impulsivo quando se trata de compras e gasta dinheiro de maneira descontrolada em itens que, muitas vezes, são inúteis ou prejudiciais.</p><p>Sempre que falarem em compras, você é o primeiro a se voluntariar a acompanhar a pessoa e ao entrar em uma loja ou mercado, você deve fazer uma Salvaguarda de Fortitude CD 18 para evitar gastar 50% do dinheiro total que você possuir.</p><p>Se a loja não tiver produtos o suficiente para fazê-lo gastar 50%, você compra a loja.</p>",
+          "chatFlavor": "Consumidor Compulsivo — Fortitude"
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 5
+    }
+  },
+  "_key": "!items!deaa1eafc9529e47"
+}

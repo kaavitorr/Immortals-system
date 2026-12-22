@@ -10,7 +10,7 @@
       "value": "humanoid"
     },
     "description": {
-      "value": "<p>Espécie de Immortals Legacy. 4 Pontos de Vida adicionais; caminhada 10 m e nado 5 m.</p><p>Características e escolhas são concedidas pela Progressão. Apenas uma espécie e uma variante/ancestralidade por personagem.</p>"
+      "value": "<p>Espécie de Immortals Legacy. 4 Pontos de Vida adicionais; caminhada 10 m e nado 5 m.</p><p>Apenas uma espécie e uma variante/ancestralidade por personagem.</p>"
     },
     "movement": {
       "units": "m",

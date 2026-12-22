@@ -6,6 +6,20 @@ const native=id=>call(activities,'qiTalentNativeData',id);
 const byKey=(data,key)=>{const activity=Object.values(data.activities).find(a=>a.flags[scope].qiTalentActivity.key===key);assert(activity,'missing '+key);return activity;};
 const qiCost=a=>a.consumption.targets.filter(t=>t.type==='attribute'&&t.target==='energy.generated');
 
+test('talent and activity descriptions only present rules while retaining the original automation metadata',()=>{
+ const feats=content.qiTalentCompendiumDocuments().filter(d=>d.type==='feat');
+ for(const feat of feats){
+  const metadata=feat.flags[scope].talentoQi;
+  assert.ok(metadata.categoria&&metadata.caminho);
+  assert.doesNotMatch(feat.system.description.value,/Categoria:|Caminho:|Resolução:|Pendente:|Custo pendente — uso bloqueado/i);
+  for(const a of Object.values(feat.system.activities))assert.equal(a.description.value,feat.system.description.value);
+ }
+ const pressure=content.qiTalentDocument('pressao-espiritual');
+ assert.ok(pressure.flags[scope].qiTalentAutomation.pending.length);
+ assert.ok(byKey(pressure.system,'pressure').flags[scope].qiTalentActivity.pendingCost);
+ assert.match(content.qiTalentDocument('lanca-destruidora').system.description.value,/Requisito:.*Temperando a Medula/);
+});
+
 test('the public native catalog contains four categories and 67 distinct usable or passive talent feats',()=>{
  const docs=call(content,'qiTalentCompendiumDocuments');assert.equal(docs.length,72);const folders=docs.filter(d=>d.type==='Item'),feats=docs.filter(d=>d.type==='feat');assert.equal(folders.length,5);assert.equal(feats.length,67);assert.equal(new Set(docs.map(d=>d._id)).size,72);
  const root=folders.find(f=>f.folder===null);assert.equal(root.name,'Talentos de Qi');assert.equal(folders.filter(f=>f.folder===root._id).length,4);

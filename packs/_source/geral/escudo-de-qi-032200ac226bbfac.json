@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Controle de Qi.</p><h2>Escudo de Qi</h2><p>Você aprendeu a liberar uma grande quantidade de Qi para se proteger de danos externos. Ao ativar essa característica e no início de cada um de seus turnos, você consome 1 Ponto de Ação [1 ação] e 2 PQ para aumentar sua Classe de Resistência em +2 de CR e +1 para cada Ponto de Ação e 1 PQ adicional que você escolher consumir.</p><p><strong>Resolução:</strong> Cada reforço acrescenta +1 CR e exige novamente 1 ação e 1 Qi em cada manutenção. Registre o bônus total e pague sua manutenção a cada turno.</p>"
+      "value": "<h2>Escudo de Qi</h2><p>Você aprendeu a liberar uma grande quantidade de Qi para se proteger de danos externos. Ao ativar essa característica e no início de cada um de seus turnos, você consome 1 Ponto de Ação [1 ação] e 2 PQ para aumentar sua Classe de Resistência em +2 de CR e +1 para cada Ponto de Ação e 1 PQ adicional que você escolher consumir.</p>"
     },
     "activities": {
       "421af3fc92deeb76": {
@@ -43,7 +43,7 @@
           ]
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Controle de Qi.</p><h2>Escudo de Qi</h2><p>Você aprendeu a liberar uma grande quantidade de Qi para se proteger de danos externos. Ao ativar essa característica e no início de cada um de seus turnos, você consome 1 Ponto de Ação [1 ação] e 2 PQ para aumentar sua Classe de Resistência em +2 de CR e +1 para cada Ponto de Ação e 1 PQ adicional que você escolher consumir.</p><p><strong>Resolução:</strong> Cada reforço acrescenta +1 CR e exige novamente 1 ação e 1 Qi em cada manutenção. Registre o bônus total e pague sua manutenção a cada turno.</p>",
+          "value": "<h2>Escudo de Qi</h2><p>Você aprendeu a liberar uma grande quantidade de Qi para se proteger de danos externos. Ao ativar essa característica e no início de cada um de seus turnos, você consome 1 Ponto de Ação [1 ação] e 2 PQ para aumentar sua Classe de Resistência em +2 de CR e +1 para cada Ponto de Ação e 1 PQ adicional que você escolher consumir.</p>",
           "chatFlavor": "Escudo de Qi — Escudo de Qi (+2 CR)"
         },
         "duration": {
@@ -134,7 +134,7 @@
           ]
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Controle de Qi.</p><h2>Escudo de Qi</h2><p>Você aprendeu a liberar uma grande quantidade de Qi para se proteger de danos externos. Ao ativar essa característica e no início de cada um de seus turnos, você consome 1 Ponto de Ação [1 ação] e 2 PQ para aumentar sua Classe de Resistência em +2 de CR e +1 para cada Ponto de Ação e 1 PQ adicional que você escolher consumir.</p><p><strong>Resolução:</strong> Cada reforço acrescenta +1 CR e exige novamente 1 ação e 1 Qi em cada manutenção. Registre o bônus total e pague sua manutenção a cada turno.</p>",
+          "value": "<h2>Escudo de Qi</h2><p>Você aprendeu a liberar uma grande quantidade de Qi para se proteger de danos externos. Ao ativar essa característica e no início de cada um de seus turnos, você consome 1 Ponto de Ação [1 ação] e 2 PQ para aumentar sua Classe de Resistência em +2 de CR e +1 para cada Ponto de Ação e 1 PQ adicional que você escolher consumir.</p>",
           "chatFlavor": "Escudo de Qi — Reforçar Escudo de Qi (+1 CR)"
         },
         "duration": {

@@ -10,8 +10,7 @@ system:
   description:
     value: >-
       <p>Ataque natural corpo a corpo. Dano Trovejante conforme a Escala de Dano do nível de cultivo, somado ao valor
-      inteiro do atributo usado no ataque.</p><p><strong>Custo:</strong> 2 Pontos de Ação. Não consome Qi Refinado;
-      gastos opcionais de energia são configurados no uso.</p>
+      inteiro do atributo usado no ataque.</p><p><strong>Custo:</strong> 2 Pontos de Ação. Não consome Qi Refinado.</p>
     chat: ''
   quantity: 1
   weight:

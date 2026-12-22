@@ -15,7 +15,7 @@
     "quantity": 1,
     "equipped": false,
     "description": {
-      "value": "<p>Um núcleo físico de besta: uma esfera de cristal perfeitamente redonda, da cor do elemento Madeira.</p><p>O núcleo é um material consumível, distinto da Essência de Besta que contém a alma da criatura. Consulte o elemento e o reino nos detalhes deste item para verificar os requisitos de treinamentos e receitas.</p><p>Use Consumir núcleo somente quando uma regra exigir seu consumo. Cada uso remove uma unidade; possuir o núcleo não concede afinidade, transformação ou PEQ automaticamente.</p>",
+      "value": "<p>Um núcleo físico de besta: uma esfera de cristal perfeitamente redonda, da cor do elemento Madeira.</p><p>O núcleo é um material consumível, distinto da Essência de Besta que contém a alma da criatura.</p>",
       "chat": ""
     },
     "uses": {
@@ -55,7 +55,7 @@
           ]
         },
         "description": {
-          "value": "<p>Um núcleo físico de besta: uma esfera de cristal perfeitamente redonda, da cor do elemento Madeira.</p><p>O núcleo é um material consumível, distinto da Essência de Besta que contém a alma da criatura. Consulte o elemento e o reino nos detalhes deste item para verificar os requisitos de treinamentos e receitas.</p><p>Use Consumir núcleo somente quando uma regra exigir seu consumo. Cada uso remove uma unidade; possuir o núcleo não concede afinidade, transformação ou PEQ automaticamente.</p>",
+          "value": "<p>Um núcleo físico de besta: uma esfera de cristal perfeitamente redonda, da cor do elemento Madeira.</p><p>O núcleo é um material consumível, distinto da Essência de Besta que contém a alma da criatura.</p>",
           "chatFlavor": "Núcleo de Besta — Madeira"
         },
         "effects": [],

@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Cultivo Demoníaco.</p><h2>Qi Demoníaco</h2><p><strong>Requisito:</strong> Corrupção</p><p>Seu Qi é muito mais poderoso que o normal devido as suas artes demoníacas. No fim de cada um de seus turnos, você recebe 1 Ponto de Ação [1 ação] que deve ser usado especificamente para habilidades e técnicas com a palavra-chave “Reação”.</p>"
+      "value": "<h2>Qi Demoníaco</h2><p><strong>Requisito:</strong> Corrupção</p><p>Seu Qi é muito mais poderoso que o normal devido as suas artes demoníacas. No fim de cada um de seus turnos, você recebe 1 Ponto de Ação [1 ação] que deve ser usado especificamente para habilidades e técnicas com a palavra-chave “Reação”.</p>"
     },
     "activities": {}
   },

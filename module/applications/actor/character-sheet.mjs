@@ -340,8 +340,10 @@ export default class CharacterActorSheet extends PreserveSheetScrollMixin(Feitic
     context.spellbook = this._prepareSpellbook(context);
     if ( Ruleset.isV2() && !this.actor.limited ) {
       context.rootId = this.id;
+      const nivel = Ruleset.nivel(this.actor);
+      context.wuxia.level = nivel;
       context.jj2 = buildLegacy2Context(this.actor, CONFIG.DND5E, Ruleset);
-      context.jj2.seisOlhos = contextoSeisOlhos(this.actor, { nivel: Ruleset.nivel(this.actor) });
+      context.jj2.seisOlhos = contextoSeisOlhos(this.actor, { nivel });
       context.fulgorZona = this.actor.getFlag("Immortals-system", "fulgorZona") ?? false;
     }
     return context;
@@ -391,6 +393,17 @@ export default class CharacterActorSheet extends PreserveSheetScrollMixin(Feitic
       }
     }
     return parts;
+  }
+
+  /** Keep the open sections when editing a value rerenders the details tab. */
+  _syncPartState(partId, newElement, priorElement, state) {
+    if ( (partId === "details") && priorElement ) {
+      for ( const section of priorElement.querySelectorAll("details[data-iw-summary][open]") ) {
+        const next = newElement.querySelector(`details[data-iw-summary="${section.dataset.iwSummary}"]`);
+        if ( next ) next.open = true;
+      }
+    }
+    return super._syncPartState(partId, newElement, priorElement, state);
   }
 
   /** Keep the native tab actions and IDs, using the approved 2.0 navigation. */
@@ -819,6 +832,7 @@ context.skills = skillsSorted;
         context.jj2EffectsCount += category.effects.length;
         category.columns = category.columns.map(column => ["controls", "detail"].includes(column.id) ? {
           ...column, width: column.id === "controls" ? 104 : 130,
+          label: column.id === "detail" ? column.label ?? "Origem" : column.label,
           template: `systems/Immortals-system/templates/effects/columns/${column.id}-2.hbs`
         } : column);
       }
@@ -872,7 +886,11 @@ context.skills = skillsSorted;
 
     // List
     const Inventory = customElements.get(this.options.elements.inventory);
-    const columns = Inventory.mapColumns([{ id: "uses", order: 200 }, "recovery", "controls"]);
+    const columns = Inventory.mapColumns([
+      { id: "uses", order: 200 },
+      v2 ? { id: "recovery", width: 96 } : "recovery",
+      v2 ? { id: "controls", width: 96 } : "controls"
+    ]);
     const sections = [
       { columns, id: "active", label: "DND5E.FeatureActive", order: 100, groups: { activation: "active" }, items: [] },
       { columns, id: "passive", label: "DND5E.FeaturePassive", order: 200, groups: { activation: "passive" } },
@@ -891,9 +909,12 @@ context.skills = skillsSorted;
         columns, id: "background", label: "DND5E.FeaturesBackground", order: 2000, groups: { origin: "background" }
       } : null,
       { columns, id: "other", label: "DND5E.FeaturesOther",      order: 3000, groups: { origin: "other" } },
-      { columns, id: "jj-origin",  label: "Antecedente",     order: 4000, groups: { origin: "jj-origin"  }, items: [] },
-      { columns, id: "jj-combat",  label: "Cultivo",   order: 5000, groups: { origin: "jj-combat"  }, items: [] },
-      { columns, id: "jj-talents", label: "Habilidades de Qi",   order: 6000, groups: { origin: "jj-talents" }, items: [] },
+      // Keep drop targets available in the unfiltered origin view, including after clearing a search.
+      ...[["jj-origin", "Antecedente"], ["jj-combat", "Cultivo"], ["jj-talents", "Habilidades de Qi"]]
+        .map(([id, label], i) => ({
+          columns, id, label, order: 4000 + i * 1000, groups: { origin: id }, items: [],
+          ...(v2 ? { dataset: { "keep-empty": "true" } } : {})
+        })),
       { columns, id: "jj-flaws", label: "Defeitos", order: 9000,
         groups: { origin: "jj-flaws" }, items: [],
         ...(v2 ? {dataset: {"jj2-customization": "jj-flaws", "keep-empty": "true"},
@@ -1098,6 +1119,18 @@ context.dominioExpandido = this.actor.getFlag("Immortals-system", "dominioExpand
   async _prepareSpellsContext(context, options) {
     context = await super._prepareSpellsContext(context, options);
 
+    if ( context.jj2 ) {
+      // Keep activation, roll and remaining uses next to the name when the pane narrows.
+      const layout = {
+        time: { width: 50, priority: 950 }, roll: { width: 46, priority: 900 },
+        uses: { priority: 850 }, range: { width: 62 }, controls: { width: 96 }
+      };
+      for ( const section of context.sections ) {
+        section.dataset.columnMinWidth = "180";
+        section.columns = section.columns.map(column => ({ ...column, ...layout[column.id] }));
+      }
+    }
+
     // Spellcasting
     context.spellcasting = [];
     const spellcastingClasses = Object.values(this.actor.spellcastingClasses)
@@ -1108,6 +1141,7 @@ context.dominioExpandido = this.actor.getFlag("Immortals-system", "dominioExpand
       const mod = ability?.mod ?? 0;
       const name = item.system.spellcasting.progression === sc.progression ? item.name : item.subclass?.name;
       context.spellcasting.push({
+        className: name,
         label: _loc("DND5E.SpellcastingClass", { class: name }),
         ability: { mod, ability: sc.ability },
         attack: sc.attack,
@@ -1461,7 +1495,7 @@ async _onRender(context, options) {
   const rupture = Ruleset.isV2() && !this.actor.limited;
   this.element.classList.toggle("jj2-ruptura", rupture);
   if ( rupture ) {
-    mountLegacy2Layout(this.element);
+    mountLegacy2Layout(this.element, this.actor);
     this._toggleSidebar(this.element.classList.contains("sidebar-collapsed"));
   }
 

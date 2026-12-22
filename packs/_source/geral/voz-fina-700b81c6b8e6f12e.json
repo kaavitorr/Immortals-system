@@ -1,0 +1,25 @@
+{
+  "_id": "700b81c6b8e6f12e",
+  "name": "Voz Fina",
+  "img": "icons/skills/trades/music-singing-voice-blue.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-voz-fina",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você possui uma voz tão fina que chega a ser engraçada e não importa o quanto tente engrossar ou disfarçar e não importa o seu tamanho ou aparência, nada impede que quem ouça sua voz ache a engraçada.</p><p>Você tem desvantagem em Testes de Atributo de Presença (Intimidação), com criaturas que possam te ouvir.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!700b81c6b8e6f12e"
+}

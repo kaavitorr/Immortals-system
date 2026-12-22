@@ -2,8 +2,11 @@
   <div class="jj2-page-heading jj2-manga-heading iw-tab-heading jj2-skills-heading">
     <h2>{{#with jj2.tabImages.skills as |image|}}<img class="iw-tab-heading-art" src="{{image}}" alt="" aria-hidden="true" width="28" height="28" draggable="false">{{else}}{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="dice" }}{{/with}}Perícias</h2>
     {{#unless jj2.npc}}<div class="jj2-skills-points" role="group" aria-label="Pontos de Proficiência">
-      <div class="jj2-skills-points-count"><output aria-label="Pontos de Proficiência disponíveis">{{ jj2.pontos.available }}</output><span aria-label="{{ jj2.pontos.total }} Pontos de Proficiência totais">/ {{ jj2.pontos.total }}</span></div>
-      <div class="jj2-skills-points-caption"><strong>Pontos de proficiência</strong><span>disponíveis / total</span></div>
+      <span>Pontos de proficiência</span>
+      <div class="jj2-skills-points-count">
+        <output aria-label="Pontos de Proficiência disponíveis">{{ jj2.pontos.available }}</output>
+        <span>de {{ jj2.pontos.total }} disponíveis</span>
+      </div>
     </div>{{/unless}}
   </div>
   <div class="jj2-skill-groups">
@@ -22,11 +25,13 @@
           <span class="jj2-proficiency-icon">{{#if icon}}<img class="iw-skill-art" src="{{ icon }}" alt="" aria-hidden="true" width="40" height="40" draggable="false">{{else}}{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key=ability }}{{/if}}</span>
           <span class="jj2-proficiency-info">
             <strong>{{ label }}</strong>
-            <span class="iw-rank-caption">{{ rankLabel }} <span class="jj2-skill-ability">{{ abilityAbbr }}</span></span>
+            <span class="iw-rank-caption">{{#if @root.jj2.npc}}{{ rankLabel }} <span class="jj2-skill-ability">{{ abilityAbbr }}</span>{{else}}{{ abilityLabel }}{{/if}}</span>
           </span>
           <strong class="jj2-proficiency-bonus">{{ dnd5e-formatModifier total }}</strong>
         {{#if @root.rollableClass}}</button>{{/if}}
-        <div class="jj2-proficiency-progress">{{> "systems/Immortals-system/templates/actors/parts/jj2-ranks.hbs" ctx="skills" }}</div>
+        <div class="jj2-proficiency-progress">
+          {{> "systems/Immortals-system/templates/actors/parts/jj2-ranks.hbs" ctx="skills" showRank=(not @root.jj2.npc) }}
+        </div>
       </li>{{/each}}
       </ul>
     </section>
@@ -39,12 +44,22 @@
       <ul class="jj2-weapons">
     {{#each jj2.armas}}<li class="jj2-rank-row jj2-proficiency-row" data-key="{{ key }}">
       <span class="jj2-proficiency-icon">{{#if icon}}<img class="iw-skill-art" src="{{ icon }}" alt="" aria-hidden="true" width="40" height="40" draggable="false">{{else}}{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="weapons" }}{{/if}}</span>
-      <span class="jj2-proficiency-info"><strong>{{ label }}</strong><span class="iw-rank-caption">{{ rankLabel }}</span></span>
+      <span class="jj2-proficiency-info"><strong>{{ label }}</strong>{{#if @root.jj2.npc}}<span class="iw-rank-caption">{{ rankLabel }}</span>{{/if}}</span>
       <strong class="jj2-proficiency-bonus">{{ dnd5e-formatModifier bonus }}</strong>
-      <div class="jj2-proficiency-progress">{{> "systems/Immortals-system/templates/actors/parts/jj2-ranks.hbs" ctx="armas" }}</div>
+      <div class="jj2-proficiency-progress">
+        {{> "systems/Immortals-system/templates/actors/parts/jj2-ranks.hbs" ctx="armas" showRank=(not @root.jj2.npc) }}
+      </div>
     </li>{{/each}}
       </ul>
     </section>
   </div>
-  {{#unless jj2.npc}}{{#if editable}}<details class="jj2-training-config"><summary>Ajustes de proficiência e vitalidade</summary><label>Pontos adicionais concedidos pelo Mestre<input type="number" name="system.legacy2.pontos.extra" value="{{ jj2.pontos.extra }}" min="0" data-dtype="Number"></label><label>Bônus à Vida Base<input type="number" name="system.legacy2.pvEspecie" data-tooltip="Somado à base de vitalidade usada no cálculo de Vida." value="{{ jj2.pvEspecie }}" min="0" data-dtype="Number"></label></details>{{/if}}{{/unless}}
+  {{#unless jj2.npc}}{{#if editable}}
+  <details class="jj2-training-config">
+    <summary>Ajustes de proficiência e vitalidade</summary>
+    <div class="iw-training-fields">
+      <label>Pontos extras do Narrador<input type="number" name="system.legacy2.pontos.extra" value="{{ jj2.pontos.extra }}" min="0" data-dtype="Number"></label>
+      <label>Bônus à Vida base<input type="number" name="system.legacy2.pvEspecie" data-tooltip="Somado à base de vitalidade usada no cálculo de Vida." value="{{ jj2.pvEspecie }}" min="0" data-dtype="Number"></label>
+    </div>
+  </details>
+  {{/if}}{{/unless}}
 </section>

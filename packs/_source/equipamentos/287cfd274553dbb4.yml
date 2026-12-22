@@ -21,7 +21,7 @@
   "system": {
     "identifier": "espadas-de-gancho",
     "description": {
-      "value": "<p>Par de espadas com pontas em gancho e guardas crescentes.</p><p><strong>Configuração pendente:</strong> dano, tipo de dano, alcance, peso e preço serão definidos pelo Narrador.</p>",
+      "value": "<p>Par de espadas com pontas em gancho e guardas crescentes.</p>",
       "chat": ""
     },
     "source": {

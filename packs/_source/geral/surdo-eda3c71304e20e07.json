@@ -1,0 +1,25 @@
+{
+  "_id": "eda3c71304e20e07",
+  "name": "Surdo",
+  "img": "icons/commodities/biological/ear-grey-brown.webp",
+  "type": "feat",
+  "folder": "4d12f45ab4daa824",
+  "system": {
+    "identifier": "desvantagem-surdo",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você é totalmente surdo, incapaz de ouvir qualquer som. Isso pode ter ocorrido por um acidente, um ferimento antigo ou você nasceu assim.</p><p>Você falha automaticamente em Testes de Atributo que dependam da audição.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 3
+    }
+  },
+  "_key": "!items!eda3c71304e20e07"
+}

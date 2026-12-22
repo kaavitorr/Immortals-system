@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Combate Veloz.</p><h2>Reutilização de Energia</h2><p><strong>Requisito:</strong> Dispersar Força</p><p>Toda vez que você ativar o efeito do Dispersar Força com sucesso, você pode escolher receber um dos seguintes efeitos:</p><ul><li>Você impõe 2 desvantagens na próxima rolagem de acerto contra você;</li><li>Você recebe 2 vantagens na sua próxima Salvaguarda de Agilidade até o início do seu próximo turno;</li><li>Você recebe 1d4 de dano adicional na sua próxima jogada de ataque (Comum ou de Técnica).</li></ul><p><strong>Resolução:</strong> Escolha apenas um benefício após Dispersar Força bem-sucedido e aplique-o à próxima rolagem elegível.</p>"
+      "value": "<h2>Reutilização de Energia</h2><p><strong>Requisito:</strong> Dispersar Força</p><p>Toda vez que você ativar o efeito do Dispersar Força com sucesso, você pode escolher receber um dos seguintes efeitos:</p><ul><li>Você impõe 2 desvantagens na próxima rolagem de acerto contra você;</li><li>Você recebe 2 vantagens na sua próxima Salvaguarda de Agilidade até o início do seu próximo turno;</li><li>Você recebe 1d4 de dano adicional na sua próxima jogada de ataque (Comum ou de Técnica).</li></ul>"
     },
     "activities": {}
   },

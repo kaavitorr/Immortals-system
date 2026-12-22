@@ -1,0 +1,25 @@
+{
+  "_id": "60225af5e20e3049",
+  "name": "Olfato Ruim",
+  "img": "icons/magic/air/fog-gas-smoke-brown.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-olfato-ruim",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você não pode sentir o cheiro e o gosto de nada direito, o que pode colocar você em perigo (por exemplo, sentir o cheiro de algo queimando). Para você, todo tipo de comida tem o mesmo gosto. Exceto pela aparência, você não pode dizer se um alimento está estragado.</p><p>Você tem desvantagem em Testes de Atributo de Sabedoria (Percepção) relacionados ao olfato.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!60225af5e20e3049"
+}

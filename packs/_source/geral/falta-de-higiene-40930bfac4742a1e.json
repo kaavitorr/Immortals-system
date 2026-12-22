@@ -1,0 +1,49 @@
+{
+  "_id": "40930bfac4742a1e",
+  "name": "Falta de Higiene",
+  "img": "icons/sundries/survival/soap.webp",
+  "type": "feat",
+  "folder": "4d12f45ab4daa824",
+  "system": {
+    "identifier": "desvantagem-falta-de-higiene",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você foge da água como se ela fosse um veneno. Sua aversão a banhos frequentes e à limpeza afeta como as pessoas te veem e suas interações.</p><p>Você falha automaticamente em Testes de Atributo de Persuasão e tem -10 em seu valor passivo.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [
+    {
+      "_id": "dd00557ab91c7a38",
+      "type": "base",
+      "name": "Falta de Higiene",
+      "img": "icons/sundries/survival/soap.webp",
+      "disabled": false,
+      "transfer": true,
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "_id": "28357e192dd636a3",
+            "priority": 100,
+            "phase": "initial",
+            "key": "system.skills.per.bonuses.passive",
+            "type": "add",
+            "value": "-10"
+          }
+        ],
+        "magical": false
+      },
+      "_key": "!items.effects!40930bfac4742a1e.dd00557ab91c7a38"
+    }
+  ],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 3
+    }
+  },
+  "_key": "!items!40930bfac4742a1e"
+}

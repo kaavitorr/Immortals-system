@@ -47,7 +47,7 @@ test("cultivation navigation keeps the chosen path, accessible state and open se
     const panels=['cultivo','corpo','alma'].map(subtabContent=>element({subtabContent}));
     const details=[element({cultSection:'manual'})],fields=[element({})];
     const tab={querySelector:()=>null,querySelectorAll:selector=>selector==='.cult-subtab-btn'?buttons:selector==='.cult-subtab'?panels:selector==='details[data-cult-section]'?details:selector==='input,select,textarea,button:not(.cult-subtab-btn)'?fields:[]};
-    return {buttons,panels,details,fields,root:{querySelector:()=>tab}};
+    return {buttons,panels,details,fields,tab,root:{querySelector:()=>tab}};
   };
   const first=tree(),sheet={isEditable:false,actor:{isOwner:false},_cultSubtab:'corpo',element:first.root};
   bindCultivationSheet(sheet);
@@ -60,6 +60,14 @@ test("cultivation navigation keeps the chosen path, accessible state and open se
   const second=tree();sheet.element=second.root;bindCultivationSheet(sheet);
   assert.equal(second.details[0].open,true);
   assert.equal(sheet._cultSubtab,'corpo');
+  second.tab.scrollTop = 350;
+  second.buttons[1].listeners.click();
+  assert.equal(second.tab.scrollTop,350);
+  second.buttons[2].listeners.click();
+  assert.equal(second.tab.scrollTop,0);
+  assert.equal(sheet._cultSubtab,'alma');
+  assert.equal(second.panels[2].attributes['aria-hidden'],'false');
+  assert.equal(second.buttons[1].attributes['aria-pressed'],'false');
 });
 
 

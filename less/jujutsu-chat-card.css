@@ -62,3 +62,105 @@
 
 .jj-fulgor-aplicar:hover { border-color: #ff6050; color: #ffb0b0; }
 .jj-fulgor-aplicar:disabled { opacity: 0.4; cursor: default; }
+
+/* Immortals uses the same neutral controls in the log, popout and notification tray. */
+.chat-message.message.compact button.dice-roll:has(+ [data-immortals-roll]) {
+  --button-background-color: #2a2d32;
+  --button-border-color: #646972;
+  --button-hover-background-color: #353940;
+  --button-hover-border-color: #c4c9d1;
+  color: #f4f5f6;
+  background: var(--button-background-color);
+  border: 1px solid var(--button-border-color);
+  font-variant-numeric: tabular-nums;
+}
+.chat-message.message.compact button.dice-roll:has(+ [data-immortals-roll]):is(:hover, :focus-visible),
+.chat-message.message.compact button.dice-roll:has(+ [data-immortals-roll]:popover-open) {
+  background: var(--button-hover-background-color);
+  border-color: var(--button-hover-border-color);
+}
+.chat-message.message.compact button.dice-roll:has(+ [data-immortals-roll]) .result > .total {
+  color: inherit;
+  border: none;
+  padding: 2px 6px;
+}
+.chat-message.message.compact button.dice-roll:has(+ [data-immortals-roll]) .result > .total::before { content: none; }
+.chat-message.message.compact button.dice-roll:has(+ [data-immortals-roll]) .result > .total::after {
+  inline-size: 6px;
+  block-size: 6px;
+  background: none;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  color: #c4c9d1;
+  transform: translateY(-2px) rotate(45deg);
+}
+.chat-message.message.compact button.dice-roll:has(+ [data-immortals-roll]:popover-open) .result > .total::after {
+  transform: translateY(1px) rotate(225deg);
+}
+.chat-message.message.compact button.dice-roll:has(+ [data-immortals-roll]):not(.card-summary *) .d20die {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  inline-size: 20px;
+  block-size: 20px;
+  color: #18191c;
+  background: #e0e3e7;
+  clip-path: polygon(50% 0, 98% 24%, 98% 76%, 50% 100%, 2% 76%, 2% 24%);
+}
+.chat-message.message.compact button.dice-roll:has(+ [data-immortals-roll]) .d20die > i { display: none; }
+.chat-message.message.compact button.dice-roll:has(+ [data-immortals-roll]) .d20die > .roll {
+  position: static;
+  line-height: 1;
+  letter-spacing: normal;
+  color: inherit;
+  font-size: 10px;
+}
+.chat-message.message.compact .card-summary button.dice-roll:has(+ [data-immortals-roll]) {
+  flex: none;
+  padding: 1px 7px 1px 2px;
+}
+.chat-message .roll-breakdown[data-immortals-roll] {
+  box-sizing: border-box;
+  max-block-size: min(60vh, 420px);
+  overflow: auto;
+  margin: 0;
+  padding: 7px 9px;
+  color: #f4f5f6;
+  background: #212429;
+  border: 1px solid #646972;
+  border-radius: 4px;
+  box-shadow: 0 4px 14px #0006;
+  font: 12px/1.4 var(--font-primary, sans-serif);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.immortals-roll-part + .immortals-roll-part {
+  border-top: 1px solid #565b63;
+  margin-top: 6px;
+  padding-top: 6px;
+}
+.immortals-roll-part header { display: flex; justify-content: space-between; gap: 8px; }
+.immortals-roll-part code {
+  display: block;
+  padding: 0;
+  margin: 3px 0;
+  color: #c9ced4;
+  background: none;
+  white-space: normal;
+  font: 11px/1.4 monospace;
+}
+.immortals-roll-faces { display: flex; gap: 3px; flex-wrap: wrap; margin-block: 4px; }
+.immortals-roll-faces span {
+  min-inline-size: 20px;
+  line-height: 18px;
+  padding-inline: 2px;
+  text-align: center;
+  color: #fff;
+  background: #373b42;
+  border: 1px solid #646972;
+  border-radius: 3px;
+}
+.immortals-roll-faces .discarded { color: #bdc3cb; text-decoration: line-through; }
+.immortals-roll-part dl { display: grid; grid-template-columns: 1fr auto; margin: 0; }
+.immortals-roll-part dt { color: #c9ced4; }
+.immortals-roll-part dd { margin: 0; text-align: end; font-weight: bold; }

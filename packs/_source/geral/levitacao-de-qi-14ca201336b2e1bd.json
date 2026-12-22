@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Habilidades Básicas.</p><h2>Levitação de Qi</h2><p><strong>Requisito:</strong> Formação de Núcleo</p><p>Você pode gastar 4 Pontos de Qi para receber deslocamento de voo igual seu deslocamento padrão, consumindo 4 Pontos de Qi no início de cada um de seus turnos para manter a levitação.</p><p><strong>Resolução:</strong> Aplique voo igual ao deslocamento padrão enquanto a manutenção estiver ativa; posicionamento e movimento são resolvidos pelo jogador e narrador.</p>"
+      "value": "<h2>Levitação de Qi</h2><p><strong>Requisito:</strong> Formação de Núcleo</p><p>Você pode gastar 4 Pontos de Qi para receber deslocamento de voo igual seu deslocamento padrão, consumindo 4 Pontos de Qi no início de cada um de seus turnos para manter a levitação.</p>"
     },
     "activities": {
       "5bf75eb0b06a6636": {
@@ -43,7 +43,7 @@
           ]
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Habilidades Básicas.</p><h2>Levitação de Qi</h2><p><strong>Requisito:</strong> Formação de Núcleo</p><p>Você pode gastar 4 Pontos de Qi para receber deslocamento de voo igual seu deslocamento padrão, consumindo 4 Pontos de Qi no início de cada um de seus turnos para manter a levitação.</p><p><strong>Resolução:</strong> Aplique voo igual ao deslocamento padrão enquanto a manutenção estiver ativa; posicionamento e movimento são resolvidos pelo jogador e narrador.</p>",
+          "value": "<h2>Levitação de Qi</h2><p><strong>Requisito:</strong> Formação de Núcleo</p><p>Você pode gastar 4 Pontos de Qi para receber deslocamento de voo igual seu deslocamento padrão, consumindo 4 Pontos de Qi no início de cada um de seus turnos para manter a levitação.</p>",
           "chatFlavor": "Levitação de Qi — Levitar"
         },
         "duration": {

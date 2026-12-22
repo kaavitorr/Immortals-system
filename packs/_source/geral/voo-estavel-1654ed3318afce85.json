@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Habilidades Básicas.</p><h2>Voo Estável</h2><p><strong>Requisito:</strong> Mar Divino e Levitação de Qi</p><p>Você passa a poder voar com maestria, consumindo 1 Ponto de Qi na ativação e mais 1 Ponto de Qi por rodada para receber deslocamento de voo igual seu deslocamento padrão.</p><p>Fora de combate, você dobra seu deslocamento e consome apenas 1 Ponto de Qi a cada 5 minutos.</p><p><strong>Resolução:</strong> Aplique voo igual ao deslocamento padrão; fora de combate, dobre o deslocamento e acompanhe a manutenção de 5 minutos.</p>"
+      "value": "<h2>Voo Estável</h2><p><strong>Requisito:</strong> Mar Divino e Levitação de Qi</p><p>Você passa a poder voar com maestria, consumindo 1 Ponto de Qi na ativação e mais 1 Ponto de Qi por rodada para receber deslocamento de voo igual seu deslocamento padrão.</p><p>Fora de combate, você dobra seu deslocamento e consome apenas 1 Ponto de Qi a cada 5 minutos.</p>"
     },
     "activities": {
       "d40b716fa5869d43": {
@@ -43,7 +43,7 @@
           ]
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Habilidades Básicas.</p><h2>Voo Estável</h2><p><strong>Requisito:</strong> Mar Divino e Levitação de Qi</p><p>Você passa a poder voar com maestria, consumindo 1 Ponto de Qi na ativação e mais 1 Ponto de Qi por rodada para receber deslocamento de voo igual seu deslocamento padrão.</p><p>Fora de combate, você dobra seu deslocamento e consome apenas 1 Ponto de Qi a cada 5 minutos.</p><p><strong>Resolução:</strong> Aplique voo igual ao deslocamento padrão; fora de combate, dobre o deslocamento e acompanhe a manutenção de 5 minutos.</p>",
+          "value": "<h2>Voo Estável</h2><p><strong>Requisito:</strong> Mar Divino e Levitação de Qi</p><p>Você passa a poder voar com maestria, consumindo 1 Ponto de Qi na ativação e mais 1 Ponto de Qi por rodada para receber deslocamento de voo igual seu deslocamento padrão.</p><p>Fora de combate, você dobra seu deslocamento e consome apenas 1 Ponto de Qi a cada 5 minutos.</p>",
           "chatFlavor": "Voo Estável — Voo Estável"
         },
         "duration": {

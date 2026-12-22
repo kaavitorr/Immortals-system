@@ -1,0 +1,25 @@
+{
+  "_id": "4bab47b1a94d41d7",
+  "name": "Obsessivo",
+  "img": "icons/magic/control/hypnosis-mesmerism-pendulum.webp",
+  "type": "feat",
+  "folder": "4d12f45ab4daa824",
+  "system": {
+    "identifier": "desvantagem-obsessivo",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Obsessão por algo material. Os jogadores que possuírem esse defeito terão na avaliação de suas aventuras uma análise interpretativa, na qual será avaliada as tentativas de se aproximar ou sustentar sua obsessão.</p><p>Caso você tenha ignorado sua obsessão, todos os seus Testes de Atributo sofrem -1 de penalidade até que você volte a alimentar sua obsessão.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 3
+    }
+  },
+  "_key": "!items!4bab47b1a94d41d7"
+}

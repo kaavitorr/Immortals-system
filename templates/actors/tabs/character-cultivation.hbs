@@ -1,26 +1,4 @@
 <section class="tab {{tab.cssClass}} cultivation-tab iw-cultivation" data-tab="{{tab.id}}" data-group="{{tab.group}}">
-  {{#*inline "iw-cult-qi-aura"}}
-  <svg class="cult-qi-gathering" viewBox="0 0 220 240" fill="none" aria-hidden="true" focusable="false">
-    <g class="cult-qi-streams" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <path pathLength="100" d="M24 188C4 144 24 86 64 63c23-13 43-8 49 6C77 61 46 84 40 117"/>
-      <path pathLength="100" d="M196 170c25-40 8-89-28-111-21-13-46-12-59 3 32-5 61 11 72 35"/>
-      <path pathLength="100" d="M14 150c-5 43 37 72 81 65 32-5 49-23 43-41-10 24-43 30-69 20"/>
-      <path pathLength="100" d="M209 128c12 43-14 73-48 76-23 2-44-7-47-24 14 12 37 13 53 2"/>
-      <path pathLength="100" d="M40 78c-6 25 8 41 30 44 24 3 34 12 34 28"/>
-      <path pathLength="100" d="M182 72c9 29-4 48-27 56-21 8-31 14-32 28"/>
-      <path pathLength="100" d="M34 176c13-17 32-24 52-16 15 6 28 10 39 4"/>
-      <path pathLength="100" d="M188 188c-9-27-32-35-49-27"/>
-    </g>
-    <g class="cult-qi-whispers" stroke="currentColor" stroke-linecap="round">
-      <path d="M60 52c14-11 28-14 42-10M139 47c19 4 35 15 43 27M27 151c-3-14-1-28 5-41M165 216c-17 7-34 9-51 4"/>
-    </g>
-    <g class="cult-qi-motes" fill="currentColor">
-      <circle cx="44" cy="92" r="1.6"/><circle cx="77" cy="51" r="1.2"/><circle cx="164" cy="67" r="1.4"/><circle cx="190" cy="121" r="1.2"/>
-      <circle cx="30" cy="172" r="1.4"/><circle cx="74" cy="210" r="1.1"/><circle cx="155" cy="207" r="1.6"/><circle cx="183" cy="184" r="1.1"/>
-    </g>
-  </svg>
-  {{/inline}}
-
   <nav class="cult-subtabs" aria-label="Caminhos de cultivo">
     <button type="button" class="always-interactive cult-subtab-btn active" data-subtab="cultivo" aria-pressed="true"><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C3 17 2 10 3 5c5 0 8 3 9 7 1-4 4-7 9-7 1 5 0 12-9 16Z"/><path d="M12 12v9"/></svg><span>Qi</span><small>{{cultivation.rank}}/10</small></button>
     <button type="button" class="always-interactive cult-subtab-btn" data-subtab="corpo" aria-pressed="false"><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12V5a2 2 0 0 1 4 0v7m0-6a2 2 0 0 1 4 0v6m0-4a2 2 0 0 1 4 0v8l-4 5H8l-4-7V9a2 2 0 0 1 4 0"/></svg><span>Corpo</span><small>{{bodyLevel}}/10</small></button>
@@ -43,15 +21,32 @@
         </div>
         <p class="cult-realm-next">{{#if (and cultivation.atRankMax cultivation.atStageMax)}}Caminho da ascensão concluído.{{else if cultivation.atStageMax}}Próximo reino: <strong>{{cultivation.nextRankName}}</strong>{{else if cultivation.essFull}}Essência reunida para o próximo estágio.{{else}}Reúna Essência de Qi para o próximo estágio.{{/if}}</p>
       </div>
-      <div class="cult-figure-wrap" data-cult-portrait="qi">{{> "iw-cult-qi-aura"}}<img class="cult-figure" src="{{cultivation.image}}" alt="Cultivador de Qi" /></div>
+      <div class="cult-figure-wrap" data-cult-portrait="qi"><img class="cult-figure" src="{{cultivation.image}}" alt="Cultivador de Qi" /></div>
+      <div class="cult-class-progress"><span>Nível de cultivo <strong>{{cultivation.level}} / 30</strong></span><span>Dano padrão <strong>1d{{cultivation.damageDie}}</strong></span><span>Talentos de Qi <strong>{{cultivation.talents}}</strong></span></div>
     </header>
-
-    <div class="cult-class-progress"><span>Nível de cultivo <strong>{{cultivation.level}} / 30</strong></span><span>Dano padrão <strong>1d{{cultivation.damageDie}}</strong></span><span>Talentos de Qi <strong>{{cultivation.talents}}</strong></span></div>
 
     <section class="cult-advancement cult-frame cult-essence-panel" aria-label="Essência e avanço de cultivo">
       <header class="cult-section-heading cult-essence-heading">
         <h3><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C3 17 2 10 3 5c5 0 8 3 9 7 1-4 4-7 9-7 1 5 0 12-9 16Z"/><path d="M12 12v9"/></svg>Essência de Qi</h3>
-        <label class="cult-points" data-tooltip="Pontos de Cultivo concedidos pelo mestre. O saldo é independente dos pontos de proficiência.">{{#if cultivation.canEditNarrative}}<input type="number" data-cult-points value="{{cultivation.pt}}" min="0" step="1" aria-label="Saldo de Pontos de Cultivo">{{else}}<strong>{{cultivation.pt}}</strong>{{/if}}<span>PC disponíveis</span></label>
+        <div class="cult-points">
+          {{#if cultivation.canEditPoints}}
+          <input type="number" data-cult-points value="{{cultivation.pt}}" min="0" step="1" aria-label="Saldo de Pontos de Cultivo">
+          {{else}}<strong>{{cultivation.pt}}</strong>{{/if}}
+          <span data-tooltip="Pontos de Cultivo. O saldo é independente dos pontos de proficiência.">PC disponíveis</span>
+          {{#*inline "cultPointsLockIcon"}}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4.5" y="10" width="15" height="11" rx="2"/>
+            <path d="{{#if cultivation.pointsLocked}}M7 10V7a5 5 0 0 1 10 0v3{{else}}M7 10V7a5 5 0 0 1 9.8-1.4{{/if}}M12 14.5v2.2"/>
+          </svg>
+          {{/inline}}
+          {{#if cultivation.canTogglePointsLock}}
+          <button type="button" class="cult-points-lock" data-action="cultivationTogglePointsLock" aria-pressed="{{cultivation.pointsLocked}}" aria-label="{{cultivation.pointsLockHint}}" data-tooltip="{{cultivation.pointsLockHint}}">
+            {{> cultPointsLockIcon}}
+          </button>
+          {{else if cultivation.pointsLocked}}
+          <span class="cult-points-lock" role="img" aria-label="{{cultivation.pointsLockHint}}" data-tooltip="{{cultivation.pointsLockHint}}">{{> cultPointsLockIcon}}</span>
+          {{/if}}
+        </div>
       </header>
       <div class="cult-essence-content">
         <div class="cult-essence-reading">
@@ -133,53 +128,54 @@
       </details>
     </section>
 
+    <div class="cult-references cult-frame">
+      <details class="cult-disclosure cult-rank-benefits" data-cult-section="realm-benefits">
+        <summary><span>{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="cultivation"}}Benefícios do reino</span><span class="cult-summary-meta">{{cultivation.name}}</span>{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="collapse"}}</summary>
+        <div class="cult-disclosure-body cult-rank-description">{{{cultivation.realmDescription}}}<p class="cult-rank-choices"><strong>{{cultivation.benefits.basicQiAbilities}}</strong> escolhas de Habilidade de Qi Básica concedidas pelos reinos. As escolhas respeitam os requisitos de cada habilidade.</p>{{#if cultivation.benefits.divinePending}}<p class="cult-note">A aplicação numérica da duplicação de Divino aguarda a definição do alcance desse benefício.</p>{{/if}}</div>
+      </details>
 
-    <details class="cult-disclosure cult-rank-benefits" data-cult-section="realm-benefits">
-      <summary><span>{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="cultivation"}}Benefícios do reino</span><span class="cult-summary-meta">{{cultivation.name}}</span>{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="collapse"}}</summary>
-      <div class="cult-disclosure-body cult-rank-description">{{{cultivation.realmDescription}}}<p class="cult-rank-choices"><strong>{{cultivation.benefits.basicQiAbilities}}</strong> escolhas de Habilidade de Qi Básica concedidas pelos reinos. As escolhas respeitam os requisitos de cada habilidade.</p>{{#if cultivation.benefits.divinePending}}<p class="cult-note">A aplicação numérica da duplicação de Divino aguarda a definição do alcance desse benefício.</p>{{/if}}</div>
-    </details>
-
-    <details class="cult-disclosure" data-cult-section="foundation">
-      <summary><span>{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="cultivation"}}Base de Cultivo</span><span class="cult-summary-meta">CD {{cultivation.breakthroughCD}}</span>{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="collapse"}}</summary>
-      <div class="cult-disclosure-body cult-foundation-body">
-        <div class="cult-foundation-ledger"><div><span>Batalhas e encontros</span><strong>{{cultivation.foundation.encounters}}</strong></div><div><span>Anos em reclusão</span><strong>{{cultivation.foundation.years}}</strong></div><div><span>Redução da CD</span><strong>{{cultivation.foundationDiscount}}</strong></div></div>
-        <p class="cult-note">Cada encontro após o terceiro reduz a CD em 1. Cada {{cultivation.rank}} ano(s) em reclusão também reduz em 1. A base recomeça ao entrar em um novo reino.</p>
-        {{#if cultivation.canEditNarrative}}<div class="cult-foundation-controls"><button type="button" class="cult-btn" data-action="cultivationRecordEncounter">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="add"}}Registrar encontro</button><button type="button" class="cult-btn" data-action="cultivationRecordReclusion">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="time"}}Registrar reclusão</button></div>{{/if}}
-        {{#if cultivation.tribulationDice}}<p class="cult-tribulation-note">Tribulação neste reino: <strong>{{cultivation.tribulationDice}}d10</strong> diretamente em Feridas se o rompimento falhar.</p>{{/if}}
-        {{#if cultivation.persistentInjuries}}<p class="cult-note">Ferimentos Persistentes sofridos em rompimentos: <strong>{{cultivation.persistentInjuries}}</strong>. O mestre acompanha o tratamento na aba Efeitos.</p>{{/if}}
-      </div>
-    </details>
-
-    <details class="cult-disclosure" data-cult-section="manual">
-      <summary><span><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 11h6M8 15h3"/></svg>{{#if divineManual.active}}{{divineManual.title}}{{else}}Absorção e mantra do manual{{/if}}</span><span class="cult-summary-meta cult-manual-summary"><strong>{{manual.rankLabel}}</strong><span aria-hidden="true">·</span><span>{{manual.qualityLabel}}</span></span><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary>
-      <div class="cult-disclosure-body cult-manual-fields">
-        {{#if cultivationDestiny.active}}<div class="cult-full-row">{{{cultivationDestiny.html}}}</div>{{/if}}
-        {{#if divineManual.active}}<div class="cult-manual-inheritance cult-full-row"><div><strong>Herança espiritual</strong><span>{{#if divineManual.absorptionRealmLabel}}Mantra considerado no reino {{divineManual.absorptionRealmLabel}}{{else}}O conhecimento se revela conforme sua jornada{{/if}}</span></div><span>{{#if divineManual.unlimited}}Assimilações ilimitadas{{else}}{{divineManual.remaining}} / 3 assimilações restantes{{/if}}</span></div>{{/if}}
-        <div class="cult-manual-classification cult-full-row">
-          <label>Rank do manual<select data-manual-rarity {{#unless cultivation.editable}}disabled{{/unless}}>{{#each manual.rankOptions as |option|}}<option value="{{option.value}}" {{#if option.selected}}selected{{/if}}>{{option.label}}</option>{{/each}}</select></label>
-          <label>Qualidade<select data-manual-class {{#unless cultivation.editable}}disabled{{/unless}}>{{#each manual.qualityOptions as |option|}}<option value="{{option.value}}" {{#if option.selected}}selected{{/if}}>{{option.label}}</option>{{/each}}</select></label>
+      <details class="cult-disclosure" data-cult-section="foundation">
+        <summary><span>{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="cultivation"}}Base de Cultivo</span><span class="cult-summary-meta">CD {{cultivation.breakthroughCD}}</span>{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="collapse"}}</summary>
+        <div class="cult-disclosure-body cult-foundation-body">
+          <div class="cult-foundation-ledger"><div><span>Batalhas e encontros</span><strong>{{cultivation.foundation.encounters}}</strong></div><div><span>Anos em reclusão</span><strong>{{cultivation.foundation.years}}</strong></div><div><span>Redução da CD</span><strong>{{cultivation.foundationDiscount}}</strong></div></div>
+          <p class="cult-note">Cada encontro após o terceiro reduz a CD em 1. Cada {{cultivation.rank}} ano(s) em reclusão também reduz em 1. A base recomeça ao entrar em um novo reino.</p>
+          {{#if cultivation.canEditNarrative}}<div class="cult-foundation-controls"><button type="button" class="cult-btn" data-action="cultivationRecordEncounter">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="add"}}Registrar encontro</button><button type="button" class="cult-btn" data-action="cultivationRecordReclusion">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="time"}}Registrar reclusão</button></div>{{/if}}
+          {{#if cultivation.tribulationDice}}<p class="cult-tribulation-note">Tribulação neste reino: <strong>{{cultivation.tribulationDice}}d10</strong> diretamente em Feridas se o rompimento falhar.</p>{{/if}}
+          {{#if cultivation.persistentInjuries}}<p class="cult-note">Ferimentos Persistentes sofridos em rompimentos: <strong>{{cultivation.persistentInjuries}}</strong>. O mestre acompanha o tratamento na aba Efeitos.</p>{{/if}}
         </div>
-        <div class="cult-manual-absorption cult-full-row">
-          <label>Absorção do manual<span class="cult-manual-absorption-value"><input type="number" min="0" step="1" data-manual-essence value="{{manual.essencePerDay}}" placeholder="Sem limite" /><span>PEQ/dia</span></span></label>
-          <p class="cult-note">Deixe vazio para usar o limite da região. Zero suspende o ganho de Essência.</p>
-        </div>
-        {{#if divineManual.active}}<div class="cult-manual-study cult-full-row"><p class="cult-note">A leitura eleva o rank e preserva as propriedades. {{#if divineManual.unlimited}}Você pode assimilar sem limite e manter dois manuais ativos.{{else}}Assimilar um manual consome uma das três oportunidades da campanha.{{/if}}</p>{{#if cultivation.editable}}<button type="button" class="cult-btn" data-action="cultivationStudyManual">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="int"}}Estudar ou assimilar manual</button>{{/if}}</div>{{#if divineManual.assimilations.length}}<div class="cult-manual-current cult-full-row"><strong>Propriedades ativas</strong><ol class="cult-manual-history">{{#each divineManual.activeAssimilations}}<li><strong>{{name}}</strong>{{#if properties}}<p>{{properties}}</p>{{/if}}</li>{{/each}}</ol></div><details class="cult-full-row cult-manual-archive"><summary>Histórico de assimilações ({{divineManual.assimilations.length}})</summary><ol class="cult-manual-history">{{#each divineManual.assimilations}}<li><strong>{{name}}</strong>{{#if properties}}<p>{{properties}}</p>{{/if}}</li>{{/each}}</ol></details>{{/if}}{{/if}}
-        <label class="cult-manual-mantra cult-full-row">Mantra<textarea rows="3" data-manual-mantra placeholder="Escreva o mantra de cultivo">{{manual.mantra}}</textarea></label>
-      </div>
-    </details>
+      </details>
 
-    <details class="cult-disclosure" data-cult-section="qi-path">
-      <summary><span><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h6v-6h5V8h5M16 4l4 4-4 4"/></svg>Caminho da Ascensão</span><span class="cult-summary-meta">{{cultivation.rank}} de 10 reinos</span><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary>
-      <ol class="cult-journey cult-disclosure-body" aria-label="Dez reinos da ascensão">
-        {{#each cultivation.ranks as |realm|}}
-          <li class="cult-journey-step cult-journey-realm {{#if (eq realm.state 'past')}}completed{{else if (eq realm.state 'current')}}current{{else if (eq realm.name @root.cultivation.nextRankName)}}next{{else}}future{{/if}}" {{#if (eq realm.state 'current')}}aria-current="step"{{/if}}>
-            <span class="cult-level-node" aria-hidden="true"><svg class="cult-level-sigil" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><path d="M16 3h32l13 13v32L48 61H16L3 48V16Z"/><path class="cult-level-inlay" d="M18 8h28l10 10v28L46 56H18L8 46V18Z"/></svg><strong>{{realm.rank}}</strong></span>
-            <details class="cult-journey-entry" data-cult-section="realm-{{realm.rank}}"><summary><span class="cult-journey-main"><strong>{{realm.name}}</strong><span class="cult-journey-caption">Reino {{realm.rank}} · 3 estágios</span></span><span class="cult-journey-status">{{#if (eq realm.state 'past')}}Concluído{{else if (eq realm.state 'current')}}Atual{{else}}Futuro{{/if}}</span>{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="collapse"}}</summary><div class="cult-journey-description cult-rank-description">{{{realm.description}}}</div></details>
-            <div class="cult-journey-cost"><strong>{{dnd5e-numberFormat realm.essence}} <small>PEQ</small></strong><span>Essência base</span></div>
-          </li>
-        {{/each}}
-      </ol>
-    </details>
+      <details class="cult-disclosure" data-cult-section="manual">
+        <summary><span><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 11h6M8 15h3"/></svg>{{#if divineManual.active}}{{divineManual.title}}{{else}}Absorção e mantra do manual{{/if}}</span><span class="cult-summary-meta cult-manual-summary"><strong>{{manual.rankLabel}}</strong><span aria-hidden="true">·</span><span>{{manual.qualityLabel}}</span></span><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary>
+        <div class="cult-disclosure-body cult-manual-fields">
+          {{#if cultivationDestiny.active}}<div class="cult-full-row">{{{cultivationDestiny.html}}}</div>{{/if}}
+          {{#if divineManual.active}}<div class="cult-manual-inheritance cult-full-row"><div><strong>Herança espiritual</strong><span>{{#if divineManual.absorptionRealmLabel}}Mantra considerado no reino {{divineManual.absorptionRealmLabel}}{{else}}O conhecimento se revela conforme sua jornada{{/if}}</span></div><span>{{#if divineManual.unlimited}}Assimilações ilimitadas{{else}}{{divineManual.remaining}} / 3 assimilações restantes{{/if}}</span></div>{{/if}}
+          <div class="cult-manual-classification cult-full-row">
+            <label>Rank do manual<select data-manual-rarity {{#unless cultivation.editable}}disabled{{/unless}}>{{#each manual.rankOptions as |option|}}<option value="{{option.value}}" {{#if option.selected}}selected{{/if}}>{{option.label}}</option>{{/each}}</select></label>
+            <label>Qualidade<select data-manual-class {{#unless cultivation.editable}}disabled{{/unless}}>{{#each manual.qualityOptions as |option|}}<option value="{{option.value}}" {{#if option.selected}}selected{{/if}}>{{option.label}}</option>{{/each}}</select></label>
+          </div>
+          <div class="cult-manual-absorption cult-full-row">
+            <label>Absorção do manual<span class="cult-manual-absorption-value"><input type="number" min="0" step="1" data-manual-essence value="{{manual.essencePerDay}}" placeholder="Sem limite" /><span>PEQ/dia</span></span></label>
+            <p class="cult-note">Deixe vazio para usar o limite da região. Zero suspende o ganho de Essência.</p>
+          </div>
+          {{#if divineManual.active}}<div class="cult-manual-study cult-full-row"><p class="cult-note">A leitura eleva o rank e preserva as propriedades. {{#if divineManual.unlimited}}Você pode assimilar sem limite e manter dois manuais ativos.{{else}}Assimilar um manual consome uma das três oportunidades da campanha.{{/if}}</p>{{#if cultivation.editable}}<button type="button" class="cult-btn" data-action="cultivationStudyManual">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="int"}}Estudar ou assimilar manual</button>{{/if}}</div>{{#if divineManual.assimilations.length}}<div class="cult-manual-current cult-full-row"><strong>Propriedades ativas</strong><ol class="cult-manual-history">{{#each divineManual.activeAssimilations}}<li><strong>{{name}}</strong>{{#if properties}}<p>{{properties}}</p>{{/if}}</li>{{/each}}</ol></div><details class="cult-full-row cult-manual-archive"><summary>Histórico de assimilações ({{divineManual.assimilations.length}})</summary><ol class="cult-manual-history">{{#each divineManual.assimilations}}<li><strong>{{name}}</strong>{{#if properties}}<p>{{properties}}</p>{{/if}}</li>{{/each}}</ol></details>{{/if}}{{/if}}
+          <label class="cult-manual-mantra cult-full-row">Mantra<textarea rows="3" data-manual-mantra placeholder="Escreva o mantra de cultivo">{{manual.mantra}}</textarea></label>
+        </div>
+      </details>
+
+      <details class="cult-disclosure" data-cult-section="qi-path">
+        <summary><span><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h6v-6h5V8h5M16 4l4 4-4 4"/></svg>Caminho da Ascensão</span><span class="cult-summary-meta">{{cultivation.rank}} de 10 reinos</span><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary>
+        <ol class="cult-journey cult-disclosure-body" aria-label="Dez reinos da ascensão">
+          {{#each cultivation.ranks as |realm|}}
+            <li class="cult-journey-step cult-journey-realm {{#if (eq realm.state 'past')}}completed{{else if (eq realm.state 'current')}}current{{else if (eq realm.name @root.cultivation.nextRankName)}}next{{else}}future{{/if}}" {{#if (eq realm.state 'current')}}aria-current="step"{{/if}}>
+              <span class="cult-level-node" aria-hidden="true"><svg class="cult-level-sigil" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><path d="M16 3h32l13 13v32L48 61H16L3 48V16Z"/><path class="cult-level-inlay" d="M18 8h28l10 10v28L46 56H18L8 46V18Z"/></svg><strong>{{realm.rank}}</strong></span>
+              <details class="cult-journey-entry" data-cult-section="realm-{{realm.rank}}"><summary><span class="cult-journey-main"><strong>{{realm.name}}</strong><span class="cult-journey-caption">Reino {{realm.rank}} · 3 estágios</span></span><span class="cult-journey-status">{{#if (eq realm.state 'past')}}Concluído{{else if (eq realm.state 'current')}}Atual{{else}}Futuro{{/if}}</span>{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="collapse"}}</summary><div class="cult-journey-description cult-rank-description">{{{realm.description}}}</div></details>
+              <div class="cult-journey-cost"><strong>{{dnd5e-numberFormat realm.essence}} <small>PEQ</small></strong><span>Essência base</span></div>
+            </li>
+          {{/each}}
+        </ol>
+      </details>
+    </div>
   </div>
 
   {{#each cultivationPaths as |path|}}
@@ -195,7 +191,7 @@
           </div>
           <p class="cult-realm-next">{{#if path.next}}Próxima etapa: <strong>{{path.next.name}}</strong>{{else}}Caminho dominado.{{/if}}</p>
         </div>
-        <div class="cult-figure-wrap" data-cult-portrait="{{path.key}}">{{> "iw-cult-qi-aura"}}<img class="cult-figure" src="{{path.image}}" alt="Cultivador {{path.article}}" /></div>
+        <div class="cult-figure-wrap" data-cult-portrait="{{path.key}}"><img class="cult-figure" src="{{path.image}}" alt="Cultivador {{path.article}}" /></div>
       </header>
 
       {{#if (eq path.key "body")}}{{#if @root.bodyTraining.level}}
@@ -240,27 +236,28 @@
         {{#if path.pendingAttribute}}<button type="button" class="cult-attribute-choice" data-action="cultivationChooseAttribute" data-path="{{path.key}}" data-level="{{path.pendingAttribute}}"><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><span>Escolher atributo {{path.article}}<small>Escolha pendente do nível {{path.pendingAttribute}}</small></span><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>{{/if}}
       </section>
 
-      {{#if path.current}}<details class="cult-disclosure" data-cult-section="{{path.key}}-current"><summary><span><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C3 17 2 10 3 5c5 0 8 3 9 7 1-4 4-7 9-7 1 5 0 12-9 16Z"/><path d="M12 12v9"/></svg>Benefícios do nível atual</span><span class="cult-summary-meta">Nível {{path.level}}</span><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div class="cult-disclosure-body cult-description">{{path.current.description}}</div></details>{{/if}}
-
       <section class="cult-pill-stock" aria-label="{{path.pillName}}">
         <div class="cult-section-heading"><h3><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 16 8-8M5 11l6-6a5 5 0 0 1 7 7l-6 6a5 5 0 0 1-7-7Z"/></svg>{{path.pillName}}</h3><span class="cult-summary-meta">Quantidade por nível</span></div>
         <div class="cult-pills">{{#each path.pills as |pill|}}<label class="cult-pill {{#if (eq pill.level path.next.req.pillLevel)}}is-required{{/if}}"><span>Nível {{pill.level}}</span><input type="number" class="cult-pill-input" min="0" name="system.cultivation.{{path.key}}Pills.{{pill.level}}" value="{{pill.count}}" data-dtype="Number" /></label>{{/each}}</div>
       </section>
 
-      <details class="cult-disclosure" data-cult-section="{{path.key}}-path">
-        <summary><span><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h6v-6h5V8h5M16 4l4 4-4 4"/></svg>{{path.ladderTitle}}</span><span class="cult-summary-meta">{{path.level}} de 10 etapas</span><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary>
-        <ol class="cult-journey cult-disclosure-body" aria-label="Dez etapas {{path.article}}">
-          {{#each path.nodes as |node|}}
-            <li class="cult-journey-step cult-journey-path {{#if (eq node.level path.level)}}current{{else if node.isCurrent}}next{{else if (eq node.state 'completed')}}completed{{else}}future{{/if}}" {{#if (eq node.level path.level)}}aria-current="step"{{/if}}>
-              <span class="cult-level-node" aria-hidden="true"><svg class="cult-level-sigil" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><path d="M16 3h32l13 13v32L48 61H16L3 48V16Z"/><path class="cult-level-inlay" d="M18 8h28l10 10v28L46 56H18L8 46V18Z"/></svg><strong>{{node.level}}</strong></span>
-              <details class="cult-journey-entry" data-cult-section="{{path.key}}-level-{{node.level}}">
-                <summary><span class="cult-journey-main"><strong>{{node.name}}</strong><span class="cult-journey-caption">Nível {{node.level}}</span></span><span class="cult-journey-status">{{#if (eq node.level path.level)}}Atual{{else if node.isCurrent}}Próximo{{else if (eq node.state 'completed')}}Concluído{{else}}Futuro{{/if}}</span><svg class="cult-icon cult-journey-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary>
-                <div class="cult-journey-description"><h4>Benefícios</h4><p>{{node.description}}</p>{{#if node.req}}<dl class="cult-journey-requirements"><div><dt>Treino</dt><dd>{{node.req.dias}} dias</dd></div><div><dt>Custo</dt><dd>{{node.req.pt}} PC</dd></div><div><dt>Pílulas</dt><dd>{{node.req.pills}} de nível {{node.req.pillLevel}}</dd></div></dl>{{/if}}</div>
-              </details>
-            </li>
-          {{/each}}
-        </ol>
-      </details>
+      <div class="cult-references cult-frame">
+        {{#if path.current}}<details class="cult-disclosure" data-cult-section="{{path.key}}-current"><summary><span><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C3 17 2 10 3 5c5 0 8 3 9 7 1-4 4-7 9-7 1 5 0 12-9 16Z"/><path d="M12 12v9"/></svg>Benefícios do nível atual</span><span class="cult-summary-meta">Nível {{path.level}}</span><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div class="cult-disclosure-body cult-description">{{path.current.description}}</div></details>{{/if}}
+        <details class="cult-disclosure" data-cult-section="{{path.key}}-path">
+          <summary><span><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h6v-6h5V8h5M16 4l4 4-4 4"/></svg>{{path.ladderTitle}}</span><span class="cult-summary-meta">{{path.level}} de 10 etapas</span><svg class="cult-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary>
+          <ol class="cult-journey cult-disclosure-body" aria-label="Dez etapas {{path.article}}">
+            {{#each path.nodes as |node|}}
+              <li class="cult-journey-step cult-journey-path {{#if (eq node.level path.level)}}current{{else if node.isCurrent}}next{{else if (eq node.state 'completed')}}completed{{else}}future{{/if}}" {{#if (eq node.level path.level)}}aria-current="step"{{/if}}>
+                <span class="cult-level-node" aria-hidden="true"><svg class="cult-level-sigil" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><path d="M16 3h32l13 13v32L48 61H16L3 48V16Z"/><path class="cult-level-inlay" d="M18 8h28l10 10v28L46 56H18L8 46V18Z"/></svg><strong>{{node.level}}</strong></span>
+                <details class="cult-journey-entry" data-cult-section="{{path.key}}-level-{{node.level}}">
+                  <summary><span class="cult-journey-main"><strong>{{node.name}}</strong><span class="cult-journey-caption">Nível {{node.level}}</span></span><span class="cult-journey-status">{{#if (eq node.level path.level)}}Atual{{else if node.isCurrent}}Próximo{{else if (eq node.state 'completed')}}Concluído{{else}}Futuro{{/if}}</span><svg class="cult-icon cult-journey-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary>
+                  <div class="cult-journey-description"><h4>Benefícios</h4><p>{{node.description}}</p>{{#if node.req}}<dl class="cult-journey-requirements"><div><dt>Treino</dt><dd>{{node.req.dias}} dias</dd></div><div><dt>Custo</dt><dd>{{node.req.pt}} PC</dd></div><div><dt>Pílulas</dt><dd>{{node.req.pills}} de nível {{node.req.pillLevel}}</dd></div></dl>{{/if}}</div>
+                </details>
+              </li>
+            {{/each}}
+          </ol>
+        </details>
+      </div>
     </div>
   {{/each}}
 

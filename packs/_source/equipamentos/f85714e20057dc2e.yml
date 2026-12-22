@@ -21,7 +21,7 @@
   "system": {
     "identifier": "bastao-de-tres-secoes",
     "description": {
-      "value": "<p>Bastão articulado formado por três seções unidas por correntes.</p><p><strong>Configuração pendente:</strong> dano, tipo de dano, alcance, peso e preço serão definidos pelo Narrador.</p>",
+      "value": "<p>Bastão articulado formado por três seções unidas por correntes.</p>",
       "chat": ""
     },
     "source": {

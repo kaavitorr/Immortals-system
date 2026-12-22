@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades Especiais. <strong>Caminho:</strong> Cultivo do Corpo.</p><h2>Corpo Perfeito</h2><p><strong>Requisito:</strong> 8º Portão</p><p>Todos os seus ataques (Comuns) passam a causar 2d8 de dano no lugar do original, independente da arma. Você também recebe as seguintes características adicionais:</p><ul><li>Você pode usar qualquer técnica ou ataque (Comum) como Reação ao consumir um Ponto de Ação [1 ação] adicional;</li><li>Enquanto dentro de combate, você pode gastar 6 Pontos de Ação na ativação e 2 PE no início de cada um de seus turnos para receber a condição “Acelerado” por quanto tempo desejar.</li></ul><p><strong>Pendente:</strong> A manutenção de Acelerado usa 2 PE por turno, sigla ainda não esclarecida. Confirme a reserva de 2 PE para manter Acelerado.</p>"
+      "value": "<h2>Corpo Perfeito</h2><p><strong>Requisito:</strong> 8º Portão</p><p>Todos os seus ataques (Comuns) passam a causar 2d8 de dano no lugar do original, independente da arma. Você também recebe as seguintes características adicionais:</p><ul><li>Você pode usar qualquer técnica ou ataque (Comum) como Reação ao consumir um Ponto de Ação [1 ação] adicional;</li><li>Enquanto dentro de combate, você pode gastar 6 Pontos de Ação na ativação e 2 PE no início de cada um de seus turnos para receber a condição “Acelerado” por quanto tempo desejar.</li></ul>"
     },
     "activities": {
       "e62938807656154a": {
@@ -33,7 +33,7 @@
           "targets": []
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Habilidades Especiais. <strong>Caminho:</strong> Cultivo do Corpo.</p><h2>Corpo Perfeito</h2><p><strong>Requisito:</strong> 8º Portão</p><p>Todos os seus ataques (Comuns) passam a causar 2d8 de dano no lugar do original, independente da arma. Você também recebe as seguintes características adicionais:</p><ul><li>Você pode usar qualquer técnica ou ataque (Comum) como Reação ao consumir um Ponto de Ação [1 ação] adicional;</li><li>Enquanto dentro de combate, você pode gastar 6 Pontos de Ação na ativação e 2 PE no início de cada um de seus turnos para receber a condição “Acelerado” por quanto tempo desejar.</li></ul><p><strong>Pendente:</strong> A manutenção de Acelerado usa 2 PE por turno, sigla ainda não esclarecida. Confirme a reserva de 2 PE para manter Acelerado.</p><p><strong>Custo pendente — uso bloqueado:</strong> A manutenção de 2 PE ainda não tem reserva confirmada.</p>",
+          "value": "<h2>Corpo Perfeito</h2><p><strong>Requisito:</strong> 8º Portão</p><p>Todos os seus ataques (Comuns) passam a causar 2d8 de dano no lugar do original, independente da arma. Você também recebe as seguintes características adicionais:</p><ul><li>Você pode usar qualquer técnica ou ataque (Comum) como Reação ao consumir um Ponto de Ação [1 ação] adicional;</li><li>Enquanto dentro de combate, você pode gastar 6 Pontos de Ação na ativação e 2 PE no início de cada um de seus turnos para receber a condição “Acelerado” por quanto tempo desejar.</li></ul>",
           "chatFlavor": "Corpo Perfeito — Manter Corpo Perfeito Acelerado"
         },
         "duration": {

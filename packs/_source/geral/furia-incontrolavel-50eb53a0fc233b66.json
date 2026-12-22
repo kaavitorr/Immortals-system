@@ -1,0 +1,25 @@
+{
+  "_id": "50eb53a0fc233b66",
+  "name": "Fúria Incontrolável",
+  "img": "icons/magic/perception/eye-ringed-glow-angry-large-red.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-furia-incontrolavel",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Tudo é capaz de te irritar e provocar sua fúria, desde ataques que te causem dor até uma provocação infantil e que seja obviamente uma armadilha.</p><p>Você recebe 2 desvantagens em Salvaguardas contra Testes de Atributo de Sabedoria (Provocação) e não pode ser acalmado por Testes de Atributo.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!50eb53a0fc233b66"
+}

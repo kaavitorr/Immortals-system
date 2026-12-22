@@ -7,7 +7,7 @@ const WINDOW_ICONS = {
 };
 
 /** Keep native controls and part containers intact while arranging the 2.0 layout. */
-export function mountLegacy2Layout(element) {
+export function mountLegacy2Layout(element, actor) {
   const header = element.querySelector(".window-header");
   for ( const [action, paths] of Object.entries(WINDOW_ICONS) ) {
     const button = header?.querySelector(`[data-action="${action}"]`);
@@ -36,5 +36,5 @@ export function mountLegacy2Layout(element) {
   const navigation = element.querySelector(".jj2-tabs-nav");
   if ( attributes && attributes.parentElement !== main ) main.append(attributes);
   if ( navigation && navigation.parentElement !== main ) main.append(navigation);
-  mountSheetNavigation(element);
+  mountSheetNavigation(element, actor);
 }

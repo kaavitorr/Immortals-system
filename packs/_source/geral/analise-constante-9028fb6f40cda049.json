@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades Especiais. <strong>Caminho:</strong> Cultivo da Alma.</p><h2>Análise Constante</h2><p><strong>Requisito:</strong> 4º Revolução</p><p>Sua sensibilidade à alma e ao Qi é superior à de outras criaturas. Ao gastar 2 Pontos de Ação [2 ações] e 5 PQ, você pode escolher uma criatura no campo de batalha e analisá-la continuamente. Sempre que essa criatura estiver abaixo de você na ordem de Iniciativa, você recebe 2 vantagens contra ela. Esse efeito dura 1 minuto.</p><p><strong>Resolução:</strong> Marque a criatura escolhida e aplique duas vantagens apenas enquanto ela estiver abaixo na iniciativa.</p>"
+      "value": "<h2>Análise Constante</h2><p><strong>Requisito:</strong> 4º Revolução</p><p>Sua sensibilidade à alma e ao Qi é superior à de outras criaturas. Ao gastar 2 Pontos de Ação [2 ações] e 5 PQ, você pode escolher uma criatura no campo de batalha e analisá-la continuamente. Sempre que essa criatura estiver abaixo de você na ordem de Iniciativa, você recebe 2 vantagens contra ela. Esse efeito dura 1 minuto.</p>"
     },
     "activities": {
       "5d0f1c7a5eafb594": {
@@ -43,7 +43,7 @@
           ]
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Habilidades Especiais. <strong>Caminho:</strong> Cultivo da Alma.</p><h2>Análise Constante</h2><p><strong>Requisito:</strong> 4º Revolução</p><p>Sua sensibilidade à alma e ao Qi é superior à de outras criaturas. Ao gastar 2 Pontos de Ação [2 ações] e 5 PQ, você pode escolher uma criatura no campo de batalha e analisá-la continuamente. Sempre que essa criatura estiver abaixo de você na ordem de Iniciativa, você recebe 2 vantagens contra ela. Esse efeito dura 1 minuto.</p><p><strong>Resolução:</strong> Marque a criatura escolhida e aplique duas vantagens apenas enquanto ela estiver abaixo na iniciativa.</p>",
+          "value": "<h2>Análise Constante</h2><p><strong>Requisito:</strong> 4º Revolução</p><p>Sua sensibilidade à alma e ao Qi é superior à de outras criaturas. Ao gastar 2 Pontos de Ação [2 ações] e 5 PQ, você pode escolher uma criatura no campo de batalha e analisá-la continuamente. Sempre que essa criatura estiver abaixo de você na ordem de Iniciativa, você recebe 2 vantagens contra ela. Esse efeito dura 1 minuto.</p>",
           "chatFlavor": "Análise Constante — Análise Constante"
         },
         "duration": {

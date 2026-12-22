@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Combate Veloz.</p><h2>Evasão de Contra-Ataque</h2><p><strong>Requisito:</strong> Dispersar força</p><p>Uma vez por turno de cada criatura, quando ela errar uma Rolagem de Ataque corpo a corpo, seja Comum ou de Técnica, que tenha você como alvo, você pode, como Reação, realizar uma Rolagem de Ataque Comum contra ela com seu Custo de Ação reduzido em 1 Ponto de Ação [1 ação].</p><p>Cada ataque realizado dessa forma consome 1 PE.</p><p><strong>Resolução:</strong> Esta atividade paga apenas o acréscimo do talento. Aplique a alteração à técnica ou ataque escolhido e pague normalmente sua ativação; nenhuma cópia ou segundo dano é criado.</p><p><strong>Pendente:</strong> O custo de 1 PE por contra-ataque usa sigla ainda não esclarecida; não converter para Qi ou PA por suposição. Confirme a reserva de 1 PE por contra-ataque.</p>"
+      "value": "<h2>Evasão de Contra-Ataque</h2><p><strong>Requisito:</strong> Dispersar força</p><p>Uma vez por turno de cada criatura, quando ela errar uma Rolagem de Ataque corpo a corpo, seja Comum ou de Técnica, que tenha você como alvo, você pode, como Reação, realizar uma Rolagem de Ataque Comum contra ela com seu Custo de Ação reduzido em 1 Ponto de Ação [1 ação].</p><p>Cada ataque realizado dessa forma consome 1 PE.</p>"
     },
     "activities": {
       "7a08fee047d4c0a0": {
@@ -33,7 +33,7 @@
           "targets": []
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Combate Veloz.</p><h2>Evasão de Contra-Ataque</h2><p><strong>Requisito:</strong> Dispersar força</p><p>Uma vez por turno de cada criatura, quando ela errar uma Rolagem de Ataque corpo a corpo, seja Comum ou de Técnica, que tenha você como alvo, você pode, como Reação, realizar uma Rolagem de Ataque Comum contra ela com seu Custo de Ação reduzido em 1 Ponto de Ação [1 ação].</p><p>Cada ataque realizado dessa forma consome 1 PE.</p><p><strong>Resolução:</strong> Esta atividade paga apenas o acréscimo do talento. Aplique a alteração à técnica ou ataque escolhido e pague normalmente sua ativação; nenhuma cópia ou segundo dano é criado.</p><p><strong>Pendente:</strong> O custo de 1 PE por contra-ataque usa sigla ainda não esclarecida; não converter para Qi ou PA por suposição. Confirme a reserva de 1 PE por contra-ataque.</p><p><strong>Custo pendente — uso bloqueado:</strong> O custo de 1 PE ainda não tem reserva confirmada.</p>",
+          "value": "<h2>Evasão de Contra-Ataque</h2><p><strong>Requisito:</strong> Dispersar força</p><p>Uma vez por turno de cada criatura, quando ela errar uma Rolagem de Ataque corpo a corpo, seja Comum ou de Técnica, que tenha você como alvo, você pode, como Reação, realizar uma Rolagem de Ataque Comum contra ela com seu Custo de Ação reduzido em 1 Ponto de Ação [1 ação].</p><p>Cada ataque realizado dessa forma consome 1 PE.</p>",
           "chatFlavor": "Evasão de Contra-Ataque — Evasão de Contra-Ataque"
         },
         "duration": {

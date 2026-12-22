@@ -33,7 +33,7 @@
       {{#if editable}}<button type="button" class="jj2-origin-remove deletion-control item-control item-action" data-action="deleteDocument" data-item-id="{{ jj2.background.id }}" data-uuid="{{ jj2.background.uuid }}" data-tooltip="Remover Antecedente" aria-label="Remover Antecedente: {{ jj2.background.name }}">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="close" }}</button>{{/if}}
     </div>
     {{else}}
-    <button type="button" class="jj2-identity-card jj2-origin-card {{#if owner}}always-interactive{{/if}}" data-action="findItem" data-item-type="background" aria-label="Adicionar Antecedente" {{ disabled (not owner) }}><span class="jj2-identity-icon">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="cha" }}</span><span class="jj2-origin-content"><strong>Adicionar Antecedente</strong></span></button>
+    <button type="button" class="jj2-identity-card jj2-origin-card {{#if owner}}always-interactive{{/if}}" data-action="findItem" data-item-type="background" aria-label="Adicionar Antecedente" {{ disabled (not owner) }}><span class="jj2-identity-icon">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="cha" }}</span><span class="jj2-origin-content"><span class="iw-origin-kind">Antecedente</span><strong>Adicionar</strong></span></button>
     {{/if}}
     {{#if jj2.species}}
     <div class="jj2-origin-entry iw-species-entry" data-item-id="{{ jj2.species.id }}">
@@ -41,7 +41,7 @@
       {{#if editable}}<button type="button" class="jj2-origin-remove deletion-control item-control item-action" data-action="deleteDocument" data-item-id="{{ jj2.species.id }}" data-uuid="{{ jj2.species.uuid }}" data-tooltip="Remover Espécie" aria-label="Remover Espécie: {{ jj2.species.name }}">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="close" }}</button>{{/if}}
     </div>
     {{else}}
-    <button type="button" class="jj2-identity-card jj2-origin-card iw-species-entry {{#if owner}}always-interactive{{/if}}" data-action="findItem" data-item-type="race" aria-label="Adicionar Espécie" {{ disabled (not owner) }}><span class="jj2-identity-icon">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="cha" }}</span><span class="jj2-origin-content"><strong>Adicionar Espécie</strong></span></button>
+    <button type="button" class="jj2-identity-card jj2-origin-card iw-species-entry {{#if owner}}always-interactive{{/if}}" data-action="findItem" data-item-type="race" aria-label="Adicionar Espécie" {{ disabled (not owner) }}><span class="jj2-identity-icon">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="cha" }}</span><span class="jj2-origin-content"><span class="iw-origin-kind">Espécie</span><strong>Adicionar</strong></span></button>
     {{/if}}
   </div>
   {{#if (and editable jj2.backgroundBenefits.pending)}}
@@ -50,9 +50,10 @@
     <button type="button" class="jj2-action" data-action="backgroundReceiveBenefits" data-item-id="{{ jj2.background.id }}">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="inventory" }}Concluir benefícios</button>
   </aside>
   {{/if}}
-  {{> "systems/Immortals-system/templates/actors/parts/jj2-resistances.hbs" }}
-  <section class="jj2-extra-resources" aria-label="Recursos Extras">
-    <header class="jj2-page-heading jj2-manga-heading jj2-extras-heading iw-tab-heading"><h2>{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="energy" }}Recursos Extras</h2>{{#if owner}}<button type="button" class="jj2-action always-interactive" data-action="jj2ResourceConfig" aria-label="Adicionar recurso">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="add" }}Adicionar</button>{{/if}}</header>
+  {{> "systems/Immortals-system/templates/actors/parts/jj2-resistances.hbs" showCount=true }}
+  <details class="jj2-extra-resources" data-iw-summary="extras">
+    <summary>Recursos extras</summary>
+    {{#if owner}}<button type="button" class="jj2-action always-interactive" data-action="jj2ResourceConfig" aria-label="Adicionar recurso">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="add" }}Adicionar</button>{{/if}}
     <div class="jj2-extra-resource-grid">
       {{#each jj2.extraResources}}{{#unless (eq id "reverseEnergy")}}
       <article class="jj2-extra-card" data-resource-id="{{ id }}">
@@ -79,5 +80,5 @@
       </article>
       {{/if}}
     </div>
-  </section>
+  </details>
 </section>

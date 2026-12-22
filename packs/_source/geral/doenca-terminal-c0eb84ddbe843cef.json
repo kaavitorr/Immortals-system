@@ -1,0 +1,25 @@
+{
+  "_id": "c0eb84ddbe843cef",
+  "name": "Doença Terminal",
+  "img": "icons/skills/wounds/illness-disease-glowing-green.webp",
+  "type": "feat",
+  "folder": "4712eae82f754baa",
+  "system": {
+    "identifier": "desvantagem-doenca-terminal",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você sofre de uma doença terrível e incurável, que consome lentamente sua vitalidade. No passado, você já foi muito mais forte do que é hoje, mas seu corpo está em constante declínio.</p><p>Sempre que você cair a 0 Pontos de Vida e receber mais da metade dos seus Pontos de Ferida em dano, você perde permanentemente 1 ponto do atributo Constituição. Caso esse atributo chegue a 0, o personagem morre.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 5
+    }
+  },
+  "_key": "!items!c0eb84ddbe843cef"
+}

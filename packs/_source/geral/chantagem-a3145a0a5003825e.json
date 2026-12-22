@@ -1,0 +1,25 @@
+{
+  "_id": "a3145a0a5003825e",
+  "name": "Chantagem",
+  "img": "icons/sundries/documents/envelope-sealed-red-tan.webp",
+  "type": "feat",
+  "folder": "4d12f45ab4daa824",
+  "system": {
+    "identifier": "desvantagem-chantagem",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Alguém de grande influência tem um segredo seu, um objeto importante ou mantém como refém uma pessoa muito preciosa para você (deve ser previamente combinado com o Narrador).</p><p>De tempos em tempos, emissários dessa pessoa surgem para instruí-lo a cumprir demandas, as quais podem acarretar sérios perigos ou entrar em conflito com seus princípios.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 3
+    }
+  },
+  "_key": "!items!a3145a0a5003825e"
+}

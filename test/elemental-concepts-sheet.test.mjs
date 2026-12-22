@@ -1,8 +1,50 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {prepareElementalConceptsContext,elementalConceptActions} from '../module/applications/actor/jj/elemental-concepts-sheet.mjs';
+import {conceptTrainingState} from '../module/systems/elemental-concepts.mjs';
 globalThis.game={settings:{get:(_s,k)=>k==='rulesetVersion'?'2.0':false},user:{isGM:false}};globalThis.CONFIG={JUJUTSU:{trainingPoints:{criacao:10}}};
 const makeActor=()=>{const a={uuid:'element-test',isOwner:true,name:'Cultivador',itemTypes:{},effects:[],getFlag:()=>undefined,system:{details:{level:1},energy:{total:100,generated:100},cultivation:{rank:6,points:11,illumination:0,spentTrainingPoints:0},legacy2:{pontos:{gastos:0}},conceitos:{},elementAbilities:{}}};a.update=async updates=>{a.writes=(a.writes??0)+1;for(const [key,value]of Object.entries(updates)){let t=a;const p=key.split('.');for(const k of p.slice(0,-1))t=t[k]??={};t[p.at(-1)]=structuredClone(value);}};return a;};
 const dialogs=value=>{globalThis.foundry={applications:{api:{DialogV2:{wait:async()=>value,confirm:async()=>true}}}};globalThis.ui={notifications:{warn:()=>{},info:()=>{}}};globalThis.ChatMessage={getSpeaker:()=>({}),create:async()=>{}};};
+
+test('a training quote uses the PC balance for the minimum PI, independently of ability points',()=>{
+  const actor=makeActor();
+  actor.type='character';
+  actor.system.conceitos.fogo={level:6};
+  actor.system.energy.generated=120;
+  Object.assign(actor.system.cultivation,{points:1,illumination:2});
+  const view=()=>prepareElementalConceptsContext.call({actor,isEditable:true},{}).elemental.elements.find(e=>e.id==='fogo');
+  const fire=view();
+  assert.equal(fire.available,6);
+  assert.equal(fire.ptCost,7);
+  assert.equal(fire.minimumPI,2);
+  assert.equal(fire.supportRequired,true);
+  assert.equal(fire.canTrain,true);
+  assert.equal(conceptTrainingState(actor,'fogo',{points:1,piSpent:fire.minimumPI-1}).canPrepare,false);
+  assert.equal(conceptTrainingState(actor,'fogo',{points:1,piSpent:fire.minimumPI}).canPrepare,true);
+  actor.system.cultivation.illumination=1;
+  assert.equal(view().canTrain,false);
+  assert.equal(view().minimumPI,0);
+  actor.system.conceitos.fogo.failures={7:3};
+  assert.equal(view().minimumPI,0);
+  assert.equal(view().canTrain,true);
+  assert.equal(actor.writes,undefined);
+});
+
+test('a quote distinguishes read-only access, a missing resource and a paused job',()=>{
+  const actor=makeActor();
+  actor.type='character';
+  actor.system.conceitos.fogo={level:2};
+  actor.flags={'Immortals-system':{elementalSpecialization:'fogo'}};
+  const view=isEditable=>prepareElementalConceptsContext.call({actor,isEditable},{}).elemental.elements.find(e=>e.id==='fogo');
+  assert.equal(view(false).canTrain,false);
+  assert.match(view(false).hint,/leitura/);
+  assert.equal(view(true).specialized,true);
+  actor.system.energy.generated=0;
+  assert.match(view(true).hint,/Qi Refinado/);
+  actor.flags['Immortals-system'].elementalTrainingJobs={fogo:{targetLevel:3,remainingDays:1,paused:true}};
+  assert.equal(view(true).trainingDays,'1 dia restante');
+  assert.equal(view(true).canTrain,false);
+  assert.equal(actor.writes,undefined);
+});
 test('the native tab exposes all concepts, independent cultivation credit and earned abilities without free-point inputs',()=>{const a=makeActor();a.system.conceitos.fogo={level:1};const c=prepareElementalConceptsContext.call({actor:a,isEditable:true},{},{}).elemental;assert.equal(c.groups.length,3);assert.equal(c.groups.flatMap(g=>g.elements).length,13);assert.equal(c.pt,11);assert.equal(c.abilityGroups.length,13);assert.equal(c.abilityGroups[0].abilities.length,4);const readOnly=prepareElementalConceptsContext.call({actor:a,isEditable:false},{},{}).elemental;assert.equal(readOnly.editable,false);assert(readOnly.groups.flatMap(g=>g.elements).every(e=>!e.canTrain));});
 test('training rolls Controle de Qi and persists resource consumption with progress in one write',async()=>{dialogs({pi:0});const a=makeActor();a.rollSkill=async config=>{assert.equal(config.skill,'arc');assert.equal(config.ability,'con');assert.equal(config.legacy2.elementalTraining,true);return [{total:20}];};await elementalConceptActions.trainElementalConcept.call({actor:a,isEditable:true},{},{dataset:{element:'fogo'}});assert.equal(a.writes,1);assert.equal(a.system.conceitos.fogo.level,0);assert.equal(a.flags["Immortals-system"].elementalTrainingJobs.fogo.totalDays,3);assert.equal(a.flags["Immortals-system"].elementalTrainingJobs.fogo.remainingDays,2);assert.equal(a.system.energy.generated,85);assert.equal(a.system.energy.total,100);assert.equal(a.system.cultivation.spentTrainingPoints,1);assert.equal(a.system.cultivation.points,10);});
 test('cancelled dialogs and cancelled rolls spend nothing; read-only sheets never ask or roll',async()=>{dialogs(null);const a=makeActor();a.rollSkill=async()=>{throw Error('unexpected roll')};await elementalConceptActions.trainElementalConcept.call({actor:a,isEditable:true},{},{dataset:{element:'fogo'}});assert.equal(a.writes,undefined);dialogs({pi:0});a.rollSkill=async()=>null;await elementalConceptActions.trainElementalConcept.call({actor:a,isEditable:true},{},{dataset:{element:'fogo'}});assert.equal(a.writes,undefined);a.rollSkill=async()=>{throw Error('unexpected roll')};await elementalConceptActions.trainElementalConcept.call({actor:a,isEditable:false},{},{dataset:{element:'fogo'}});assert.equal(a.writes,undefined);});

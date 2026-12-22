@@ -270,11 +270,61 @@ async function apagarEfeitoSemCorrida(actor, efeito) {
   finally { remocoesEmCurso.delete(efeito); }
 }
 
+function exhaustionLevel(actor) {
+  const effect = actor.effects.find(e => e.statuses?.has("jj-exausto"));
+  return effect ? Number(effect.getFlag?.("Immortals-system", "exaustoNivel") ?? 1) : 0;
+}
+
+// A busca pertence à janela da ficha e sobrevive à recriação da aba após um clique.
+const conditionQueries = new WeakMap();
+function bindConditionSearch(element, section) {
+  const input = section.querySelector(".iw-condition-search input");
+  const empty = section.querySelector(".iw-conditions-empty");
+  const normalize = value => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
+  const groups = Array.from(section.querySelectorAll(".jj-cond-grupo"), group => ({
+    group, name: normalize(group.dataset.grupo),
+    entries: Array.from(group.querySelectorAll(".jj-cond-item"), button => ({
+      button, name: normalize(button.querySelector("span").textContent)
+    }))
+  }));
+  const filter = () => {
+    const query = normalize(input.value);
+    let matches = 0;
+    for ( const { group, name, entries } of groups ) {
+      const matchGroup = name.includes(query);
+      let visible = 0;
+      for ( const entry of entries ) {
+        entry.button.hidden = !matchGroup && !entry.name.includes(query);
+        if ( !entry.button.hidden ) visible++;
+      }
+      group.hidden = !visible;
+      matches += visible;
+    }
+    empty.hidden = matches > 0;
+    conditionQueries.set(element, input.value);
+  };
+  input.value = conditionQueries.get(element) ?? "";
+  if ( input.value ) filter();
+  input.addEventListener("input", filter);
+  input.addEventListener("keydown", event => {
+    if ( event.key === "Enter" ) event.preventDefault();
+    if ( event.key !== "Escape" || !input.value ) return;
+    event.preventDefault();
+    event.stopPropagation();
+    input.value = "";
+    filter();
+  });
+}
+
 export function injectJJConditions(element, actor) {
   // Só age na aba effects
   const effectsTab = element.querySelector('.tab[data-tab="effects"]');
   if ( !effectsTab ) return;
   const modern = effectsTab.classList.contains("jj2-effects-page");
+  const character = modern && actor.type === "character";
+  const activeStatuses = new Set(actor.statuses ?? []);
+  const activeCount = character ? JJ2_CONDITIONS.filter(c => activeStatuses.has(c.id)).length : 0;
+  const activeLabel = activeCount === 1 ? "1 ativa" : activeCount + " ativas";
 
   // Esconder seção nativa de condições
   const nativeSections = effectsTab.querySelectorAll(".conditions, .conditions-list");
@@ -287,7 +337,7 @@ export function injectJJConditions(element, actor) {
   // Evitar injeção duplicada
   if ( effectsTab.querySelector(".jj-conditions-section") ) {
     // Atualizar estado ativo das condições existentes
-    const activeStatuses = new Set(actor.statuses ?? []);
+    if ( character ) effectsTab.querySelector(".iw-condition-count").textContent = activeLabel;
     effectsTab.querySelectorAll(".jj-cond-item").forEach(item => {
       item.classList.toggle("active", activeStatuses.has(item.dataset.condId));
       if ( modern ) {
@@ -297,8 +347,7 @@ export function injectJJConditions(element, actor) {
       }
       // Exausto: badge de níveis (cargas) no chip
       if ( item.dataset.condId === "jj-exausto" ) {
-        const efeito = actor.effects.find(e => e.statuses?.has("jj-exausto"));
-        const nivel = Number(efeito?.getFlag?.("Immortals-system", "exaustoNivel") ?? 0);
+        const nivel = exhaustionLevel(actor);
         const badge = item.querySelector(".jj-cond-nivel");
         if ( badge ) { badge.textContent = nivel > 0 ? `${nivel}×` : ""; badge.hidden = nivel <= 0; }
       }
@@ -310,8 +359,6 @@ export function injectJJConditions(element, actor) {
     }
     return;
   }
-
-  const activeStatuses = new Set(actor.statuses ?? []);
 
   /* ── Condições de Ações: modificadores de Pontos de Ação ────────────────────
    * Aplicados como changes do efeito, reduzindo (ou zerando) o pool de PA
@@ -332,7 +379,6 @@ export function injectJJConditions(element, actor) {
    * restaurada pela própria ficha no _onRender (após o mount completo) —
    * restaurar por tentativa temporária perde a posição quando o conteúdo
    * ainda está montando (o navegador clampa o scrollTop). */
-  const scrollsPendentes = (globalThis.__jjScrollCondicoes ??= new Map());
   const seletorCaminho = el => {
     const partes = [];
     let atual = el;
@@ -362,8 +408,7 @@ export function injectJJConditions(element, actor) {
         data-tooltip="${cond.desc}" data-tooltip-direction="UP"
         ${cond.reference ? `data-jj-ref="${cond.reference}"` : ""}>
         ${legacy2ConditionIcon(cond.id)}<span>${cond.label}</span>${cond.id === "jj-exausto" ? (() => {
-          const efeito = actor.effects.find(e => e.statuses?.has("jj-exausto"));
-          const nivel = Number(efeito?.getFlag?.("Immortals-system", "exaustoNivel") ?? (efeito ? 1 : 0));
+          const nivel = exhaustionLevel(actor);
           return `<span class="jj-cond-nivel"${nivel <= 0 ? " hidden" : ""}>${nivel > 0 ? `${nivel}×` : ""}</span>`;
         })() : ""}<span class="jj2-condition-state">${legacy2ConditionIcon("selected")}</span>
       </button>`;
@@ -382,9 +427,14 @@ export function injectJJConditions(element, actor) {
   // condições — os changes de actions.max negativos/override são filtrados.
   const cambiosCondicao = condId => gameConditionChanges(actor, condId);
   section.innerHTML = modern ? `
-    <div class="jj-cond-header"><span>${legacy2ConditionIcon("conditions")}<strong>Condições</strong></span>
+    <div class="jj-cond-header"><span>${legacy2ConditionIcon("conditions")}<strong>Condições</strong>
+      ${character ? `<output class="iw-condition-count" aria-label="Condições ativas">${activeLabel}</output>` : ""}</span>
+      ${character ? `<label class="iw-condition-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" class="always-interactive" aria-label="Buscar condição ou grupo" placeholder="Buscar condição" autocomplete="off">
+      </label>` : ""}
       <button type="button" class="jj-cond-custom-btn ${donoEditor ? "always-interactive" : ""}" aria-label="Adicionar condição customizada" ${actor.isOwner === false ? "disabled" : ""}>${legacy2ConditionIcon("add")}Adicionar</button>
     </div>
+    ${character ? '<p class="iw-conditions-empty" role="status" hidden>Nenhuma condição encontrada.</p>' : ""}
     ${kokusenMargens ? `
     <div class="jj-kokusen-margens" data-tooltip="Kokusen (Fulgor Negro): em um ataque com resultado natural ≥ Principal, role o dado secundário — igual ou acima da Secundária ativa o Kokusen (dano base ×2,5). Depois da primeira ativação no encontro, todo natural ≥ Principal ativa direto. Com Fulgor Certeiro, a Secundária efetiva nunca passa de 11.">
       <span>⚡ Kokusen</span>
@@ -393,7 +443,7 @@ export function injectJJConditions(element, actor) {
     </div>` : ""}
     ${JJ2_CONDITION_GROUPS.map(grupo => `
     <div class="jj-cond-grupo" data-grupo="${grupo.nome}">
-      <div class="jj-cond-grupo-titulo" data-tooltip="${grupo.desc}" data-tooltip-direction="UP">${grupo.nome}</div>
+      <div class="jj-cond-grupo-titulo" data-tooltip="${grupo.desc}" data-tooltip-direction="UP">${character ? grupo.nome[0] + grupo.nome.slice(1).toLowerCase() : grupo.nome}</div>
       <div class="jj-cond-grid">${grupo.condicoes.map(itemHTML).join("")}</div>
     </div>`).join("")}` : `
     <div class="jj-cond-header">
@@ -411,6 +461,8 @@ export function injectJJConditions(element, actor) {
           <span>${cond.label}</span>
         </div>`).join("")}
     </div>`;
+
+  if ( character ) bindConditionSearch(element, section);
 
   // Margens do Kokusen: gravação imediata nas flags (clamp 1–20).
   section.querySelectorAll("[data-kokusen]").forEach(input => input.addEventListener("change", async () => {
@@ -434,12 +486,13 @@ export function injectJJConditions(element, actor) {
         ui.notifications.warn(`${cond.label}: ${actor.name} é imune a esta condição (peculiaridade).`);
         return;
       }
-      const scroll = guardarScroll();
+      guardarScroll();
       // Exausto: ACUMULÁVEL — cada clique adiciona +1 nível (máx. 6),
       // −1,5 m de deslocamento por nível.
       if ( condId === "jj-exausto" && isActive ) {
         const existente = actor.effects.find(e => e.statuses?.has(condId));
-        const nivel = Number(existente?.getFlag?.("Immortals-system", "exaustoNivel") ?? 1);
+        if ( !existente ) return;
+        const nivel = Number(existente.getFlag?.("Immortals-system", "exaustoNivel") ?? 1);
         if ( nivel >= 6 ) { ui.notifications.info("Exausto já está no máximo de 6 níveis."); return; }
         const novoNivel = nivel + 1;
         await existente.update({
@@ -480,21 +533,20 @@ export function injectJJConditions(element, actor) {
     });
 
     // Clique-direito: Exausto perde 1 nível; outras condições são removidas.
-    section.querySelectorAll(".jj-cond-item").forEach(el => {
-      el.addEventListener("contextmenu", async (ev) => {
-        ev.preventDefault();
-        if ( modern && actor.isOwner === false ) return;
-        const condId = el.dataset.condId;
-        const existente = actor.effects.find(e => e.statuses?.has(condId));
-        if ( !existente ) return;
-        if ( condId !== "jj-exausto" ) { await apagarEfeitoSemCorrida(actor, existente); return; }
-        const nivel = Number(existente.getFlag?.("Immortals-system", "exaustoNivel") ?? 1);
-        const novoNivel = nivel - 1;
-        if ( novoNivel <= 0 ) await apagarEfeitoSemCorrida(actor, existente);
-        else await existente.update({
-          changes: [{ key: "system.attributes.movement.walk", mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: -(1.5 * novoNivel) }],
-          "flags.Immortals-system.exaustoNivel": novoNivel
-        });
+    el.addEventListener("contextmenu", async (ev) => {
+      ev.preventDefault();
+      if ( modern && actor.isOwner === false ) return;
+      const condId = el.dataset.condId;
+      const existente = actor.effects.find(e => e.statuses?.has(condId));
+      if ( !existente ) return;
+      guardarScroll();
+      if ( condId !== "jj-exausto" ) { await apagarEfeitoSemCorrida(actor, existente); return; }
+      const nivel = Number(existente.getFlag?.("Immortals-system", "exaustoNivel") ?? 1);
+      const novoNivel = nivel - 1;
+      if ( novoNivel <= 0 ) await apagarEfeitoSemCorrida(actor, existente);
+      else await existente.update({
+        changes: [{ key: "system.attributes.movement.walk", mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: -(1.5 * novoNivel) }],
+        "flags.Immortals-system.exaustoNivel": novoNivel
       });
     });
   });

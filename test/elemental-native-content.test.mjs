@@ -104,6 +104,24 @@ test('Qi Afiado keeps its explicit Fortitude save while Constitution effects sta
 });
 
 
-test('Letargia explains automatic linked Void conversion without a second Qi cost',()=>{const item=feat('escuridao','letargia',3);assert.match(item.system.description.value,/ataque preparado usa dano de Vazio/);assert.match(item.system.description.value,/sem outro custo de Qi/);});
+test('Letargia keeps the single-cost activation note separate from the ability description',()=>{
+ const item=feat('escuridao','letargia',3);
+ const notes=item.flags['Immortals-system'].elementalAutomation.manual.join(' ');
+ assert.match(notes,/ataque preparado usa dano de Vazio/);
+ assert.match(notes,/sem outro custo de Qi/);
+ assert.match(item.system.description.value,/3 Pontos de Qi.*Vazio.*Letárgico.*Salvaguarda de Constituição/);
+});
+
+test('elemental items and their tier-specific activities omit automation notes',()=>{
+ for(const [element,entries] of Object.entries(ELEMENT_ABILITIES))for(const ability of entries){
+  for(const tier of ability.level10?[1]:[1,2,3]){
+   const item=feat(element,ability.id,tier);
+   for(const desc of [item.system.description,...activities(item).map(a=>a.description)]){
+    assert.doesNotMatch(desc.value,/Resolução:|Regra pendente:|confere esse prazo manualmente/i);
+   }
+  }
+ }
+ assert.match(feat('madeira','coracaoMadeira').system.description.value,/30 dias.*1\/100.*10 anos/);
+});
 
 test('Letargia arms a linked attack instead of granting an independent free condition save',()=>{const source=feat('escuridao','letargia',2),a=find(source,'save');assert.equal(a.type,'utility');assert.equal(a.flags['Immortals-system'].elementalActivity.dcBonus,2);assert.equal(a.conditions?.length??0,0);});

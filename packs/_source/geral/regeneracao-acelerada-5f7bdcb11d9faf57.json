@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades Especiais. <strong>Caminho:</strong> Cultivo do Corpo.</p><h2>Regeneração Acelerada</h2><p><strong>Requisito:</strong> 7º Portão</p><p>Enquanto estiver em combate, você recupera uma quantidade de Pontos de Vida igual ao seu valor de Constituição no início de cada um de seus Turnos. Esse efeito é encerrado caso seus Pontos de Vida sejam reduzidos a 0.</p><p>Fora de combate, você recupera 1 Ponto de Vida a cada 6 segundos.</p><p><strong>Resolução:</strong> A regeneração exige mais de 0 PV e usa os limites de Vida atuais; acompanhe a recuperação fora do combate com o narrador.</p>"
+      "value": "<h2>Regeneração Acelerada</h2><p><strong>Requisito:</strong> 7º Portão</p><p>Enquanto estiver em combate, você recupera uma quantidade de Pontos de Vida igual ao seu valor de Constituição no início de cada um de seus Turnos. Esse efeito é encerrado caso seus Pontos de Vida sejam reduzidos a 0.</p><p>Fora de combate, você recupera 1 Ponto de Vida a cada 6 segundos.</p>"
     },
     "activities": {}
   },

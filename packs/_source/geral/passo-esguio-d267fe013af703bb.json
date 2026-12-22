@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Corpo de Guerreiro.</p><h2>Passo Esguio</h2><p>Como uma Reação a uma Ação que tenha você como alvo, você pode gastar 1 Ponto de Ação [1 ação] e 2 Pontos de Qi para se mover até metade do seu Deslocamento.</p><p>Caso esse movimento faça com que você saia do alcance da Ação, ela é cancelada sem consumir nada.</p><p><strong>Resolução:</strong> Escolha e mova até metade do deslocamento. Se sair do alcance da ação desencadeadora, o narrador cancela essa ação sem cobrá-la; este custo de reação permanece pago.</p>"
+      "value": "<h2>Passo Esguio</h2><p>Como uma Reação a uma Ação que tenha você como alvo, você pode gastar 1 Ponto de Ação [1 ação] e 2 Pontos de Qi para se mover até metade do seu Deslocamento.</p><p>Caso esse movimento faça com que você saia do alcance da Ação, ela é cancelada sem consumir nada.</p>"
     },
     "activities": {
       "1446acd6442019d8": {
@@ -43,7 +43,7 @@
           ]
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Corpo de Guerreiro.</p><h2>Passo Esguio</h2><p>Como uma Reação a uma Ação que tenha você como alvo, você pode gastar 1 Ponto de Ação [1 ação] e 2 Pontos de Qi para se mover até metade do seu Deslocamento.</p><p>Caso esse movimento faça com que você saia do alcance da Ação, ela é cancelada sem consumir nada.</p><p><strong>Resolução:</strong> Escolha e mova até metade do deslocamento. Se sair do alcance da ação desencadeadora, o narrador cancela essa ação sem cobrá-la; este custo de reação permanece pago.</p>",
+          "value": "<h2>Passo Esguio</h2><p>Como uma Reação a uma Ação que tenha você como alvo, você pode gastar 1 Ponto de Ação [1 ação] e 2 Pontos de Qi para se mover até metade do seu Deslocamento.</p><p>Caso esse movimento faça com que você saia do alcance da Ação, ela é cancelada sem consumir nada.</p>",
           "chatFlavor": "Passo Esguio — Passo Esguio"
         },
         "duration": {

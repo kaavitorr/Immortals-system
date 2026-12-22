@@ -1,0 +1,848 @@
+/* Imported by wuxia-sheet.css. Scope above the shared PC/NPC rules that follow the imports. */
+.application.dnd5e2.sheet.actor.character.iw-wuxia.jj2-ruptura {
+  --tinta-canvas: #1b1c1e;
+  --tinta-side: #171819;
+  --tinta-head: #212224;
+  --tinta-line: #ffffff17;
+  --tinta-muted: #aeb5bd;
+  --tinta-text: #e6e8ea;
+  --tinta-accent: #d0ba95;
+  --tinta-hover: #d2b58711;
+
+  &:not(.iw-no-art):not(.iw-no-ornaments) {
+    --tinta-saves-art: url("../assets/wuxia/frames/ink-valley.svg");
+    --tinta-card-ink: url("../assets/wuxia/frames/ink-sweep.svg");
+    --tinta-frame: url("../assets/wuxia/frames/ink-edge.svg");
+    --tinta-stroke: url("../assets/wuxia/frames/ink-stroke.svg");
+    --tinta-divider-size: 3px;
+    .jj2-identity-grid {
+      :is(.jj2-main-style, .jj2-identity-style) { --tinta-emblem: url("../assets/wuxia/tabs-pintadas-v1/cultivo.webp"); }
+      .jj2-origin-card { --tinta-emblem: url("../assets/wuxia/tabs-neutras-v2/biografia.webp"); }
+      .iw-species-entry .jj2-identity-icon { --tinta-emblem: url("../assets/wuxia/tabs-neutras-v2/resumo.webp"); }
+      .jj2-identity-icon > .jj2-icon { display: none; }
+    }
+  }
+
+  /* Limit palette changes to the chrome and the individual pages. */
+  :is(.window-header, .iw-sheet-index, .iw-tabs-panel, .iw-comfort-panel,
+      .jj2-hero, .jj2-sidebar, .jj2-tabs-nav, .tab-body > .tab:not(.jj2-summary),
+      .jj2-summary > :not(.jj2-saves)) {
+    --iw-color-ink: var(--tinta-canvas);
+    --iw-color-panel: var(--tinta-head);
+    --iw-color-raised: #252628;
+    --iw-color-deep: var(--tinta-side);
+    --iw-color-recess: #121315;
+    --iw-color-selected: #3a3732;
+    --iw-color-hover: #31302d;
+    --iw-color-line-faint: var(--tinta-line);
+    --iw-color-line: #393a3d;
+    --iw-color-line-strong: #535457;
+    --iw-color-text: var(--tinta-text);
+    --iw-color-muted: var(--tinta-muted);
+    --iw-color-accent: var(--tinta-accent);
+    --iw-color-bronze: var(--tinta-accent);
+    --iw-color-accent-muted: #9f9079;
+    --iw-color-accent-bright: #e0d1b7;
+    --iw-color-bronze-shadow: #49453e;
+    --iw-bg: var(--tinta-canvas);
+    --iw-deep: var(--tinta-side);
+    --iw-raised: var(--iw-color-raised);
+    --iw-line: var(--iw-color-line);
+    --iw-faint: var(--tinta-line);
+    --iw-secondary: var(--tinta-muted);
+    --iw-text: var(--tinta-text);
+    --iw-gold: var(--tinta-accent);
+    --iw-jade: var(--tinta-accent);
+    color: var(--tinta-text);
+  }
+  .window-header { background: var(--tinta-side); border-color: var(--tinta-line); }
+  .window-header :is(.iw-fold-header, .iw-tabs-config, .iw-comfort-toggle, .iw-index-toggle) {
+    background: transparent;
+    color: var(--tinta-muted);
+    border-color: transparent;
+  }
+  .window-content {
+    background: var(--tinta-canvas) !important;
+    border-color: var(--tinta-line);
+    box-shadow: none;
+    &::after { background: var(--tinta-canvas); border-color: var(--tinta-line); }
+  }
+  .jj2-tabs-nav > button.item {
+    background: var(--tinta-head);
+    border-color: transparent;
+    border-left: 2px solid transparent;
+    box-shadow: none;
+    &.active { background: var(--iw-color-selected); border-left-color: var(--tinta-accent); }
+    &.active::before { display: none; }
+    &:hover { background: var(--iw-color-hover); }
+    > .iw-tab-art { filter: grayscale(.78); width: 31px; height: 31px; }
+  }
+
+  /* Keep the portrait independent from the sidebar width. */
+  .jj2-hero {
+    --tinta-resource-gap: 16px;
+    grid-template-columns: 148px minmax(0,1fr) 181px;
+    align-items: center;
+    gap: 18px;
+    min-height: 160px;
+    padding: 10px 16px;
+    background: var(--tinta-head);
+    border: 1px solid var(--tinta-line);
+    border-image: var(--tinta-frame, none) 28 / 27px;
+    border-radius: 3px;
+    font-variant-numeric: tabular-nums;
+    &::before, &::after, .jj2-hero-art::before, .jj2-hero-art::after { content: none; }
+    .jj2-hero-art {
+      align-self: center;
+      aspect-ratio: 1;
+      width: 100%;
+      min-height: 0;
+      padding: 0;
+      border: none;
+      border-radius: 2px;
+      outline: 1px solid color-mix(in srgb, var(--tinta-accent) 35%, transparent);
+      outline-offset: 2px;
+      background: var(--tinta-side);
+    }
+    .jj2-portrait { inset: 0; width: 100%; height: 100%; }
+    .jj2-portrait :is(img, video) { display: block; border-radius: 2px; filter: saturate(.78); }
+    .jj2-portrait.token :is(img, video) { object-fit: contain; object-position: center; }
+    .jj2-portrait-toggle { top: 4px; right: 4px; }
+    .jj2-hero-identity {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto;
+      align-items: center;
+      gap: 8px var(--tinta-resource-gap);
+      padding: 0;
+      &::before {
+        content: "";
+        position: absolute;
+        grid-column: 2;
+        inset: 0 auto 0 0;
+        border-left: 1px solid var(--tinta-line);
+        pointer-events: none;
+      }
+    }
+    .jj2-nameplate { margin: 0; min-width: 0; }
+    .jj2-nameplate .document-name {
+      margin: 0;
+      padding: 0;
+      color: #faf3e6;
+      font: 600 29px/1.2 "Segoe UI", Arial, sans-serif;
+      letter-spacing: -.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .jj2-header-meta {
+      display: flex;
+      align-items: center;
+      justify-self: center;
+      padding-left: var(--tinta-resource-gap);
+      margin: 0;
+      gap: 10px;
+      max-width: 210px;
+      font-size: 13px;
+      > span { color: var(--tinta-text); overflow-wrap: anywhere; }
+      .iw-class-level {
+        border-left: 1px solid var(--iw-color-bronze-shadow);
+        padding-left: 10px;
+        color: var(--tinta-accent);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+    }
+    .jj2-hero-actions {
+      align-items: center;
+      justify-content: center;
+      align-self: stretch;
+      gap: 14px;
+      padding: 0 0 0 var(--tinta-resource-gap);
+      border-left: 1px solid var(--tinta-line);
+    }
+    .iw-wuxia-realm {
+      --tinta-title-gap: 6px;
+      --tinta-title-size: 13px;
+      --tinta-stroke-width: 18px;
+      grid-template-columns: auto auto;
+      justify-content: center;
+      text-align: center;
+      gap: 6px 10px;
+      max-width: 100%;
+      > :is(span:first-child, strong) { grid-column: 1 / -1; }
+      strong {
+        color: var(--iw-color-accent-bright);
+        font: 600 19px/1.2 "Segoe UI", sans-serif;
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+      }
+      small { text-align: right; }
+      .iw-illumination {
+        padding-left: 10px;
+        text-align: left;
+        border-left: 1px solid var(--iw-color-bronze-shadow);
+        font-weight: 600;
+      }
+    }
+    .jj2-rests {
+      position: static;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+      gap: 6px;
+      button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: auto;
+        padding: 0 6px;
+        height: 32px;
+        border: 1px solid var(--iw-color-line);
+        border-radius: 3px;
+        background: var(--tinta-side);
+        color: var(--tinta-text);
+        font: 400 12px/1.3 "Segoe UI", sans-serif;
+        text-transform: none;
+        box-shadow: none;
+        .jj2-icon { width: 15px; height: 15px; color: var(--tinta-accent); }
+        &:is(:hover,:focus-visible) { border-color: var(--iw-color-accent-muted); }
+      }
+      [data-action="rest"] { flex: 1 1 0; }
+      &:has([data-action="jj2Creation"]) button { padding-inline: 4px; gap: 3px; }
+    }
+    .jj2-hero-resources {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: subgrid;
+      align-items: center;
+      gap: var(--tinta-resource-gap);
+      margin: 0;
+    }
+    :is(.jj2-header-bars,.jj2-stamina-bars) {
+      --iw-resource-label-size: 13px;
+      --iw-resource-value-size: 16px;
+      --iw-resource-counter-height: 21px;
+      max-width: none;
+      gap: 7px;
+      > .jj2-resource { gap: 2px 4px; }
+      .jj2-resource-heading { padding: 0; }
+      .jj2-resource-values {
+        padding: 0;
+        border: none;
+        background: none;
+        justify-content: end;
+        min-width: 0;
+        input { flex-basis: 5ch; width: 5ch; text-align: right; }
+      }
+      [data-resource="hp"] { --resource-color: #d27c7b; }
+      [data-resource="energy"] { --resource-color: #93adbe; }
+      [data-resource="wounds"] { --resource-color: #ce9b6f; }
+      .jj2-meter {
+        height: 6px;
+        padding: 0;
+        border-radius: 2px;
+        background: #ffffff12;
+        > span {
+          background: var(--resource-color);
+          box-shadow: none;
+          clip-path: polygon(0 0,100% 0, max(85%, 100% - 4px) 100%, 0 100%);
+        }
+        &::before, > span::after, .iw-resource-cap { display: none; }
+        &.jj2-temp-hp-meter > span { background: var(--iw-color-temp-hp); }
+      }
+    }
+  }
+
+  /* One row for the symbols, one for editable totals and one for captions. */
+  .jj2-hero .jj2-header-emblems {
+    --iw-emblem-caption-size: 12px;
+    --iw-emblem-caption-height: 24px;
+    position: static;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    padding-left: var(--tinta-resource-gap);
+    gap: 10px;
+    :is(.jj2-resource-sigil,.jj2-action-ring,.jj2-shield) {
+      grid-template-rows: 60px var(--iw-emblem-caption-height);
+      width: 68px;
+      height: auto;
+      gap: 2px;
+    }
+    :is(.jj2-resource-sigil, .jj2-action-total, .jj2-shield) input {
+      height: 26px;
+      font-size: 19px;
+      line-height: 26px;
+      font-weight: 600;
+      color: var(--tinta-text);
+      text-shadow: none;
+    }
+    .jj2-resource-sigil {
+      flex-basis: 76px;
+      width: 76px;
+      .jj2-resource-values {
+        display: flex;
+        align-items: end;
+        justify-content: center;
+        gap: 3px;
+        width: 100%;
+        height: 60px;
+        input {
+          position: static;
+          transform: none;
+          flex: none;
+          width: 3ch;
+          padding: 0;
+          text-align: right;
+        }
+      }
+      .jj2-refine-sigil {
+        inset: 0 auto auto 50%;
+        height: 34px;
+        width: 40px;
+        min-height: 0;
+        transform: translateX(-50%);
+        border: 0;
+        background: transparent;
+      }
+      .jj2-refine-sigil img.jj2-aura-sigil {
+        visibility: visible;
+        inset: 0;
+        margin: auto;
+        transform: none;
+        width: 32px;
+        height: 32px;
+      }
+      &[data-resource="refinement"] .jj2-refine-sigil img.jj2-aura-sigil { filter: invert(.82) sepia(.3); }
+    }
+    .jj2-action-ring { width: 76px; }
+    .jj2-action-dial {
+      height: 60px;
+      display: flex;
+      align-items: start;
+      justify-content: center;
+    }
+    .jj2-action-core, .jj2-action-segment svg { display: none; }
+    .jj2-action-segment {
+      /* The radial hit mask is inline on the shared ring template. */
+      clip-path: none !important;
+      position: static;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 18px;
+      height: 34px;
+      &::after {
+        content: "";
+        width: 86%;
+        max-width: 10px;
+        height: 11px;
+        clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+        background: #595b60;
+      }
+      &.filled::after { background: var(--tinta-accent); }
+      &:is(:focus-visible,:hover)::after { background: var(--tinta-text); }
+    }
+    .jj2-action-total {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      top: auto;
+      bottom: 0;
+      width: 100%;
+      height: auto;
+      transform: translateX(-50%);
+      input { width: 2ch; text-align: right; }
+    }
+    /* Center the visible pair even when the value changes from one digit to three. */
+    @supports (field-sizing: content) {
+      :is(.jj2-resource-sigil .jj2-resource-values, .jj2-action-total) input {
+        field-sizing: content;
+        width: auto;
+        min-width: calc(1ch + 12px);
+        max-width: calc(3ch + 12px);
+        margin-inline: -6px;
+        padding-inline: 6px;
+      }
+    }
+    :is(.jj2-resource-sigil .jj2-resource-values, .jj2-action-total) > span {
+      display: block;
+      position: static;
+      flex: none;
+      height: auto;
+      padding: 0;
+      color: var(--tinta-muted);
+      white-space: nowrap;
+      font: 400 13px/26px "Segoe UI", sans-serif;
+    }
+    .jj2-action-restore {
+      color: var(--tinta-muted);
+      gap: 4px;
+      &::after { content: "↻"; font-size: 14px; }
+    }
+    .jj2-shield-control {
+      width: 60px;
+      height: 60px;
+      display: grid;
+      justify-items: center;
+      grid-template-rows: 34px 26px;
+      input { position: static; transform: none; }
+    }
+    .jj2-shield-frame {
+      position: static;
+      width: 34px;
+      height: 34px;
+      .jj2-shield-plate { fill: var(--tinta-side); stroke: #bcc8d2; stroke-width: 3px; }
+      .jj2-shield-inset { stroke: #aabec776; stroke-width: 1.5px; }
+      .jj2-shield-accents { display: none; }
+    }
+  }
+  .jj2-hero :is(input, button):not(:disabled):is(:hover,:focus-visible) {
+    background-color: var(--tinta-hover);
+    color: var(--tinta-accent);
+  }
+  .jj2-hero input:focus-visible { outline: 1px solid var(--tinta-accent); outline-offset: 0; }
+
+  .jj2-sidebar > :is(.iw-sidebar-actions,.jj2-favorites),
+  .window-content .tab-body > .tab.jj2-skills[data-tab="skills"] :is(.jj2-skill-group,.jj2-weapons-panel,.jj2-training-config),
+  .window-content .tab-body > .tab.iw-techniques-page[data-tab="spells"] :is(.iw-technique-summary,.top,.items-section.card),
+  .window-content .tab-body > .tab.jj2-effects-page[data-tab="effects"] :is(.items-section.card,.jj-conditions-section),
+  .window-content .tab-body > .tab.iw-beast-essence .iw-essence-frame,
+  .window-content .tab-body > .tab.elemental-concepts-tab :is(.iw-element-resources,.iw-concept-navigation,.iw-concept-overview,.iw-concept-skills),
+  .window-content .tab-body > .tab.iw-professions :is(.iw-profession-overview,.iw-profession-panel,.iw-refinement-reference,.iw-profession-toxicity,.iw-profession-beast-work,.iw-profession-product-group),
+  .window-content .tab-body > .tab.iw-cultivation-manual :is(.iw-manual-cover,.iw-manual-group),
+  .window-content .tab-body > .tab.jj2-features[data-tab="features"] :is(.iw-character-profile,.iw-practice,.items-section.card),
+  .window-content .tab-body > .tab.iw-inventory-page[data-tab="inventory"] :is(.iw-inventory-overview,.iw-wallet,.items-section.card),
+  .window-content .tab-body > .tab.iw-cultivation.cultivation-tab :is(.cult-frame,.cult-pill-stock),
+  .window-content .tab-body .jj2-summary > :is(.iw-martial-overview, .jj2-panel.jj2-saves, section.jj2-resistances) {
+    margin: 0;
+    border: 1px solid var(--tinta-line) !important;
+    border-image: var(--tinta-frame, none) 28 / var(--tinta-edge-size, 27px) !important;
+    border-radius: 3px !important;
+    background-color: var(--tinta-head) !important;
+    box-shadow: none !important;
+    &::before { content: none; }
+  }
+  .jj2-hero .iw-wuxia-realm > span:first-child,
+  .jj2-sidebar :is(.jj2-shortcuts,.jj2-favorites) > h2,
+  .window-content .tab-body > .tab.iw-cultivation-manual .iw-manual-group-heading h3,
+  .window-content .tab-body > .tab.jj2-features :is(.iw-character-profile,.iw-practice) > h3,
+  .window-content .tab-body > .tab.iw-inventory-page :is(.iw-carry-panel,.iw-container-panel,.iw-wallet-heading) > h3,
+  .window-content .tab-body > .tab.iw-cultivation :is(.cult-section-heading,.iw-constitution-panel-heading) > h3,
+  .window-content .tab-body .jj2-summary > :is(.jj2-panel.jj2-saves, section.jj2-resistances) > :is(.jj2-saves-heading, .iw-resistance-title) > h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--tinta-title-gap, 10px);
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: 600 var(--tinta-title-size, 16px)/1.4 "Segoe UI",sans-serif;
+    color: var(--tinta-text);
+    text-transform: none;
+    letter-spacing: 0;
+    > svg { display: none; }
+    &::before, &::after {
+      /* Clear the shared sheet's absolute title plaque before drawing the strokes. */
+      all: unset;
+      content: "";
+      width: var(--tinta-stroke-width, clamp(28px, 7cqi, 64px));
+      height: 5px;
+      background: var(--tinta-accent);
+      mask: var(--tinta-stroke, linear-gradient(transparent, transparent)) center / 100% 100% no-repeat;
+      opacity: .78;
+    }
+    &::before { transform: rotate(180deg); }
+  }
+  .jj2-sidebar {
+    --tinta-edge-size: 21px;
+    --tinta-title-gap: 7px;
+    --tinta-stroke-width: 14%;
+    background: transparent;
+    border: 0;
+    gap: 12px;
+    > :is(.iw-sidebar-actions,.jj2-favorites) {
+      flex: 0 0 auto;
+      min-width: 0;
+      padding: 10px 9px;
+    }
+    :is(.jj2-shortcuts,.jj2-favorites) > h2 { margin-bottom: 6px; }
+    .sidebar-collapser { color: var(--tinta-muted); }
+    .sidebar-collapser:is(:hover,:focus-visible) { color: var(--tinta-accent); }
+    .jj2-shortcut, .jj2-ed-btn {
+      background: none;
+      border: 0;
+      border-radius: 3px;
+      padding: 4px;
+      min-height: 34px;
+      height: auto;
+      font: 400 13px/1.35 "Segoe UI",sans-serif;
+      color: var(--tinta-text);
+      &:not(:disabled):hover { background: var(--tinta-hover); color: var(--tinta-accent); }
+    }
+    .jj2-shortcut > .jj2-icon, .jj2-ed-head svg { color: var(--tinta-muted); }
+    .jj2-action-cost .jj2-icon { color: var(--tinta-accent); width: 11px; height: 11px; }
+    .jj2-ed-card {
+      border: 0;
+      border-top: 1px solid var(--tinta-line);
+      background: transparent;
+      margin: 6px 0 0;
+      padding: 6px 0 0;
+    }
+    .jj2-ed-btn { flex-direction: row; justify-content: space-between; }
+    .jj2-ed-head { min-width: 0; text-align: left; }
+    .jj2-ed-head strong { font: inherit; color: inherit; white-space: normal; }
+    .jj2-ed-dice { flex: none; white-space: nowrap; color: var(--tinta-accent); font-size: 13px; }
+    .jj2-favorites li { padding: 4px 0; margin: 0; border: none; }
+    .jj2-favorites-empty { color: var(--tinta-muted); text-align: center; font-size: 12px; }
+    .jj2-favorite-name {
+      background: transparent;
+      justify-content: start;
+      font-size: 13px;
+      height: auto;
+      min-height: 36px;
+      padding: 0 4px;
+      &:hover { background: var(--tinta-hover); }
+      img { flex: none; width: 36px; height: 36px; filter: saturate(.8); }
+      > .jj2-icon { flex: none; width: 18px; color: var(--tinta-accent); }
+      > span { font-size: inherit; }
+      strong { font: 500 1em/1.35 "Segoe UI",sans-serif; color: var(--tinta-text); white-space: normal; overflow-wrap: anywhere; }
+    }
+    .jj2-sidebar-footer { display: none; }
+  }
+  &:not(.sidebar-collapsed) .jj2-sidebar {
+    padding: 0 0 10px;
+    .sidebar-collapser { top: 8px; right: 5px; }
+  }
+
+  .window-content .tab-body .jj2-summary {
+    :is(.jj2-identity-card,.jj2-main-style > .class)::before {
+      content: none;
+    }
+    /* Measure the space available after the sidebar and the user's font settings. */
+    > .iw-martial-overview {
+      --tinta-edge-size: 22px;
+      container: iw-combat / inline-size;
+      padding: 9px 8px;
+      font-size: 13px;
+      .jj2-combat-metrics {
+        grid-template-columns: minmax(min-content, 1.2fr) minmax(min-content, 1fr) 1fr minmax(max-content, 1fr) 1.1fr;
+        align-items: stretch;
+        font-size: inherit;
+      }
+    }
+    .jj2-combat-metrics > .jj2-metric {
+      display: grid;
+      grid-template-columns: 1fr max-content max-content 1fr;
+      grid-template-rows: 30px auto;
+      align-content: start;
+      align-items: center;
+      gap: 3px 0;
+      min-height: 0;
+      padding: 0 5px;
+      font-size: inherit;
+      background: transparent;
+      /* Keep the icon and number together even when the caption is much wider. */
+      &:has(> .jj2-config) {
+        grid-template-columns: 1fr max-content max-content max-content 1fr;
+      }
+      & + .jj2-metric::before {
+        content: "";
+        display: block;
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 42px;
+        height: var(--tinta-divider-size, 1px);
+        transform: translate(-50%, -50%) rotate(90deg);
+        mask: var(--tinta-stroke, none) center / 100% 100% no-repeat;
+        background: var(--tinta-accent);
+        opacity: .32;
+        pointer-events: none;
+      }
+      > .jj2-icon {
+        grid-area: 1 / 2;
+        position: static;
+        transform: none;
+        width: 20px;
+        height: 20px;
+        margin-right: 7px;
+        color: var(--tinta-accent);
+      }
+      > :is(strong,input) {
+        grid-area: 1 / 3;
+        font-size: 23px;
+        line-height: 30px;
+        min-height: 0;
+        height: 30px;
+        width: auto;
+        white-space: nowrap;
+      }
+      > input {
+        width: 2.5ch;
+        border-radius: 3px;
+        background: var(--tinta-side);
+        border-bottom: 1px solid var(--iw-color-accent-muted);
+      }
+      strong small { margin: 0; font-size: 14px; }
+      .jj2-metric-label {
+        grid-area: 2 / 1 / 3 / -1;
+        min-height: 0;
+        font-size: inherit;
+        text-wrap: balance;
+        color: #c2cad1;
+      }
+      > .jj2-config {
+        grid-area: 1 / 4;
+        position: static;
+        margin-left: 3px;
+        width: 24px;
+        height: 24px;
+      }
+      &:disabled { opacity: .8; }
+      &:enabled:is(:hover,:focus-visible),
+      > .jj2-config:is(:hover,:focus-visible) {
+        background-color: var(--tinta-hover);
+        color: var(--tinta-accent);
+        > :is(strong,.jj2-metric-label) { color: var(--tinta-accent); }
+      }
+      &:focus-visible, > :is(input,button):focus-visible {
+        outline: 1px solid var(--tinta-accent);
+        outline-offset: 0;
+      }
+    }
+    @container iw-combat (width < 37em) {
+      > .iw-martial-overview .jj2-combat-metrics {
+        grid-template-columns: repeat(6, minmax(0,1fr));
+        row-gap: 12px;
+        > .jj2-metric { grid-column: span 2; }
+        > .jj2-metric:nth-child(-n+2) { grid-column: span 3; }
+        > .jj2-metric:nth-child(3)::before { content: none; }
+      }
+    }
+    /* Keep the roll buttons and rank controls as they are in both save modes. */
+    > .jj2-panel.jj2-saves {
+      container: iw-saves / inline-size;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 4px 8px;
+      padding: 0 16px 12px;
+      background: var(--tinta-saves-art, none) center bottom / 100% 100px no-repeat var(--tinta-head) !important;
+      &::after { content: none; }
+      > .jj2-saves-heading {
+        grid-area: 1 / 2;
+        inset: auto;
+        transform: none;
+        height: auto;
+        max-width: 100%;
+      }
+      > .jj2-proficiency-points {
+        grid-area: 1 / 3;
+        justify-self: end;
+        width: auto;
+        margin: 0;
+        padding: 6px 0 0;
+        border: 0;
+        gap: 5px;
+        output { min-width: 1ch; height: auto; padding: 0; }
+        .iw-proficiency-seal { display: none; }
+        .iw-proficiency-value { color: var(--tinta-accent); }
+        .iw-proficiency-caption > :is(span,small) { color: var(--tinta-muted); }
+      }
+      @container iw-saves (width < 626px) {
+        > .jj2-proficiency-points {
+          grid-area: 2 / 1 / 3 / -1;
+          justify-self: center;
+          padding: 0;
+        }
+      }
+      > :is(.jj2-alternative-save-list, ul) { grid-column: 1 / -1; min-width: 0; }
+      .jj2-rank-line > strong {
+        background: transparent;
+        clip-path: none;
+        filter: none;
+        color: var(--tinta-accent);
+        &::before, &::after { content: none; }
+      }
+    }
+    .jj2-identity-grid {
+      container: iw-identity / inline-size;
+      padding-block: 3px;
+      :is(.jj2-main-style > .class,.jj2-identity-card) {
+        --portrait: clamp(40px, 8cqi, 54px);
+        min-height: 76px;
+        padding: 8px 9px 8px 5px;
+        border: 1px solid var(--tinta-line) !important;
+        border-image: var(--tinta-frame, none) 28 / 17px !important;
+        border-radius: 3px !important;
+        background: var(--tinta-card-ink, none) left center / calc(var(--portrait) + 32px) 100% no-repeat var(--iw-color-raised) !important;
+        gap: 7px;
+        &:is(:hover,:focus-within):not(:disabled) {
+          border-color: var(--iw-color-accent-muted) !important;
+          background-color: var(--iw-color-hover) !important;
+        }
+      }
+      @container iw-identity (width < 575px) {
+        > :last-child { grid-column: 1 / -1; }
+      }
+      .jj2-identity-icon {
+        flex-basis: var(--portrait);
+        width: var(--portrait);
+        height: var(--portrait);
+        padding: 0;
+        background: none;
+        border: 0;
+        &:not(:has(img)) { background: var(--tinta-emblem, none) center / 92% auto no-repeat; }
+        img { object-fit: contain; border-radius: 3px; filter: saturate(.8); }
+        .jj2-icon { height: 24px; width: 24px; }
+      }
+      :is(.name-stacked,.jj2-origin-content,.jj2-identity-style > div) > .iw-origin-kind {
+        color: var(--tinta-accent);
+      }
+      [data-action="findItem"] strong::before { content: "+ "; color: var(--tinta-accent); }
+      :is(.name-stacked > .title,.jj2-origin-content > strong,.jj2-identity-style > div > strong) {
+        font-size: 14px;
+        font-weight: 500;
+        white-space: normal;
+      }
+      .name-stacked > select { max-width: 100%; }
+      .jj2-origin-entry:has(.jj2-origin-remove) .jj2-identity-card { padding-right: 26px; }
+      .jj2-identity-open { display: none; }
+    }
+    > :is(.jj2-panel.jj2-saves, section.jj2-resistances) {
+      > :is(.jj2-saves-heading, .iw-resistance-title) {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 40px;
+        padding: 10px 0 4px;
+        > small {
+          position: absolute;
+          right: 18px;
+          padding-top: 6px;
+          font: 400 12px/1.4 "Segoe UI",sans-serif;
+          color: var(--tinta-muted);
+        }
+      }
+    }
+    > section.jj2-resistances {
+      padding: 0;
+      > .jj2-resistance-grid { padding: 4px 14px 14px; }
+      .jj2-resistance-fill { mask: var(--tinta-stroke, none) center / 100% 100% no-repeat; }
+      .jj2-resistance-left .jj2-resistance-fill { transform: scaleX(-1); }
+      > .jj2-resistance-keys { margin: 0 18px; padding: 8px 0 12px; }
+    }
+    details[data-iw-summary] {
+      display: block;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-top: 1px solid var(--tinta-line);
+      background: transparent !important;
+      box-shadow: none !important;
+      > summary {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        min-height: 38px;
+        padding: 6px 4px;
+        list-style: none;
+        font: 500 14px/1.4 "Segoe UI",sans-serif;
+        color: var(--tinta-text);
+        cursor: pointer;
+        &:hover { color: var(--tinta-accent); }
+        &::after {
+          content: "";
+          width: 7px;
+          height: 7px;
+          margin: 0 5px 4px auto;
+          border: solid var(--tinta-muted);
+          border-width: 0 1.5px 1.5px 0;
+          transform: rotate(45deg);
+        }
+      }
+      &[open] > summary::after { transform: rotate(225deg); margin-block: 4px 0; }
+      > .jj2-action { width: auto; margin: 0 0 10px auto; }
+    }
+  }
+  .tab-body > .tab:not(.jj2-summary) {
+    :is(.items-section, .jj2-panel, .jj2-skill-group, .cult-panel, .jj2-effects-section)::before {
+      background-image: none;
+    }
+    .iw-tab-heading h2 { font-family: "Segoe UI",sans-serif; font-size: 18px; font-weight: 600; }
+    .iw-tab-heading::before, .iw-tab-heading h2::before, .iw-tab-heading h2::after { box-shadow: none; }
+  }
+
+  &.iw-large-text {
+    .jj2-hero { min-height: 188px; }
+    .jj2-hero :is(.jj2-header-bars,.jj2-stamina-bars) {
+      --iw-resource-label-size: 15px;
+      --iw-resource-value-size: 17px;
+      --iw-resource-counter-height: 26px;
+    }
+    .jj2-hero .jj2-header-emblems { --iw-emblem-caption-height: 32px; --iw-emblem-caption-size: 14px; }
+    .jj2-hero .jj2-header-meta, .jj2-sidebar :is(.jj2-shortcut,.jj2-favorite-name,.jj2-ed-head),
+    .window-content .tab-body .jj2-summary > .iw-martial-overview { font-size: 15px; }
+    .window-content .tab-body .jj2-summary .jj2-identity-grid :is(.name-stacked > .title,.jj2-origin-content > strong,.jj2-identity-style > div > strong) { font-size: 17px; }
+    .window-content .tab-body .jj2-summary > :is(.jj2-panel.jj2-saves, section.jj2-resistances) > :is(.jj2-saves-heading, .iw-resistance-title) > h2 { font-size: 18px; }
+    @container iw-saves (width < 720px) {
+      .window-content .tab-body .jj2-summary > .jj2-panel.jj2-saves > .jj2-proficiency-points {
+        grid-area: 2 / 1 / 3 / -1;
+        justify-self: center;
+        padding: 0;
+      }
+    }
+  }
+
+  @container iw-sheet (max-width: 900px) {
+    .jj2-hero {
+      --tinta-resource-gap: 10px;
+      grid-template-columns: clamp(128px, 25cqi - 70px, 148px) minmax(0,1fr) 156px;
+      padding: 10px 12px;
+      gap: 12px;
+      .jj2-header-emblems { gap: 4px; }
+      .iw-wuxia-realm { --tinta-stroke-width: 13px; }
+      .jj2-rests button { padding-inline: 4px; }
+      .jj2-rests:has([data-action="jj2Creation"]) [data-action="rest"]:has(span) .jj2-icon { display: none; }
+    }
+  }
+  @container iw-sheet (max-width: 790px) {
+    .jj2-hero {
+      grid-template-columns: 128px minmax(0,1fr);
+      .jj2-hero-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        border-left: 0;
+        border-top: 1px solid var(--tinta-line);
+        padding: 7px 0 0;
+      }
+      .iw-wuxia-realm { display: flex; align-items: center; flex-wrap: wrap; }
+      .iw-wuxia-realm > span:first-child { display: none; }
+      .iw-wuxia-realm strong { font-size: 16px; }
+      .jj2-rests { width: auto; }
+      .jj2-rests [data-action="rest"] { flex: auto; padding-inline: 8px; }
+    }
+  }
+  @container iw-sheet (max-width: 620px) {
+    .jj2-hero {
+      grid-template-columns: 100px minmax(0,1fr);
+      .jj2-hero-identity { grid-template-columns: minmax(0,1fr); }
+      .jj2-hero-identity::before { content: none; }
+      .jj2-header-meta { justify-self: start; padding: 0; }
+      .jj2-header-emblems { justify-content: space-evenly; padding: 0; }
+    }
+  }
+}

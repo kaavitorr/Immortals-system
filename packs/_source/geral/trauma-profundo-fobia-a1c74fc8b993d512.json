@@ -1,0 +1,70 @@
+{
+  "_id": "a1c74fc8b993d512",
+  "name": "Trauma Profundo/Fobia",
+  "img": "icons/magic/control/fear-fright-shadow-monster-purple.webp",
+  "type": "feat",
+  "folder": "4712eae82f754baa",
+  "system": {
+    "identifier": "desvantagem-trauma-profundo-fobia",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Em seu passado você passou por uma situação traumática irrecuperável, desde uma perda terrível, ter sofrido agressões ou qualquer evento negativamente marcante.</p><p>Toda vez que você se depara com uma situação semelhante ou possui um gatilho que traga suas memórias à tona, você é tomado por perturbações nítidas que pode te impedir de realizar ações ou comprometer sua concentração, devendo fazer uma Salvaguarda de Fortitude CD 15, se passar no teste, você supera momentaneamente o trauma, se falhar, todos as suas jogadas com d20 sofrem -5 de penalidade. Após esse 1 minuto, você pode repetir o teste.</p>"
+    },
+    "activities": {
+      "067b5f40bd56e666": {
+        "name": "Fortitude",
+        "type": "save",
+        "save": {
+          "ability": [
+            "str"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "15"
+          },
+          "visible": true
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": []
+        },
+        "_id": "067b5f40bd56e666",
+        "img": "icons/magic/control/fear-fright-shadow-monster-purple.webp",
+        "activation": {
+          "type": "",
+          "value": 0
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {
+            "units": "m"
+          },
+          "prompt": false
+        },
+        "description": {
+          "value": "<p>Em seu passado você passou por uma situação traumática irrecuperável, desde uma perda terrível, ter sofrido agressões ou qualquer evento negativamente marcante.</p><p>Toda vez que você se depara com uma situação semelhante ou possui um gatilho que traga suas memórias à tona, você é tomado por perturbações nítidas que pode te impedir de realizar ações ou comprometer sua concentração, devendo fazer uma Salvaguarda de Fortitude CD 15, se passar no teste, você supera momentaneamente o trauma, se falhar, todos as suas jogadas com d20 sofrem -5 de penalidade. Após esse 1 minuto, você pode repetir o teste.</p>",
+          "chatFlavor": "Trauma Profundo/Fobia — Fortitude"
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 5
+    }
+  },
+  "_key": "!items!a1c74fc8b993d512"
+}

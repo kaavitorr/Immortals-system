@@ -1,3 +1,4 @@
+import {disadvantageDocuments} from "./wuxia-disadvantages.mjs";
 import {CULTIVATION_DESTINIES} from './cultivation-destiny.mjs';
 import {combatManualCompendiumDocuments} from "./combat-manual-content.mjs";
 import {qiTalentCompendiumDocuments} from "./qi-talents-content.mjs";
@@ -123,8 +124,8 @@ export function cultivatorClassDocument(level=1) {
 export function cultivatorInternalDocuments() {
  return [{_id:CULTIVATOR_FOLDER_ID,name:"Cultivador e Progressão",type:"Item",folder:null,sorting:"a",color:"#b79a71"},cultivatorClassDocument(),...cultivatorFeatureDocuments().map(({_grant,...doc})=>doc),...cultivationRankDocuments(),...bodyPathDocuments(),...soulPathDocuments(),...elementalCompendiumDocuments(),elementalTrainingGuideDocument()];
 }
-/** Public content: backgrounds, Qi talents and combat-manual techniques; cultivation rules stay integrated. */
-export function cultivatorCompendiumDocuments(){return [...backgroundDocuments(),...speciesDocuments(),...qiTalentCompendiumDocuments(),...combatManualCompendiumDocuments()];}
+/** Public content: backgrounds, species, Qi talents, combat techniques and disadvantages; cultivation rules stay integrated. */
+export function cultivatorCompendiumDocuments(){return [...backgroundDocuments(),...speciesDocuments(),...qiTalentCompendiumDocuments(),...combatManualCompendiumDocuments(),...disadvantageDocuments()];}
 let integratedIdentities;
 /** Only deterministic authored IDs retire public documents; custom copies remain user content. */
 export function isInternalCultivatorDocument(document){

@@ -1,0 +1,62 @@
+{
+  "_id": "030fa7049e0b3bc2",
+  "name": "Ganancioso",
+  "img": "icons/skills/social/orb-gold-claw-yellow.webp",
+  "type": "feat",
+  "folder": "4d12f45ab4daa824",
+  "system": {
+    "identifier": "desvantagem-ganancioso",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você realmente ama dinheiro, talvez, o motivo que lhe fez partir para se aventurar pelo mundo. Sempre que alguém falar de formas de ganhar quantidades consideráveis de dinheiro, por um pedido, uma missão ou revelando a localização de um tesouro escondido, você não consegue resistir, caso perca a oportunidade, você é acometido por uma grande depressão.</p><p>Caso se recuse a ganhar, perca dinheiro ou chances de enriquecer, você recebe -1 em todas as suas jogadas por 1d6 dias.</p>"
+    },
+    "activities": {
+      "8aa072815a02b8b1": {
+        "name": "Dias de penalidade",
+        "type": "utility",
+        "roll": {
+          "formula": "1d6",
+          "name": "Dias de penalidade",
+          "prompt": false,
+          "visible": true
+        },
+        "_id": "8aa072815a02b8b1",
+        "img": "icons/skills/social/orb-gold-claw-yellow.webp",
+        "activation": {
+          "type": "",
+          "value": 0
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {
+            "units": "m"
+          },
+          "prompt": false
+        },
+        "description": {
+          "value": "<p>Você realmente ama dinheiro, talvez, o motivo que lhe fez partir para se aventurar pelo mundo. Sempre que alguém falar de formas de ganhar quantidades consideráveis de dinheiro, por um pedido, uma missão ou revelando a localização de um tesouro escondido, você não consegue resistir, caso perca a oportunidade, você é acometido por uma grande depressão.</p><p>Caso se recuse a ganhar, perca dinheiro ou chances de enriquecer, você recebe -1 em todas as suas jogadas por 1d6 dias.</p>",
+          "chatFlavor": "Ganancioso — Dias de penalidade"
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 3
+    }
+  },
+  "_key": "!items!030fa7049e0b3bc2"
+}

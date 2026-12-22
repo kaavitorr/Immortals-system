@@ -1,0 +1,25 @@
+{
+  "_id": "8ac41fba998d9be0",
+  "name": "Visão Ruim",
+  "img": "icons/equipment/head/glasses-spectacles.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-visao-ruim",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você tem uma visão defeituosa devido a um problema incorrigível, por exemplo, ser caolho, míope ou enxergar mal por algum outro motivo, você pode usar óculos para corrigir, mas quando o deixa cair ou o perde, a dificuldade de enxergar é clara.</p><p>Você tem 1 desvantagem em Testes de Atributo relacionados à visão.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!8ac41fba998d9be0"
+}

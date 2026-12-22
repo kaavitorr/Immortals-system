@@ -55,7 +55,7 @@
       }
     },
     "description": {
-      "value": "<table><tbody><tr><th>Categoria</th><td>Espadas</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>3 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>2 · Reação</td></tr><tr><th>Alcance</th><td>Pessoal</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Espada</td></tr><tr><th>Requisito do quadro</th><td>Arma Cortante, Reação</td></tr></tbody></table><p>Quando você for alvo de uma jogada de ataque normal a distância ou de uma técnica de até 2º grau a distância ou em área, você pode usar sua reação para cortar através do ataque ou desvia-lo para o terreno a sua volta e anulando o dano sobre si mesmo.</p><h3>Observações</h3><p>Use somente contra um ataque comum à distância ou técnica à distância/em área de até 2º grau. Depois do pagamento, o narrador anula o dano sobre você; a técnica não concede imunidade duradoura.</p>"
+      "value": "<table><tbody><tr><th>Categoria</th><td>Espadas</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>3 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>2 · Reação</td></tr><tr><th>Alcance</th><td>Pessoal</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Espada</td></tr><tr><th>Requisito do quadro</th><td>Arma Cortante, Reação</td></tr></tbody></table><p>Quando você for alvo de uma jogada de ataque normal a distância ou de uma técnica de até 2º grau a distância ou em área, você pode usar sua reação para cortar através do ataque ou desvia-lo para o terreno a sua volta e anulando o dano sobre si mesmo.</p>"
     },
     "activities": {
       "3ad25fa2e949e786": {
@@ -88,7 +88,7 @@
           ]
         },
         "description": {
-          "value": "<table><tbody><tr><th>Categoria</th><td>Espadas</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>3 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>2 · Reação</td></tr><tr><th>Alcance</th><td>Pessoal</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Espada</td></tr><tr><th>Requisito do quadro</th><td>Arma Cortante, Reação</td></tr></tbody></table><p>Quando você for alvo de uma jogada de ataque normal a distância ou de uma técnica de até 2º grau a distância ou em área, você pode usar sua reação para cortar através do ataque ou desvia-lo para o terreno a sua volta e anulando o dano sobre si mesmo.</p><h3>Observações</h3><p>Use somente contra um ataque comum à distância ou técnica à distância/em área de até 2º grau. Depois do pagamento, o narrador anula o dano sobre você; a técnica não concede imunidade duradoura.</p>",
+          "value": "<table><tbody><tr><th>Categoria</th><td>Espadas</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>3 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>2 · Reação</td></tr><tr><th>Alcance</th><td>Pessoal</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Espada</td></tr><tr><th>Requisito do quadro</th><td>Arma Cortante, Reação</td></tr></tbody></table><p>Quando você for alvo de uma jogada de ataque normal a distância ou de uma técnica de até 2º grau a distância ou em área, você pode usar sua reação para cortar através do ataque ou desvia-lo para o terreno a sua volta e anulando o dano sobre si mesmo.</p>",
           "chatFlavor": "Desvio Sutil"
         },
         "duration": {

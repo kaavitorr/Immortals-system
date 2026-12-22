@@ -55,7 +55,7 @@
       }
     },
     "description": {
-      "value": "<table><tbody><tr><th>Categoria</th><td>Leque</td></tr><tr><th>Técnica</th><td>1º Grau</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>3</td></tr><tr><th>Alcance</th><td>Toque</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Leque</td></tr><tr><th>Requisito do quadro</th><td>Citara</td></tr><tr><th>Ataque Combinado</th><td>Possível</td></tr></tbody></table><p>Você balança seu leque com velocidade e precisão em um ângulo perfeito, permitindo que você possa cortar através de materiais bem resistentes. Você tem margem de acerto crítico 19-20 com essa técnica.</p><h3>Observações</h3><p>O quadro traz Citara como requisito; foi corrigido para Leque, conforme a categoria e a descrição.</p>"
+      "value": "<table><tbody><tr><th>Categoria</th><td>Leque</td></tr><tr><th>Técnica</th><td>1º Grau</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>3</td></tr><tr><th>Alcance</th><td>Toque</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Leque</td></tr><tr><th>Requisito do quadro</th><td>Leque</td></tr><tr><th>Ataque Combinado</th><td>Possível</td></tr></tbody></table><p>Você balança seu leque com velocidade e precisão em um ângulo perfeito, permitindo que você possa cortar através de materiais bem resistentes. Você tem margem de acerto crítico 19-20 com essa técnica.</p>"
     },
     "activities": {
       "04ec1680d2c87948": {
@@ -88,7 +88,7 @@
           ]
         },
         "description": {
-          "value": "<table><tbody><tr><th>Categoria</th><td>Leque</td></tr><tr><th>Técnica</th><td>1º Grau</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>3</td></tr><tr><th>Alcance</th><td>Toque</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Leque</td></tr><tr><th>Requisito do quadro</th><td>Citara</td></tr><tr><th>Ataque Combinado</th><td>Possível</td></tr></tbody></table><p>Você balança seu leque com velocidade e precisão em um ângulo perfeito, permitindo que você possa cortar através de materiais bem resistentes. Você tem margem de acerto crítico 19-20 com essa técnica.</p><h3>Observações</h3><p>O quadro traz Citara como requisito; foi corrigido para Leque, conforme a categoria e a descrição.</p>",
+          "value": "<table><tbody><tr><th>Categoria</th><td>Leque</td></tr><tr><th>Técnica</th><td>1º Grau</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>3</td></tr><tr><th>Alcance</th><td>Toque</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Leque</td></tr><tr><th>Requisito do quadro</th><td>Leque</td></tr><tr><th>Ataque Combinado</th><td>Possível</td></tr></tbody></table><p>Você balança seu leque com velocidade e precisão em um ângulo perfeito, permitindo que você possa cortar através de materiais bem resistentes. Você tem margem de acerto crítico 19-20 com essa técnica.</p>",
           "chatFlavor": "Corte de Papel"
         },
         "duration": {

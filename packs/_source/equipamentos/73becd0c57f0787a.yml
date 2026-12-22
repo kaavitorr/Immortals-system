@@ -21,7 +21,7 @@
   "system": {
     "identifier": "zhanmadao",
     "description": {
-      "value": "<p>Grande sabre de lâmina longa e empunhadura para duas mãos.</p><p><strong>Configuração pendente:</strong> dano, tipo de dano, alcance, peso e preço serão definidos pelo Narrador.</p>",
+      "value": "<p>Grande sabre de lâmina longa e empunhadura para duas mãos.</p>",
       "chat": ""
     },
     "source": {

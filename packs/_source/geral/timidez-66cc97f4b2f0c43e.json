@@ -1,0 +1,50 @@
+{
+  "_id": "66cc97f4b2f0c43e",
+  "name": "Timidez",
+  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-timidez",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você sente uma dificuldade enorme em lidar com pessoas, mesmo que você seja amigo delas, e tenta evitar situações sociais sempre que possível.</p><p>Você recebe 1 desvantagem em Testes de Atributo de Atuação.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [
+    {
+      "_id": "068e79d6b68a2dac",
+      "type": "base",
+      "name": "Timidez",
+      "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+      "disabled": false,
+      "transfer": true,
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "_id": "37030165556330a7",
+            "priority": 100,
+            "phase": "initial",
+            "key": "check",
+            "type": "dnd5e.advantage",
+            "value": "-1",
+            "conditions": "[{\"k\":\"roll.skill\",\"o\":\"exact\",\"v\":\"prf\"}]"
+          }
+        ],
+        "magical": false
+      },
+      "_key": "!items.effects!66cc97f4b2f0c43e.068e79d6b68a2dac"
+    }
+  ],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!66cc97f4b2f0c43e"
+}

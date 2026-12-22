@@ -55,7 +55,7 @@
       }
     },
     "description": {
-      "value": "<table><tbody><tr><th>Categoria</th><td>Movimento</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>2</td></tr><tr><th>Alcance</th><td>Pessoal</td></tr><tr><th>Duração</th><td>Até o início do seu próximo turno.</td></tr><tr><th>Arma</th><td>Nenhum</td></tr></tbody></table><p>Ao ativar essa técnica, você recebe +5 metros de deslocamento e recebe duas vantagens na sua próxima rolagem de acerto.</p><h3>Observações</h3><p>Depois de ativar, acrescente 5 metros ao deslocamento até o início do próximo turno e aplique duas vantagens somente à próxima rolagem de acerto. Acompanhe o movimento e o consumo das vantagens na mesa.</p>"
+      "value": "<table><tbody><tr><th>Categoria</th><td>Movimento</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>2</td></tr><tr><th>Alcance</th><td>Pessoal</td></tr><tr><th>Duração</th><td>Até o início do seu próximo turno.</td></tr><tr><th>Arma</th><td>Nenhum</td></tr></tbody></table><p>Ao ativar essa técnica, você recebe +5 metros de deslocamento e recebe duas vantagens na sua próxima rolagem de acerto.</p>"
     },
     "activities": {
       "188ec38c9868f5da": {
@@ -88,7 +88,7 @@
           ]
         },
         "description": {
-          "value": "<table><tbody><tr><th>Categoria</th><td>Movimento</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>2</td></tr><tr><th>Alcance</th><td>Pessoal</td></tr><tr><th>Duração</th><td>Até o início do seu próximo turno.</td></tr><tr><th>Arma</th><td>Nenhum</td></tr></tbody></table><p>Ao ativar essa técnica, você recebe +5 metros de deslocamento e recebe duas vantagens na sua próxima rolagem de acerto.</p><h3>Observações</h3><p>Depois de ativar, acrescente 5 metros ao deslocamento até o início do próximo turno e aplique duas vantagens somente à próxima rolagem de acerto. Acompanhe o movimento e o consumo das vantagens na mesa.</p>",
+          "value": "<table><tbody><tr><th>Categoria</th><td>Movimento</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>2</td></tr><tr><th>Alcance</th><td>Pessoal</td></tr><tr><th>Duração</th><td>Até o início do seu próximo turno.</td></tr><tr><th>Arma</th><td>Nenhum</td></tr></tbody></table><p>Ao ativar essa técnica, você recebe +5 metros de deslocamento e recebe duas vantagens na sua próxima rolagem de acerto.</p>",
           "chatFlavor": "Avanço Rápido"
         },
         "duration": {

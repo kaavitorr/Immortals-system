@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import Handlebars from "handlebars";
 import {prepareInventoryPresentation} from "../module/applications/actor/jj/inventory-presentation.mjs";
 const make=()=>({sections:[
  {id:"weapons",label:"Armas",dataset:{"group-type":"weapon"},items:[]},
@@ -23,4 +25,26 @@ test("inventories without container shortcuts retain a container category",()=>{
  assert(out.sections.some(s=>s.id==="containers"));
  assert.equal(out.listControls.sorting[0].key,"m");
  assert.equal(out.listControls.filters[0].key,"equipped");
+});
+
+test("character bag shortcuts show escaped names and respect hidden capacities", () => {
+  const hbs = Handlebars.create();
+  const source = path => readFileSync(new URL("../templates/" + path + ".hbs", import.meta.url), "utf8");
+  hbs.registerPartial("systems/Immortals-system/templates/inventory/containers.hbs", source("inventory/containers"));
+  hbs.registerPartial("systems/Immortals-system/templates/inventory/encumbrance.hbs", "");
+  hbs.registerPartial("systems/Immortals-system/templates/inventory/inventory.hbs", "");
+  hbs.registerPartial("systems/Immortals-system/templates/actors/parts/jj2-icon.hbs", "");
+  hbs.registerHelper({localize: key => key, not: value => !value, and: (a, b) => a && b});
+  hbs.registerHelper("dnd5e-itemContext", (item, options) => options.fn(item, {blockParams: [item]}));
+  const context = {containers: [
+    {id: "a", name: "Bolsa <de jade>", system: {equipped: true}, capacity: {value: 4, max: 10, pct: 40}},
+    {id: "b", name: "Baú", capacity: {hidden: true, value: 17, max: 20, pct: 85}}
+  ]};
+  const character = hbs.compile(source("actors/tabs/character-inventory"))(context);
+  assert.match(character, /class="iw-container-name">Bolsa &lt;de jade&gt;<\/span>/);
+  assert.match(character, /class="iw-container-name">Baú<\/span>/);
+  assert.match(character, /data-item-id="a"[\s\S]*data-action="showDocument"/);
+  assert.match(character, /--bar-percentage: 40%/);
+  assert.doesNotMatch(character, /--bar-percentage: 85%/);
+  assert.doesNotMatch(hbs.compile(source("inventory/containers"))(context), /iw-container-name/);
 });

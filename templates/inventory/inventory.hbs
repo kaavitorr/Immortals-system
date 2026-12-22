@@ -206,7 +206,7 @@
                 {{/each~}}
             </ol>
             {{#if @root.iwInventory}}<p class="iw-inventory-empty">Nenhum item exibido.</p>{{/if}}
-            {{#if ../iwFeatures}}<p class="iw-feature-empty">Nenhuma característica nesta categoria.</p>{{/if}}
+            {{#if ../iwFeatures}}{{#unless iwDefects}}<p class="iw-feature-empty">Nenhuma característica nesta categoria.</p>{{/unless}}{{/if}}
 
         </div>
         {{/each}}

@@ -117,6 +117,34 @@ export function cultivationDifficulty(c={}, actor=null) {
     : Math.max(1,RUPTURA_CD-Math.max(0,nonnegative(foundation.encounters)-3)-Math.floor(nonnegative(foundation.years)/rank));
   return base + toxicityPenalties(constitutionModifiers(actor).toxinImmune?0:toxinState(actor).value).rankDC;
 }
+export function cultivationPointLock(actor) {
+  if (game.settings.get("Immortals-system", "lockCultivationPoints") === true) return "world";
+  return actor.flags?.["Immortals-system"]?.cultivationPointsLocked === true ? "actor" : null;
+}
+
+/** A locked balance still pays for advances and training through cultivationPointUpdates. */
+export function allowCultivationPointChange(actor, changed, user) {
+  if (actor.type !== "character" || user?.isGM) return true;
+  // Foundry supplies expanded patches, while system actions also use dotted keys.
+  const touches = (parent, path, key) => Object.hasOwn(parent ?? {}, key) || Object.hasOwn(changed, path + "." + key);
+  const flags = changed.flags?.["Immortals-system"] ?? {};
+  if (touches(flags, "flags.Immortals-system", "cultivationPointsLocked") ||
+      touches(flags, "flags.Immortals-system", "-=cultivationPointsLocked")) return false;
+  if (actor.flags?.["Immortals-system"]?.cultivationPointsLocked &&
+      touches(changed.flags, "flags", "-=Immortals-system")) return false;
+  const patch = changed.system?.cultivation ?? {};
+  const removed = touches(patch, "system.cultivation", "-=points") || touches(changed.system, "system", "-=cultivation");
+  if (!removed && !touches(patch, "system.cultivation", "points")) return true;
+  if (!cultivationPointLock(actor)) return true;
+  if (removed) return false;
+  const current = actor.system.cultivation;
+  const next = patch.points ?? changed["system.cultivation.points"];
+  const spent = patch.spentTrainingPoints ?? changed["system.cultivation.spentTrainingPoints"];
+  if (!Number.isSafeInteger(next) || next < 0) return false;
+  const cost = nonnegative(current.points) - next;
+  return cost === 0 || (cost > 0 && spent === nonnegative(current.spentTrainingPoints) + cost);
+}
+
 export function cultivationPointUpdates(actor,cost) {
   const points=nonnegative(actor.system?.cultivation?.points);
   if(!Number.isInteger(cost)||cost<0||cost>points)throw Error("Pontos de Cultivo insuficientes.");

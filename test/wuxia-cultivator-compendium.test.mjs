@@ -1,3 +1,4 @@
+import {disadvantageDocuments} from "../module/systems/wuxia-disadvantages.mjs";
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import * as content from '../module/systems/cultivator-content.mjs';
@@ -16,8 +17,8 @@ function boundary(){
  return {game,pack,Item,Folder,documents,folders,calls,refresh};
 }
 
-test('the public catalog contains backgrounds, Qi talents and combat techniques while cultivation rules remain internal',()=>{
- assert.deepEqual(content.cultivatorCompendiumDocuments().filter(d=>!d.flags?.[scope]?.talentoQi&&!d.flags?.[scope]?.qiTalentsFolder&&!d.flags?.[scope]?.combatManualTechnique&&!d.flags?.[scope]?.combatManualFolder),[...backgroundDocuments(),...speciesDocuments()]);assert.equal(content.cultivatorCompendiumDocuments().length,160+backgroundDocuments().length-48+speciesDocuments().length);assert(!content.cultivatorCompendiumDocuments().some(d=>d.type==='class'||d.flags?.[scope]?.cultivatorFeature||d.flags?.[scope]?.elementalManaged||d.flags?.[scope]?.elementalGuide));
+test('the public catalog contains backgrounds, Qi talents, combat techniques and disadvantages while cultivation rules remain internal',()=>{
+ assert.deepEqual(content.cultivatorCompendiumDocuments().filter(d=>!d.flags?.[scope]?.talentoQi&&!d.flags?.[scope]?.qiTalentsFolder&&!d.flags?.[scope]?.combatManualTechnique&&!d.flags?.[scope]?.combatManualFolder),[...backgroundDocuments(),...speciesDocuments(),...disadvantageDocuments()]);assert.equal(content.cultivatorCompendiumDocuments().length,160+backgroundDocuments().length-48+speciesDocuments().length+disadvantageDocuments().length);assert(!content.cultivatorCompendiumDocuments().some(d=>d.type==='class'||d.flags?.[scope]?.cultivatorFeature||d.flags?.[scope]?.elementalManaged||d.flags?.[scope]?.elementalGuide));
  const cls=content.cultivatorClassDocument();assert.deepEqual(cls.system.advancement,{});assert.equal(cls.flags[scope].legacy2.vidaBase,5);assert.equal(cls.flags[scope].legacy2.energiaInicial,40);assert(use(content,'cultivatorInternalDocuments')().some(d=>d._id===cls._id));
 });
 

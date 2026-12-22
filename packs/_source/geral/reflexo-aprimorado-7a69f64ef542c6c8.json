@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Combate Veloz.</p><h2>Reflexo Aprimorado</h2><p><strong>Requisito:</strong> Recuperação de Foco</p><p>Desde que você não esteja utilizando uma armadura média ou pesada, você recebe um bônus de classe de Resistência igual metade do seu atributo de Intelecto, desde que ele não seja seu atributo principal.</p><p><strong>Pendente:</strong> O texto não explicita o arredondamento da metade de Intelecto; usar a regra geral somente se ela estiver estabelecida.</p>"
+      "value": "<h2>Reflexo Aprimorado</h2><p><strong>Requisito:</strong> Recuperação de Foco</p><p>Desde que você não esteja utilizando uma armadura média ou pesada, você recebe um bônus de classe de Resistência igual metade do seu atributo de Intelecto, desde que ele não seja seu atributo principal.</p>"
     },
     "activities": {}
   },

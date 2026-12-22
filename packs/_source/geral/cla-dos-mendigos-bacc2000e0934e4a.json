@@ -10,7 +10,7 @@
       "value": "background"
     },
     "description": {
-      "value": "<p>Em algum momento da sua vida miserável, você entrou no clã dos mendigos, sendo parte dessa organização gigantesca de ajuda mútua e troca de informações. Uma vez por semana, você pode escolher entrar em contato com um mendigo e realizar um Teste de Sorte com CD definida pelo Narrador. Em caso de sucesso, você recebe o último lugar que uma criatura ou objeto foi avistado ou onde um boato se iniciou.</p><p><em>Controle de uso: uma vez por semana. Reponha o uso manualmente quando esse período terminar no calendário da campanha.</em></p>"
+      "value": "<p>Em algum momento da sua vida miserável, você entrou no clã dos mendigos, sendo parte dessa organização gigantesca de ajuda mútua e troca de informações. Uma vez por semana, você pode escolher entrar em contato com um mendigo e realizar um Teste de Sorte com CD definida pelo Narrador. Em caso de sucesso, você recebe o último lugar que uma criatura ou objeto foi avistado ou onde um boato se iniciou.</p>"
     },
     "uses": {
       "spent": 0,

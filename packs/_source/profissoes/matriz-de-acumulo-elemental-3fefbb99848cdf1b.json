@@ -12,13 +12,13 @@
     },
     "quantity": 1,
     "description": {
-      "value": "<p><strong>Nível do produto:</strong> 1.</p><h3>MATRIZ DE ACÚMULO ELEMENTAL</h3>\n<table><tbody><tr><td>Pontos de Vida: 100 PV / nível</td><td>Nível: 1 a 10</td><td>Classe de Dificuldade: 16</td></tr></tbody></table>\n<p>Uma matriz que pode ser utilizada em conjunto com a matriz de acúmulo de Qi para acelerar o cultivo de quem utiliza um elemento específico ou apenas encher a região de um tipo de Qi específico para tentar evoluir no conceito.</p>\n<p>Uma criatura que cultive no local reduz a CD em -2 no teste de atributo para tentar evoluir um conceito. Esse valor se torna -4 se for utilizada junto de uma Matriz de Acúmulo de Qi de mesmo nível.</p>\n<p>A menos que descrito diferente no treinamento do conceito elemental, uma matriz só pode te ajudar a chegar no nível do conceito em que ela se encontra.</p>\n<table><tbody><tr><td>Custo de criação</td><td>Soma dos ingredientes desta receita.</td></tr><tr><td>Ponto Fraco</td><td>Sofre 3 vezes o dano padrão se for atacada no seu núcleo.</td></tr></tbody></table><p><strong>Resolução:</strong> O mestre posiciona a área e o núcleo, acompanha o combustível de PEQ, as criaturas afetadas e o ponto fraco conforme a descrição. Instale e delimite a matriz junto ao narrador. Registre operadores, alvos, recursos externos e manutenção conforme a descrição; nenhum ator, cristal ou local é alterado automaticamente.</p><p data-iw-recipe-pricing=\"2\">Escolha o elemento para consultar o custo de criação e a venda.</p><section data-iw-recipe=\"1\" class=\"iw-material-recipe\"><header><strong>Receita de preparo</strong><span>Nível 1</span></header><p>Escolha o elemento para ver os ingredientes desta receita.</p></section>"
+      "value": "<p><strong>Nível do produto:</strong> 1.</p><h3>MATRIZ DE ACÚMULO ELEMENTAL</h3>\n<table><tbody><tr><td>Pontos de Vida: 100 PV / nível</td><td>Nível: 1 a 10</td><td>Classe de Dificuldade: 16</td></tr></tbody></table>\n<p>Uma matriz que pode ser utilizada em conjunto com a matriz de acúmulo de Qi para acelerar o cultivo de quem utiliza um elemento específico ou apenas encher a região de um tipo de Qi específico para tentar evoluir no conceito.</p>\n<p>Uma criatura que cultive no local reduz a CD em -2 no teste de atributo para tentar evoluir um conceito. Esse valor se torna -4 se for utilizada junto de uma Matriz de Acúmulo de Qi de mesmo nível.</p>\n<p>A menos que descrito diferente no treinamento do conceito elemental, uma matriz só pode te ajudar a chegar no nível do conceito em que ela se encontra.</p>\n<table><tbody><tr><td>Custo de criação</td><td>Soma dos ingredientes desta receita.</td></tr><tr><td>Ponto Fraco</td><td>Sofre 3 vezes o dano padrão se for atacada no seu núcleo.</td></tr></tbody></table><section data-iw-recipe=\"1\" class=\"iw-material-recipe\"><header><strong>Receita de preparo</strong><span>Nível 1</span></header><p>Os ingredientes e o custo variam conforme o elemento.</p></section>"
     },
     "activities": {
       "79d7701de5994e99": {
         "_id": "79d7701de5994e99",
         "type": "utility",
-        "name": "Operar matriz (resolução manual)",
+        "name": "Operar matriz",
         "activation": {
           "type": "",
           "value": 0,
@@ -34,8 +34,8 @@
           "targets": []
         },
         "description": {
-          "value": "<p><strong>Nível do produto:</strong> 1.</p><h3>MATRIZ DE ACÚMULO ELEMENTAL</h3>\n<table><tbody><tr><td>Pontos de Vida: 100 PV / nível</td><td>Nível: 1 a 10</td><td>Classe de Dificuldade: 16</td></tr></tbody></table>\n<p>Uma matriz que pode ser utilizada em conjunto com a matriz de acúmulo de Qi para acelerar o cultivo de quem utiliza um elemento específico ou apenas encher a região de um tipo de Qi específico para tentar evoluir no conceito.</p>\n<p>Uma criatura que cultive no local reduz a CD em -2 no teste de atributo para tentar evoluir um conceito. Esse valor se torna -4 se for utilizada junto de uma Matriz de Acúmulo de Qi de mesmo nível.</p>\n<p>A menos que descrito diferente no treinamento do conceito elemental, uma matriz só pode te ajudar a chegar no nível do conceito em que ela se encontra.</p>\n<table><tbody><tr><td>Custo de criação</td><td>Soma dos ingredientes desta receita.</td></tr><tr><td>Ponto Fraco</td><td>Sofre 3 vezes o dano padrão se for atacada no seu núcleo.</td></tr></tbody></table><p><strong>Resolução:</strong> O mestre posiciona a área e o núcleo, acompanha o combustível de PEQ, as criaturas afetadas e o ponto fraco conforme a descrição. Instale e delimite a matriz junto ao narrador. Registre operadores, alvos, recursos externos e manutenção conforme a descrição; nenhum ator, cristal ou local é alterado automaticamente.</p><p data-iw-recipe-pricing=\"2\">Escolha o elemento para consultar o custo de criação e a venda.</p><section data-iw-recipe=\"1\" class=\"iw-material-recipe\"><header><strong>Receita de preparo</strong><span>Nível 1</span></header><p>Escolha o elemento para ver os ingredientes desta receita.</p></section>",
-          "chatFlavor": "Matriz de Acúmulo Elemental — Operar matriz (resolução manual)"
+          "value": "<p><strong>Nível do produto:</strong> 1.</p><h3>MATRIZ DE ACÚMULO ELEMENTAL</h3>\n<table><tbody><tr><td>Pontos de Vida: 100 PV / nível</td><td>Nível: 1 a 10</td><td>Classe de Dificuldade: 16</td></tr></tbody></table>\n<p>Uma matriz que pode ser utilizada em conjunto com a matriz de acúmulo de Qi para acelerar o cultivo de quem utiliza um elemento específico ou apenas encher a região de um tipo de Qi específico para tentar evoluir no conceito.</p>\n<p>Uma criatura que cultive no local reduz a CD em -2 no teste de atributo para tentar evoluir um conceito. Esse valor se torna -4 se for utilizada junto de uma Matriz de Acúmulo de Qi de mesmo nível.</p>\n<p>A menos que descrito diferente no treinamento do conceito elemental, uma matriz só pode te ajudar a chegar no nível do conceito em que ela se encontra.</p>\n<table><tbody><tr><td>Custo de criação</td><td>Soma dos ingredientes desta receita.</td></tr><tr><td>Ponto Fraco</td><td>Sofre 3 vezes o dano padrão se for atacada no seu núcleo.</td></tr></tbody></table><section data-iw-recipe=\"1\" class=\"iw-material-recipe\"><header><strong>Receita de preparo</strong><span>Nível 1</span></header><p>Os ingredientes e o custo variam conforme o elemento.</p></section>",
+          "chatFlavor": "Matriz de Acúmulo Elemental — Operar matriz"
         },
         "duration": {
           "value": "",
@@ -91,7 +91,7 @@
         },
         "roll": {
           "formula": "",
-          "name": "Operar matriz (resolução manual)",
+          "name": "Operar matriz",
           "visible": false,
           "prompt": false
         },

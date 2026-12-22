@@ -11,6 +11,38 @@ test("Cultivation reads and spends a separate balance without changing proficien
  assert.deepEqual(cultivation.cultivationPointUpdates(a,5),{"system.cultivation.points":15,"system.cultivation.spentTrainingPoints":12});
  assert.throws(()=>cultivation.cultivationPointUpdates(a,21));assert.equal(a.system.legacy2.pontos.extra,100);
 });
+test("PC locks stop manual changes, keep legitimate spending and protect the narrator's choice", () => {
+  const a = actor();
+  const allowed = (patch, isGM = false) => cultivation.allowCultivationPointChange(a, patch, {isGM});
+  const manual = {system: {cultivation: {points: 19}}};
+  assert.ok(allowed(manual));
+  const lock = {flags: {"Immortals-system": {cultivationPointsLocked: true}}};
+  assert.ok(!allowed(lock));
+  assert.ok(allowed(lock, true));
+  a.flags = lock.flags;
+  assert.ok(!allowed(manual));
+  assert.ok(!allowed({"system.cultivation.points": 30}));
+  assert.ok(!allowed({system: {cultivation: {"-=points": null}}}));
+  assert.ok(!allowed({system: {cultivation: {points: 19, spentTrainingPoints: 10}}}));
+  assert.ok(!allowed({flags: {"Immortals-system": {"-=cultivationPointsLocked": null}}}));
+  assert.ok(!allowed({"flags.Immortals-system.cultivationPointsLocked": false}));
+  assert.ok(allowed(manual, true));
+  assert.ok(allowed(cultivation.cultivationPointUpdates(a, 5)));
+  assert.ok(allowed({system: {cultivation: {points: 15, spentTrainingPoints: 12}}}));
+  assert.ok(allowed({system: {cultivation: {essence: 765}}}));
+  assert.ok(allowed({flags: {"Immortals-system": {manualEssencePerDay: 20}}}));
+});
+test("a world PC lock protects existing sheets with no individual flag, including updates outside the input", t => {
+  const a = actor();
+  const get = game.settings.get;
+  t.mock.method(game.settings, "get", (scope, key) => key === "lockCultivationPoints" || get(scope, key));
+  const player = {isGM: false};
+  assert.equal(cultivation.cultivationPointLock(a), "world");
+  assert.ok(!cultivation.allowCultivationPointChange(a, {system: {cultivation: {points: 50}}}, player));
+  assert.ok(cultivation.allowCultivationPointChange(a, cultivation.cultivationPointUpdates(a, 20), player));
+  assert.ok(cultivation.allowCultivationPointChange(a, {"system.cultivation.points": 21}, {isGM: true}));
+  assert.ok(cultivation.allowCultivationPointChange({...a, type: "npc"}, {"system.cultivation.points": 0}, player));
+});
 test("foundation only discounts encounters after the third and completed rank-length reclusion",()=>{
  assert.equal(typeof cultivation.cultivationDifficulty,"function");const a=actor(3,3);
  for(const [encounters,years,cd]of [[3,0,11],[4,0,10],[6,0,8],[3,2,11],[3,3,10],[3,6,9]]){

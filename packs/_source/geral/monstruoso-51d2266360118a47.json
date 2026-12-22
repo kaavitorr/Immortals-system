@@ -1,0 +1,25 @@
+{
+  "_id": "51d2266360118a47",
+  "name": "Monstruoso",
+  "img": "icons/magic/unholy/silhouette-evil-horned-giant.webp",
+  "type": "feat",
+  "folder": "4d12f45ab4daa824",
+  "system": {
+    "identifier": "desvantagem-monstruoso",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Sua aparência é repulsiva e assustadora. Você não pode sair pelas ruas como gente normal; as pessoas ficarão assustadas ou furiosas. Todos que possuem esta desvantagem, podem esconder sua monstruosidade com roupas adequadas.</p><p>Você ganha 1 nível (caso não tenha) ou aumenta 1 nível de preconceito.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 3
+    }
+  },
+  "_key": "!items!51d2266360118a47"
+}

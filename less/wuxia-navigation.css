@@ -1,79 +1,213 @@
-/* Keep the current page and its destinations within reach while only the tab scrolls. */
-.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-content .tab-body > .iw-sheet-nav {
-  position: relative;
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 9px;
-  padding: 0 0 6px;
-  border: 0;
-  border-bottom: 1px solid var(--iw-faint);
+/* Keep the sheet itself clear. The index only takes space when opened. */
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura > :is(.iw-sheet-index,.iw-tabs-panel) {
+  position: absolute;
+  z-index: 30;
+  top: calc(var(--header-height, 36px) + 5px);
+  right: calc(var(--iw-tabs-rail, 0px) + 10px);
+  width: min(432px, 100% - var(--iw-tabs-rail, 0px) - 20px);
+  max-height: calc(100% - var(--header-height, 36px) - 15px);
+  display: grid;
+  border: 1px solid var(--iw-color-bronze-shadow);
+  border-radius: 5px;
+  background: var(--iw-color-panel);
+  box-shadow: 0 8px 26px #0009;
+  overflow: hidden;
   font: 13px/1.35 "Segoe UI", Arial, sans-serif;
   color: var(--iw-text);
+
+  &[hidden] { display: none; }
 }
-.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-content .tab-body .iw-sheet-nav :is(button,select) {
-  margin: 0;
-  width: auto;
-  min-width: 0;
-  height: 31px;
-  padding: 0 7px;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  font: inherit;
-  background-color: transparent;
-  color: var(--iw-text);
-  white-space: nowrap;
-  box-shadow: none;
-  cursor: pointer;
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura > .iw-sheet-index {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  .iw-index-pages, .iw-index-outline {
+    position: relative;
+    padding: 12px 9px;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .iw-index-outline {
+    background: var(--iw-bg);
+    border-left: 1px solid var(--iw-line);
+  }
+  .iw-index-title {
+    margin: 0 8px 6px;
+    color: var(--iw-color-bronze-light);
+    font: 600 1.14em/1.4 "Palatino Linotype", Georgia, serif;
+  }
+  button + .iw-index-title { margin-top: 13px; }
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    margin: 0;
+    padding: 5px 8px;
+    width: 100%;
+    min-width: 0;
+    min-height: 31px;
+    height: auto;
+    border: none;
+    border-radius: 3px;
+    background: transparent;
+    box-shadow: none;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font: inherit;
+    color: var(--iw-text);
+    cursor: pointer;
+  }
+  button > :is(img,svg) {
+    flex: none;
+    width: 21px;
+    height: 21px;
+    object-fit: contain;
+    border: 0;
+    color: var(--iw-jade);
+  }
+  button[aria-current] {
+    color: var(--iw-color-bronze-light);
+    box-shadow: inset 2px 0 var(--iw-gold);
+    background: var(--iw-color-metal-surface);
+    font-weight: 600;
+  }
+  button:hover, button:focus-visible {
+    background: var(--iw-color-hover);
+    color: var(--iw-color-highlight);
+  }
+  .iw-index-sections button::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    flex: none;
+    border: 1px solid var(--iw-jade);
+    transform: rotate(45deg);
+  }
+  .iw-return-top { margin-top: 9px; color: var(--iw-jade); }
+  .iw-return-top::before { content: "↑"; font-size: 1.15em; }
 }
-.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-content .tab-body .iw-sheet-nav select.iw-page-picker {
-  field-sizing: content;
-  max-width: 53%;
-  padding-inline: 9px 5px;
-  font-weight: 600;
-  color: var(--iw-color-bronze-light);
-  background-color: var(--iw-color-metal-surface);
-  border-color: var(--iw-color-bronze-shadow);
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura.iw-large-text > :is(.iw-sheet-index,.iw-tabs-panel) { font-size: 15px; }
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .jj2-tabs-nav > button.item[hidden] { display: none; }
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura > .iw-tabs-panel {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(332px, 100% - var(--iw-tabs-rail, 0px) - 20px);
+  right: calc(var(--iw-tabs-rail, 0px) + clamp(10px, 100% - 400px, 170px));
+  .iw-tabs-heading, .iw-tabs-note {
+    padding: 10px 15px;
+    background: var(--iw-bg);
+  }
+  .iw-tabs-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    border-bottom: 1px solid var(--iw-line);
+  }
+  h2 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font: 600 1.24em/1.4 "Palatino Linotype", Georgia, serif;
+    color: var(--iw-color-bronze-light);
+  }
+  button.iw-tabs-reset {
+    width: auto;
+    height: auto;
+    min-height: 26px;
+    padding: 2px 6px;
+    margin: 0 -6px 0 0;
+    font: inherit;
+    color: var(--iw-jade);
+    border: 1px solid transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+  button.iw-tabs-reset:enabled:hover { color: var(--iw-text); background: var(--iw-color-hover); }
+  button.iw-tabs-reset:disabled { opacity: .6; cursor: default; }
+  .iw-tabs-list { padding: 6px; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .iw-tabs-choice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 34px;
+    padding: 5px 10px;
+    color: var(--iw-text);
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .iw-tabs-choice:hover, .iw-tabs-choice:focus-within { background: var(--iw-color-hover); }
+  .iw-tabs-choice :is(img,svg) {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    object-fit: contain;
+    color: var(--iw-jade);
+    border: 0;
+  }
+  .iw-tabs-choice:has(input:not(:checked)) { color: var(--iw-secondary); }
+  .iw-tabs-choice:has(input:not(:checked)) :is(img,svg) { opacity: .55; }
+  .iw-tabs-choice input[type=checkbox] {
+    appearance: none;
+    display: block;
+    position: relative;
+    flex: none;
+    margin: 0 0 0 auto;
+    width: 30px;
+    height: 17px;
+    border-radius: 10px;
+    background: var(--iw-deep);
+    border: 1px solid var(--iw-line);
+    cursor: pointer;
+    opacity: 1;
+    &::before { display: none; }
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 2px auto auto 2px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      transform: none;
+      background: var(--iw-secondary);
+    }
+    &:checked { background: var(--iw-jade); border-color: var(--iw-jade); }
+    &:checked::after { left: 15px; background: var(--iw-deep); }
+    &:disabled { cursor: default; opacity: .65; }
+  }
+  .iw-tabs-note { border-top: 1px solid var(--iw-line); font-size: .93em; color: var(--iw-secondary); }
 }
-.iw-wuxia .iw-sheet-nav :is(option,optgroup) {
-  color: var(--iw-text);
-  background: var(--iw-deep);
-  font: 14px/1.4 "Segoe UI",Arial,sans-serif;
-}
-.iw-wuxia .iw-sheet-nav optgroup { font-weight: 600; color: var(--iw-jade); }
-.iw-wuxia .iw-section-jumps:not([hidden]) {
-  display: flex;
-  flex: 1;
-  justify-content: flex-start;
-  align-items: center;
-  position: relative;
-  min-width: 0;
-  overflow: hidden;
-}
-.iw-wuxia .iw-section-links { display: flex; gap: 1px; width: max-content; flex: none; }
-.iw-wuxia .iw-section-jumps.is-compact .iw-section-links { position: absolute; visibility: hidden; }
-.iw-wuxia .iw-section-jumps:not(.is-compact) .iw-section-picker { display: none; }
-.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-content .tab-body .iw-sheet-nav button.iw-return-top {
-  flex: 0 0 29px;
-  margin-left: auto;
-  color: var(--iw-jade);
-  font-size: 19px;
-}
-.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-content .tab-body .iw-sheet-nav :is(button,select):hover,
 .dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .jj2-tabs-nav > button.item:not(.active):hover {
   color: var(--iw-color-highlight);
   background-color: var(--iw-color-hover);
   border-color: var(--iw-color-line-strong);
 }
-.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-content :is(.iw-sheet-nav,.jj2-tabs-nav) :focus-visible {
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura :is(.iw-sheet-index,.jj2-tabs-nav) :focus-visible {
   outline: 2px solid var(--iw-jade);
   outline-offset: -2px;
 }
-.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura.iw-large-text .window-content .tab-body > .iw-sheet-nav {
-  font-size: 15px;
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-header .iw-index-toggle::before {
+  content: "";
+  width: 13px;
+  height: 1px;
+  background: currentColor;
+  box-shadow: 0 -4px currentColor, 0 4px currentColor;
 }
-.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-header .iw-fold-header {
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-header .iw-tabs-config svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  pointer-events: none;
+}
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-header :is(.iw-index-toggle,.iw-tabs-config)[aria-expanded=true] {
+  background: var(--iw-color-metal-surface);
+  color: var(--iw-color-bronze-light);
+  border-color: var(--iw-color-bronze-shadow);
+}
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-header :is(.iw-fold-header,.iw-index-toggle,.iw-tabs-config) {
   display: flex;
   align-items: center;
   flex: none;
@@ -99,11 +233,11 @@
 .dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-header .iw-fold-header[aria-expanded=false]::before {
   transform: translateY(-2px) rotate(135deg);
 }
-.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-header .iw-fold-header + .iw-comfort-toggle { margin-left: 0; }
-.dnd5e2.sheet.actor:not(.jj2-ruptura) :is(.iw-fold-header,.iw-sheet-nav),
-.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura:is(.minimized,.minimizing) .iw-fold-header,
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-header :is(.iw-tabs-config,.iw-fold-header,.iw-fold-header + .iw-comfort-toggle) { margin-left: 0; }
+.dnd5e2.sheet.actor:not(.jj2-ruptura) :is(.iw-fold-header,.iw-index-toggle,.iw-sheet-index,.iw-tabs-config,.iw-tabs-panel),
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura:is(.minimized,.minimizing) :is(.iw-fold-header,.iw-index-toggle,.iw-sheet-index,.iw-tabs-config,.iw-tabs-panel),
 .dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura.iw-header-folded .window-content > .jj2-hero { display: none; }
-.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-header :is(.iw-fold-header,.iw-comfort-toggle):hover {
+.dnd5e2.sheet.actor.iw-wuxia.jj2-ruptura .window-header :is(.iw-fold-header,.iw-index-toggle,.iw-comfort-toggle,.iw-tabs-config):hover {
   background: var(--iw-color-hover);
   color: var(--iw-color-highlight);
 }
@@ -185,7 +319,6 @@
     .jj2-ability > :is(strong,input) { top: 31px; font-size: 23px; }
     .jj2-ability-stepper { height: 58px; top: 2px; }
     .jj2-ability-label { top: 62px; height: 20px; }
-    .tab-body > .iw-sheet-nav { padding-bottom: 4px; margin-bottom: 5px; }
   }
 }
 

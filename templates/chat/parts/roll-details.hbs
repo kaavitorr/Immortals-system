@@ -1,0 +1,18 @@
+{{#each parts}}
+<section class="immortals-roll-part">
+    <header><strong>{{#if label}}{{ label }}{{else}}Total{{/if}}</strong><strong>{{ total }}</strong></header>
+    <code>{{ formula }}</code>
+    {{#if faces.length}}
+    <div class="immortals-roll-faces">
+        {{#each faces}}
+        <span title="{{ die }}" {{#if discarded}}class="discarded"{{/if}}>{{ value }}</span>
+        {{/each}}
+    </div>
+    {{/if}}
+    {{#if split}}
+    <dl><dt>Dados</dt><dd>{{ dice }}</dd><dt>Modificador</dt><dd>{{ modifier }}</dd></dl>
+    {{else}}
+    <div class="immortals-roll-result">{{ equation }} = {{ rawTotal }}{{#if clamped}} · Mínimo {{ total }}{{/if}}</div>
+    {{/if}}
+</section>
+{{/each}}

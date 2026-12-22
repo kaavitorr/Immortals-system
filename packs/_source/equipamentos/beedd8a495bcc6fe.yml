@@ -21,7 +21,7 @@
   "system": {
     "identifier": "qiang",
     "description": {
-      "value": "<p>Lança de haste longa com ponta estreita e borla.</p><p><strong>Configuração pendente:</strong> dano, tipo de dano, alcance, peso e preço serão definidos pelo Narrador.</p>",
+      "value": "<p>Lança de haste longa com ponta estreita e borla.</p>",
       "chat": ""
     },
     "source": {

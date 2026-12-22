@@ -15,6 +15,7 @@
 @import url("./wuxia-lists-layout.css");
 @import url("./wuxia-disciplines-layout.css");
 @import url("./wuxia-navigation.css");
+@import url("./wuxia-tinta.css");
 
 /* Immortals Wuxia — approved dark composition shared by native character and NPC sheets. */
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia {
@@ -391,7 +392,7 @@
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia .cult-hero {
   display: grid; grid-template-columns: minmax(0,1fr) 185px; gap: 12px; align-items: center; min-height: 252px;
   padding: 20px; border: 1px solid color-mix(in srgb,var(--iw-color-line-strong) 60%,transparent); border-radius: 3px; box-shadow: none;
-  background: linear-gradient(90deg,color-mix(in srgb,var(--iw-color-panel) 94.902%,transparent),color-mix(in srgb,var(--iw-color-panel) 72.1569%,transparent)),url("../assets/wuxia/cultivation-banner.webp") center/cover;
+  background:var(--iw-color-panel);
 }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia .cult-hero::before,
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia .cult-hero::after,
@@ -1206,7 +1207,7 @@
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-icon { display:inline-block; width:17px; height:17px; flex:0 0 17px; color:var(--iw-jade); vertical-align:middle; filter:none; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-frame { position:relative; isolation:isolate; border:1px solid var(--iw-color-line); border-radius:0; box-shadow:none; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-frame::before { content:""; display:block; position:absolute; inset:-1px; z-index:2; border:14px solid transparent; -webkit-mask-box-image:url("../assets/wuxia/frames/lattice-border-mask.svg") 24 fill / 14px / 0 stretch; pointer-events:none; opacity:.76; background:none; background: var(--iw-color-bronze); }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero { display:grid; grid-template-columns:minmax(0,1fr) 150px; align-items:center; gap:18px; min-height:0; padding:14px 20px; overflow:visible; background:linear-gradient(90deg,color-mix(in srgb,var(--iw-color-panel) 94.1176%,transparent),color-mix(in srgb,var(--iw-color-panel) 83.9216%,transparent) 55%,color-mix(in srgb,var(--iw-color-panel) 53.3333%,transparent)),url("../assets/wuxia/cultivation-banner.webp") center/cover; }
+.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero { display:grid; grid-template-columns:minmax(0,1fr) 150px; align-items:center; gap:18px; min-height:0; padding:14px 20px; overflow:visible; background:var(--iw-color-panel); }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero::after { display:none; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-realm { grid-column:1; grid-row:1; display:flex; flex-direction:column; align-items:flex-start; gap:10px; min-width:0; padding:8px 0; text-align:left; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-realm-eyebrow { color:var(--iw-gold); font:500 12px/1.4 "Segoe UI",Arial,sans-serif; text-transform:none; letter-spacing:0; }
@@ -2144,18 +2145,12 @@
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-stage-steps small { font:400 10px/1.4 "Segoe UI",Arial,sans-serif; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-refinement-steps { gap:3px; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-realm-next { width:auto; max-width:none; margin:0 0 0 calc(var(--cult-identity-size) + var(--cult-identity-gap)); color:var(--iw-secondary); font:400 11px/1.55 "Segoe UI",Arial,sans-serif; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-figure-wrap { --cult-qi-color:var(--iw-color-aura-qi); display:grid; place-items:center; position:relative; isolation:isolate; grid-column:2; grid-row:1; width:166px; height:212px; max-width:100%; padding:0; overflow:visible; align-self:center; justify-self:center; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-figure-wrap[data-cult-portrait="body"] { --cult-qi-color:var(--iw-color-aura-body); }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-figure-wrap[data-cult-portrait="soul"] { --cult-qi-color:var(--iw-color-aura-soul); }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-figure-wrap::before { content:""; display:block; position:absolute; z-index:0; inset:0 -9% -2%; border:0; border-radius:50%; background:radial-gradient(ellipse at 50% 62%,color-mix(in srgb,var(--cult-qi-color) 18%,transparent),color-mix(in srgb,var(--cult-qi-color) 7.000000000000001%,transparent) 44%,transparent 72%); pointer-events:none; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-qi-gathering { display:block; position:absolute; z-index:0; inset:-9% -17%; width:134%; height:118%; max-width:none; max-height:none; overflow:visible; color:color-mix(in srgb,var(--cult-qi-color) 56.00000000000001%,transparent); opacity:1; pointer-events:none; animation:none; transition:none; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-qi-streams { stroke-width:1.1; opacity:.68; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-qi-whispers { stroke-width:.7; opacity:.42; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-qi-motes { opacity:.62; }
+.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-figure-wrap { display:grid; place-items:center; position:relative; isolation:isolate; grid-column:2; grid-row:1; width:166px; height:212px; max-width:100%; padding:0; overflow:visible; align-self:center; justify-self:center; }
+.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-figure-wrap::before { content:""; display:block; position:absolute; z-index:0; border:0; pointer-events:none; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-figure { position:relative; z-index:1; grid-area:1 / 1; width:100%; height:100%; object-fit:contain; object-position:center; transform:scaleX(-1); filter:brightness(.82) saturate(.72); }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-large-text .tab-body .iw-cultivation .cult-hero .cult-realm-name { font-size:22px; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-large-text .tab-body .iw-cultivation .cult-hero :is(.cult-level-caption,.cult-realm-next) { font-size:13px; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-no-ornaments .tab-body .iw-cultivation .cult-hero .cult-qi-gathering, .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-no-ornaments .tab-body .iw-cultivation .cult-hero .cult-figure-wrap::before { display:none; }
+.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura.iw-no-ornaments .tab-body .iw-cultivation .cult-hero .cult-figure-wrap::before { display:none; }
 @container iw-cultivation (max-width:560px) {
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero { --cult-identity-size:48px; --cult-identity-gap:10px; grid-template-columns:minmax(0,1fr) 104px; align-items:center; gap:12px 14px; padding:16px; }
 .dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-realm { display:contents; }
@@ -2313,33 +2308,6 @@
 
 .application:is(.iw-dialog,.jj2-training-dialog,.currency-manager,.peq-acumulo-dialog,.jj2-document:not(.jj2-item-sheet):not(.jj2-activity-sheet)).jj2-defensive-burst .form-footer button:not([autofocus]) { border-color:var(--iw-color-bronze-shadow) !important; background:linear-gradient(180deg,var(--iw-color-hover),var(--iw-color-raised)) !important; color:var(--iw-dialog-text) !important; }
 .application:is(.iw-dialog,.jj2-training-dialog,.currency-manager,.peq-acumulo-dialog,.jj2-document:not(.jj2-item-sheet):not(.jj2-activity-sheet)).jj2-defensive-burst .form-footer button.default { border-color:var(--iw-color-bronze) !important; background:linear-gradient(180deg,var(--iw-color-selected),var(--iw-color-hover)) !important; color:var(--iw-color-text-warm) !important; }
-
-/* Each cultivation path has its own aura: gathering Qi, an outward body current, and a slow soul current. */
-@keyframes iw-cult-qi-flow { to { stroke-dashoffset:-50; } }
-@keyframes iw-cult-qi-whisper { from { transform:rotate(-3deg); } to { transform:rotate(3deg); } }
-@keyframes iw-cult-qi-gather {
-  0% { transform:translate(0,0) scale(1); opacity:0; }
-  18% { opacity:.7; }
-  76% { opacity:.7; }
-  100% { transform:translate(var(--qi-drift-x,0px),var(--qi-drift-y,0px)) scale(.7); opacity:0; }
-}
-@media (prefers-reduced-motion:no-preference) {
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-figure-wrap { --cult-flow-time:6s; --cult-flow-reverse-time:8s; --cult-whisper-time:14s; --cult-mote-time:5.5s; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-figure-wrap[data-cult-portrait="soul"] { --cult-flow-time:28s; --cult-flow-reverse-time:36s; --cult-whisper-time:44s; --cult-mote-time:26s; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-qi-streams > path { stroke-dasharray:26 8 2 14; animation:iw-cult-qi-flow var(--cult-flow-time) linear infinite !important; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-qi-streams > path:nth-child(even) { animation-duration:var(--cult-flow-reverse-time) !important; animation-direction:reverse !important; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-qi-streams > path:nth-child(3n) { animation-delay:calc(var(--cult-flow-time) * -.5) !important; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-qi-whispers { transform-box:view-box; transform-origin:50% 60%; animation:iw-cult-qi-whisper var(--cult-whisper-time) ease-in-out infinite alternate !important; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-qi-motes > circle { transform-box:fill-box; transform-origin:center; animation:iw-cult-qi-gather var(--cult-mote-time) linear infinite !important; animation-delay:calc(var(--cult-mote-time) * var(--qi-phase)) !important; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-qi-motes > circle:nth-child(1) { --qi-drift-x:30px; --qi-drift-y:36px; --qi-phase:-0.125; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-qi-motes > circle:nth-child(2) { --qi-drift-x:16px; --qi-drift-y:48px; --qi-phase:-0.625; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-qi-motes > circle:nth-child(3) { --qi-drift-x:-26px; --qi-drift-y:45px; --qi-phase:-0.375; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-qi-motes > circle:nth-child(4) { --qi-drift-x:-38px; --qi-drift-y:12px; --qi-phase:-0.875; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-qi-motes > circle:nth-child(5) { --qi-drift-x:40px; --qi-drift-y:-8px; --qi-phase:-0.25; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-qi-motes > circle:nth-child(6) { --qi-drift-x:18px; --qi-drift-y:-27px; --qi-phase:-0.75; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-qi-motes > circle:nth-child(7) { --qi-drift-x:-22px; --qi-drift-y:-28px; --qi-phase:-0.5; }
-.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-qi-motes > circle:nth-child(8) { --qi-drift-x:-33px; --qi-drift-y:-18px; --qi-phase:-1; }.dnd5e2.sheet.actor:is(.character,.npc).iw-wuxia.jj2-ruptura .tab-body .iw-cultivation .cult-hero .cult-figure-wrap[data-cult-portrait="body"] :is(.cult-qi-streams > path,.cult-qi-motes > circle) { animation-direction:reverse !important; }
-}
 
 /* Native temporary HP is a separate blue layer above normal life. */
 .dnd5e2.sheet.actor:is(.character.iw-wuxia,.npc).jj2-ruptura .jj2-resource[data-resource="hp"].jj2-has-temp-hp .jj2-temp-hp-meter { grid-column:1 / -1; grid-row:2; margin:0; --resource-color:var(--iw-color-temp-hp); --iw-rail-cap:var(--iw-color-temp-hp); --iw-rail-stroke:color-mix(in srgb,var(--iw-color-temp-hp) 55%,var(--iw-color-panel)); }

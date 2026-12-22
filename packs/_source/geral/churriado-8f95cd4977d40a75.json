@@ -1,0 +1,25 @@
+{
+  "_id": "8f95cd4977d40a75",
+  "name": "Churriado",
+  "img": "icons/magic/control/buff-strength-muscle-damage-orange.webp",
+  "type": "feat",
+  "folder": "4d12f45ab4daa824",
+  "system": {
+    "identifier": "desvantagem-churriado",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você tem muitos pontos positivos, mas a força física certamente não é uma delas, e por mais que você invista seu tempo em treinar seu corpo, para aumentar sua força física, o resultado vai acabar sendo só uma aparência melhor.</p><p>Você tem desvantagem em qualquer Testes de Atributo ou Salvaguarda de Fortitude.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 3
+    }
+  },
+  "_key": "!items!8f95cd4977d40a75"
+}

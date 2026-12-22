@@ -1,0 +1,25 @@
+{
+  "_id": "79eecf38dcc3ac16",
+  "name": "Pacifista",
+  "img": "icons/skills/social/diplomacy-peace-alliance.webp",
+  "type": "feat",
+  "folder": "4712eae82f754baa",
+  "system": {
+    "identifier": "desvantagem-pacifista",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você adota uma postura pacifista em sua abordagem à vida, buscando solucionar conflitos por meio do diálogo e da compreensão. Evita o uso da violência sempre que possível, priorizando a paz e a harmonia em suas interações.</p><p>Você só consegue executar ações que possam causar dano quando um aliado estiver com menos de 50% de Pontos de Vida ou alguma criatura não combatente estiver com risco de vida. Quando sozinho, você sempre se rende ou busca o caminho da não violência.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 5
+    }
+  },
+  "_key": "!items!79eecf38dcc3ac16"
+}

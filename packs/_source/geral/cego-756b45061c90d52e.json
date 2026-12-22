@@ -1,0 +1,25 @@
+{
+  "_id": "756b45061c90d52e",
+  "name": "Cego",
+  "img": "icons/creatures/eyes/humanoid-single-blind.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-cego",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você não enxerga. O personagem compensa a perda da visão, tornando-se mais sensível aos outros estímulos sensoriais. Mas as imagens e as pistas visuais lhes passam desapercebidas.</p><p>As ações que envolvam a coordenação visual e manual são muito difíceis de serem realizadas, sobretudo nas situações tensas. Você falha automaticamente em Testes relacionados a visão.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!756b45061c90d52e"
+}

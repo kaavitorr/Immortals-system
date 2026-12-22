@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Cultivo Demoníaco.</p><h2>Lorde Demoníaco</h2><p><strong>Requisito:</strong> Refinar Constituição</p><p>Você é capaz de emitir uma aura demoníaca extremamente poderosa, capaz de suprimir tanto cultivadores demoníacos quanto demônios. Sua presença inspira um medo avassalador, tornando suas ordens extremamente difíceis de ignorar.</p><p>Você pode comandar cultivadores demoníacos de Rank inferior ao seu e demônios que estejam pelo menos 2 Ranks abaixo do seu, submetendo-os à sua vontade através do medo.</p><p><strong>Resolução:</strong> O narrador resolve o comando de cultivadores demoníacos inferiores e demônios ao menos dois reinos abaixo.</p>"
+      "value": "<h2>Lorde Demoníaco</h2><p><strong>Requisito:</strong> Refinar Constituição</p><p>Você é capaz de emitir uma aura demoníaca extremamente poderosa, capaz de suprimir tanto cultivadores demoníacos quanto demônios. Sua presença inspira um medo avassalador, tornando suas ordens extremamente difíceis de ignorar.</p><p>Você pode comandar cultivadores demoníacos de Rank inferior ao seu e demônios que estejam pelo menos 2 Ranks abaixo do seu, submetendo-os à sua vontade através do medo.</p>"
     },
     "activities": {
       "03051d0e35cacf60": {
@@ -33,7 +33,7 @@
           "targets": []
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Cultivo Demoníaco.</p><h2>Lorde Demoníaco</h2><p><strong>Requisito:</strong> Refinar Constituição</p><p>Você é capaz de emitir uma aura demoníaca extremamente poderosa, capaz de suprimir tanto cultivadores demoníacos quanto demônios. Sua presença inspira um medo avassalador, tornando suas ordens extremamente difíceis de ignorar.</p><p>Você pode comandar cultivadores demoníacos de Rank inferior ao seu e demônios que estejam pelo menos 2 Ranks abaixo do seu, submetendo-os à sua vontade através do medo.</p><p><strong>Resolução:</strong> O narrador resolve o comando de cultivadores demoníacos inferiores e demônios ao menos dois reinos abaixo.</p>",
+          "value": "<h2>Lorde Demoníaco</h2><p><strong>Requisito:</strong> Refinar Constituição</p><p>Você é capaz de emitir uma aura demoníaca extremamente poderosa, capaz de suprimir tanto cultivadores demoníacos quanto demônios. Sua presença inspira um medo avassalador, tornando suas ordens extremamente difíceis de ignorar.</p><p>Você pode comandar cultivadores demoníacos de Rank inferior ao seu e demônios que estejam pelo menos 2 Ranks abaixo do seu, submetendo-os à sua vontade através do medo.</p>",
           "chatFlavor": "Lorde Demoníaco — Comandar pela aura demoníaca"
         },
         "duration": {

@@ -1,14 +1,21 @@
 <section class="tab {{ tab.cssClass }} iw-techniques-page" data-tab="{{ tab.id }}" data-group="{{ tab.group }}">
-    <header class="jj2-page-heading iw-tab-heading"><h2>{{#with jj2.tabImages.spells as |image|}}<img class="iw-tab-heading-art" src="{{image}}" alt="" aria-hidden="true" width="28" height="28" draggable="false">{{else}}{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="energy" }}{{/with}}Técnicas</h2>
+    <header class="jj2-page-heading iw-tab-heading iw-techniques-heading"><h2>{{#with jj2.tabImages.spells as |image|}}<img class="iw-tab-heading-art" src="{{image}}" alt="" aria-hidden="true" width="28" height="28" draggable="false">{{else}}{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="energy" }}{{/with}}Técnicas</h2>
         {{#if (and jj2 owner (not locked))}}<button type="button" class="jj2-action iw-list-add always-interactive" data-action="addDocument">{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="add" }}Adicionar técnica</button>{{/if}}
     </header>
     {{#if jj2.techniqueDC}}
     <dl class="iw-technique-summary" aria-label="Valores base das técnicas">
-        <div><dt>Atributo principal</dt><dd>{{ jj2.techniqueDC.principalLabel }} {{ jj2.techniqueDC.attribute }}</dd></div>
-        <div data-tooltip="Metade do atributo principal, arredondada para baixo. Os bônus específicos entram na rolagem.">
-            <dt>Acerto base</dt><dd>1d20 {{ dnd5e-formatModifier jj2.techniqueAttack }}</dd>
+        <div>
+            <dt>Atributo principal</dt>
+            <dd>{{#unless isNPC}}{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key=jj2.techniqueDC.ability }}{{/unless}}<span>{{ jj2.techniqueDC.principalLabel }} {{ jj2.techniqueDC.attribute }}</span></dd>
         </div>
-        <div data-tooltip="{{ jj2.techniqueDC.tooltip }}"><dt>CD das técnicas</dt><dd>{{ jj2.techniqueDC.value }}</dd></div>
+        <div data-tooltip="Metade do atributo principal, arredondada para baixo. Os bônus específicos entram na rolagem.">
+            <dt>Acerto base</dt>
+            <dd>{{#unless isNPC}}{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="dice" }}{{/unless}}<span>1d20 {{ dnd5e-formatModifier jj2.techniqueAttack }}</span></dd>
+        </div>
+        <div data-tooltip="{{ jj2.techniqueDC.tooltip }}">
+            <dt>CD das técnicas</dt>
+            <dd>{{#unless isNPC}}{{> "systems/Immortals-system/templates/actors/parts/jj2-icon.hbs" key="fulgor" }}{{/unless}}<span>{{ jj2.techniqueDC.value }}</span></dd>
+        </div>
     </dl>
     {{/if}}
     {{!-- Spellcasting --}}
@@ -17,7 +24,7 @@
         {{#each spellcasting}}
         <div class="spellcasting card {{#if primary}}primary{{/if}}" data-ability="{{ ability.ability }}">
             <div class="header">
-                <h3>{{#if @root.jj2}}{{#if @root.isNPC}}Dados do NPC{{else}}Técnicas de classe{{/if}}{{else}}{{ label }}{{/if}}</h3>
+                <h3>{{#if @root.jj2}}{{#if @root.isNPC}}Dados do NPC{{else if className}}{{ className }}{{else}}Técnicas de classe{{/if}}{{else}}{{ label }}{{/if}}</h3>
                 {{#if @root.isNPC}}
                 {{#if (and @root.editable noSpellcaster)}}
                 <select name="system.attributes.spellcasting" aria-label="Atributo da classe">
@@ -29,7 +36,7 @@
                 {{else}}
                 <button type="button" class="radio-button" data-action="setSpellcastingAbility"
                         data-tooltip="DND5E.SpellAbilitySet" aria-pressed="{{#if primary}}true{{else}}false{{/if}}"
-                        aria-label="{{ localize "DND5E.SpellAbilitySet" }}"></button>
+                        aria-label="{{ localize "DND5E.SpellAbilitySet" }}{{#if (and @root.jj2 className)}} ({{ className }}){{/if}}"></button>
                 {{/if}}
             </div>
             <div class="info">
@@ -49,7 +56,7 @@
                 {{/unless}}
                 {{#if (or preparation.value preparation.max)}}
                 <div class="prepared">
-                    <span class="label">{{ localize "DND5E.Prepared" }}</span>
+                    <span class="label">{{#if (and @root.jj2 (not @root.isNPC))}}Preparadas{{else}}{{ localize "DND5E.Prepared" }}{{/if}}</span>
                     <span class="value {{#if preparation.max}}max-preparations{{/if}}">
                         <span class="count">{{ preparation.value }}</span>
                         {{#if preparation.max}}

@@ -1,0 +1,25 @@
+{
+  "_id": "dc309891ce36d59d",
+  "name": "Esfomeado",
+  "img": "icons/consumables/food/bowl-ribs-meat-rice-mash-brown-white.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-esfomeado",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você tem um estômago sem fundo, seja por ter passado fome em algum momento da sua vida ou por apenas ter nascido dessa forma.</p><p>Você necessita comer o dobro que uma pessoa normal para se manter no dia.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!dc309891ce36d59d"
+}

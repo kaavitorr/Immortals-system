@@ -277,7 +277,9 @@ export default class InventoryElement extends (foundry.applications.elements.Ado
 
     this._cacheSections();
     const observer = new ResizeObserver(this._onResize.bind(this));
-    observer.observe(this);
+    // Observe the stable toolbar so changing visible columns doesn't resize the observed rows.
+    const toolbar = this.closest(".character :is(.iw-inventory-page,.jj2-features,.iw-techniques-page)") && this.querySelector(":scope > .middle");
+    observer.observe(toolbar ?? this);
   }
 
   /* -------------------------------------------- */

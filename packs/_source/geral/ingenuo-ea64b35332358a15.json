@@ -1,0 +1,25 @@
+{
+  "_id": "ea64b35332358a15",
+  "name": "Ingênuo",
+  "img": "icons/magic/nature/plant-sprout-hand-blue.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-ingenuo",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Talvez faltem alguns parafusos na sua cabeça, ou talvez você jamais tenha aprendido a separar a realidade da ficção. Não importa porque, você é extremamente vulnerável a mentiras sutis e meias-verdades.</p><p>Caso não seja algo muito absurdo, você recebe desvantagem em Testes de Atributo de Sabedoria (Percepção).</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!ea64b35332358a15"
+}

@@ -1,0 +1,25 @@
+{
+  "_id": "30d8ffe6de4cafd8",
+  "name": "Dependente",
+  "img": "icons/magic/control/control-influence-puppet.webp",
+  "type": "feat",
+  "folder": "4d12f45ab4daa824",
+  "system": {
+    "identifier": "desvantagem-dependente",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você se sente totalmente inseguro quando não tem seus companheiros para te ajudar ou proteger, pode ser por medo, insegurança ou por sempre querer se mostrar.</p><p>Enquanto não estiver com nenhum companheiro ou criatura que esteja cooperando contigo, dentro do seu raio de visão, você recebe -1 em todas as suas jogadas.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 3
+    }
+  },
+  "_key": "!items!30d8ffe6de4cafd8"
+}

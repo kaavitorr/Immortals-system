@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades Especiais. <strong>Caminho:</strong> Cultivo da Alma.</p><h2>Fonte de Poder</h2><p><strong>Requisito:</strong> 1º Revolução</p><p>Você aprende a canalizar o poder da sua alma para atacar de forma um pouco mais efetiva. Você pode adicionar metade do seu atributo de Presença em suas rolagens de dano.</p><p><strong>Pendente:</strong> O texto não explicita o arredondamento da metade de Presença.</p>"
+      "value": "<h2>Fonte de Poder</h2><p><strong>Requisito:</strong> 1º Revolução</p><p>Você aprende a canalizar o poder da sua alma para atacar de forma um pouco mais efetiva. Você pode adicionar metade do seu atributo de Presença em suas rolagens de dano.</p>"
     },
     "activities": {}
   },

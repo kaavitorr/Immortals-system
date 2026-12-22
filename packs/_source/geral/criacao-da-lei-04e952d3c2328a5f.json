@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Imortalidade. <strong>Caminho:</strong> Reino da Imortalidade.</p><h2>Criação da Lei</h2><p><strong>Requisito:</strong> Empírico</p><p>Sua ultima habilidade permite que você crie uma lei própria. Ela pode ser algo totalmente novo ou baseado em um dos elementos que você já atingiu o 10º nível. Uma lei funciona como uma manifestação separada do seu manual, possui 35 Pontos de Qi para criação, recebendo as mesmas estatísticas de uma terceira manifestação.</p><p><strong>Resolução:</strong> 35 Qi são o orçamento de construção da lei, não um gasto de ativação confirmado. Crie a lei com o narrador, usando as estatísticas de uma terceira manifestação.</p>"
+      "value": "<h2>Criação da Lei</h2><p><strong>Requisito:</strong> Empírico</p><p>Sua ultima habilidade permite que você crie uma lei própria. Ela pode ser algo totalmente novo ou baseado em um dos elementos que você já atingiu o 10º nível. Uma lei funciona como uma manifestação separada do seu manual, possui 35 Pontos de Qi para criação, recebendo as mesmas estatísticas de uma terceira manifestação.</p>"
     },
     "activities": {
       "6dc9b976265efe80": {
@@ -33,7 +33,7 @@
           "targets": []
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Imortalidade. <strong>Caminho:</strong> Reino da Imortalidade.</p><h2>Criação da Lei</h2><p><strong>Requisito:</strong> Empírico</p><p>Sua ultima habilidade permite que você crie uma lei própria. Ela pode ser algo totalmente novo ou baseado em um dos elementos que você já atingiu o 10º nível. Uma lei funciona como uma manifestação separada do seu manual, possui 35 Pontos de Qi para criação, recebendo as mesmas estatísticas de uma terceira manifestação.</p><p><strong>Resolução:</strong> 35 Qi são o orçamento de construção da lei, não um gasto de ativação confirmado. Crie a lei com o narrador, usando as estatísticas de uma terceira manifestação.</p>",
+          "value": "<h2>Criação da Lei</h2><p><strong>Requisito:</strong> Empírico</p><p>Sua ultima habilidade permite que você crie uma lei própria. Ela pode ser algo totalmente novo ou baseado em um dos elementos que você já atingiu o 10º nível. Uma lei funciona como uma manifestação separada do seu manual, possui 35 Pontos de Qi para criação, recebendo as mesmas estatísticas de uma terceira manifestação.</p>",
           "chatFlavor": "Criação da Lei — Criação da Lei"
         },
         "duration": {

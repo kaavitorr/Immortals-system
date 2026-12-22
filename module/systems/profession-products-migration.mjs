@@ -1,4 +1,5 @@
 import {prepareProfessionRecipeUpdate} from './profession-recipe-migration.mjs';
+import {cleanEquipmentDescription} from './equipment-description.mjs';
 import {prepareProfessionProductArtUpdate} from "./profession-product-art.mjs";
 import {prepareWuxiaAttributeCorrection} from './wuxia-attribute-corrections.mjs';
 import {PROFESSION_PRODUCTS} from "./profession-products-data.mjs";
@@ -35,14 +36,7 @@ function descriptionUpdate(value, product) {
     html = html.split("Sofrendo todo dano como dano do tipo Contundente ou metade se falharem.")
       .join("Sofrendo todo dano como dano do tipo Contundente em caso de falha ou metade em caso de sucesso.");
   }
-  const notes = [];
-  if (Number.isFinite(product.creationPercent)) notes.push("O valor de criação usa somente materiais; o valor de venda é o percentual indicado sobre o valor de criação.");
-  if (product.kind === "pill") notes.push("A qualidade da pílula usa apenas o teste de Criação.");
-  if (product.id === "talisma-explosivo") notes.push("A explosão causa dano total na falha da Salvaguarda de Agilidade e metade no sucesso, dividido igualmente entre Contundente e Fogo.");
-  if (notes.length && !html.includes('data-profession-author-rules="2"')) {
-    html += '<p data-profession-author-rules="2"><strong>Regras confirmadas:</strong> ' + notes.join(" ") + "</p>";
-  }
-  return html;
+  return cleanEquipmentDescription(html);
 }
 function canRefreshPrice(source, product, level) {
   const price = source.system?.price;
@@ -107,6 +101,12 @@ function prepareAuthorRulesUpdate(item) {
     const path = "system.activities." + key + ".";
     const text = activity.description?.value, revised = descriptionUpdate(text, product);
     if (revised !== text) updates[path + "description.value"] = revised;
+    const flavor = cleanEquipmentDescription(activity.description?.chatFlavor);
+    if (flavor !== activity.description?.chatFlavor) updates[path + "description.chatFlavor"] = flavor;
+    const name = cleanEquipmentDescription(activity.name);
+    if (name !== activity.name) updates[path + "name"] = name;
+    const rollName = cleanEquipmentDescription(activity.roll?.name);
+    if (rollName !== activity.roll?.name) updates[path + "roll.name"] = rollName;
     if (product.id !== "talisma-explosivo" || meta.key !== "release") continue;
     updates[path + "type"] = "save";
     updates[path + "damage.onSave"] = "half";
@@ -116,7 +116,6 @@ function prepareAuthorRulesUpdate(item) {
       updates[path + "damage.-=critical"] = null;
     }
     if (meta.pendingResolution === OLD_BLOCK) updates[path + "flags." + SCOPE + ".professionProductActivity.-=pendingResolution"] = null;
-    if (activity.name === "Liberar explosão (resultado pendente)") updates[path + "name"] = reference.name;
   }
   return updates;
 }

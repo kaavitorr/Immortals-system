@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades Especiais. <strong>Caminho:</strong> Cultivo do Corpo.</p><h2>Lança Destruidora</h2><p><strong>Requisito:</strong> Temperando a Medula</p><p>Ao término do cálculo de dano causado por uma Rolagem de Ataque ou Técnica sua, caso uma ou mais criaturas permaneçam com uma quantidade de Pontos de Vida igual ou inferior ao seu Nível de Personagem, elas sofrem o dano necessário para terem seus Pontos de Vida reduzidos a 0.</p><p>Sempre que uma criatura for derrotada por esta característica, o limite utilizado para reduzir os Pontos de Vida a 0 aumenta em +5, até um máximo de +20. Esse bônus permanece ativo até o fim do encontro.</p><p><strong>Resolução:</strong> Depois de resolver o dano do ataque ou técnica, o narrador confirma os PV remanescentes e a derrota. Nenhum alvo é reduzido a 0 PV automaticamente.</p>"
+      "value": "<h2>Lança Destruidora</h2><p><strong>Requisito:</strong> Temperando a Medula</p><p>Ao término do cálculo de dano causado por uma Rolagem de Ataque ou Técnica sua, caso uma ou mais criaturas permaneçam com uma quantidade de Pontos de Vida igual ou inferior ao seu Nível de Personagem, elas sofrem o dano necessário para terem seus Pontos de Vida reduzidos a 0.</p><p>Sempre que uma criatura for derrotada por esta característica, o limite utilizado para reduzir os Pontos de Vida a 0 aumenta em +5, até um máximo de +20. Esse bônus permanece ativo até o fim do encontro.</p>"
     },
     "activities": {}
   },

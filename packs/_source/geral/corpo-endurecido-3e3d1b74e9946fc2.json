@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades Especiais. <strong>Caminho:</strong> Cultivo do Corpo.</p><h2>Corpo Endurecido</h2><p><strong>Requisito:</strong> 1º Portão</p><p>Seu corpo se tornou extremamente resistente a todos os tipos de feridas debilitantes, dessa forma, você não acumula Pontos de Ferida por acertos críticos ou outros meios, os recebendo apenas ao sofrer dano com 0 Pontos de Vida.</p>"
+      "value": "<h2>Corpo Endurecido</h2><p><strong>Requisito:</strong> 1º Portão</p><p>Seu corpo se tornou extremamente resistente a todos os tipos de feridas debilitantes, dessa forma, você não acumula Pontos de Ferida por acertos críticos ou outros meios, os recebendo apenas ao sofrer dano com 0 Pontos de Vida.</p>"
     },
     "activities": {}
   },

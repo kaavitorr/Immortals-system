@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades Especiais. <strong>Caminho:</strong> Cultivo do Corpo.</p><h2>Defesa Absoluta</h2><p><strong>Requisito:</strong> 4º Portão</p><p>Você recebe imunidade a dano de criaturas com Rank de Cultivo de 2 ou mais abaixo do seu.</p>"
+      "value": "<h2>Defesa Absoluta</h2><p><strong>Requisito:</strong> 4º Portão</p><p>Você recebe imunidade a dano de criaturas com Rank de Cultivo de 2 ou mais abaixo do seu.</p>"
     },
     "activities": {}
   },

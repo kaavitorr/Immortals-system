@@ -1,0 +1,25 @@
+{
+  "_id": "06e89620df1142c8",
+  "name": "Sedutor Incorrigível",
+  "img": "icons/magic/life/heart-pink.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-sedutor-incorrigivel",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você não consegue resistir a fazer tentativas casuais para seduzir qualquer um que encaixe em seus critérios de parceiro sexual, mesmo que você possa não querer ter um relacionamento sério (ou qualquer relacionamento). Porém isso não significa que você é um bom sedutor.</p><p>Enquanto estiver na presença de seu interesse amoroso, você não consegue se concentrar e todos os seus Testes de Atributo sofrem -1 de penalidade.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!06e89620df1142c8"
+}

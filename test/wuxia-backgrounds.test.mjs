@@ -21,7 +21,7 @@ test("rest-limited features recover correctly; urban routes are not consumed by 
  const orphan=feature("orfao"),activities=Object.values(orphan.system.activities);assert.equal(orphan.system.uses.max,"");assert.equal(activities.length,2);assert.equal(activities[0].uses.max,"");assert.equal(activities[1].uses.max,"1");assert.deepEqual(activities[1].uses.recovery.map(r=>r.period),["day"]);
 });
 test("weekly and monthly limits remain explicit and never reset after a long rest",()=>{
- for(const key of ["aprendiz-marcial","mendigo"]){const doc=feature(key);assert.equal(doc.system.uses.max,"1");assert.deepEqual(doc.system.uses.recovery,[]);assert.match(doc.system.description.value,/semana|mês/);assert.match(doc.system.description.value,/manualmente/);}
+ for(const key of ["aprendiz-marcial","mendigo"]){const doc=feature(key);assert.equal(doc.system.uses.max,"1");assert.deepEqual(doc.system.uses.recovery,[]);assert.match(doc.system.description.value,key==="mendigo"?/uma vez por semana/i:/uma vez por mês/i);assert.doesNotMatch(doc.system.description.value,/Controle de uso|manualmente/);}
 });
 test("manuals, danger and narrative constraints stay intact without automatic assimilation or invulnerability",()=>{
  const bastard=feature("bastardo"),demon=feature("cultivador-demoniaco"),servant=feature("servo-do-jovem-mestre");

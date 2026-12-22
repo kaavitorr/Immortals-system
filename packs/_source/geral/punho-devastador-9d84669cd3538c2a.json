@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Corpo de Guerreiro.</p><h2>Punho Devastador</h2><p>Ao causar um Acerto Crítico, você causa dano adicional igual ao seu Atributo Principal, e a criatura deve realizar uma Salvaguarda de Vontade. Em caso de falha, ela recebe a condição “Exposto”.</p><p><strong>Resolução:</strong> Aplique o bônus e a salvaguarda de Vontade somente ao acerto crítico que os desencadeou, sem uma segunda rolagem de dano independente.</p>"
+      "value": "<h2>Punho Devastador</h2><p>Ao causar um Acerto Crítico, você causa dano adicional igual ao seu Atributo Principal, e a criatura deve realizar uma Salvaguarda de Vontade. Em caso de falha, ela recebe a condição “Exposto”.</p>"
     },
     "activities": {}
   },

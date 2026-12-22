@@ -16,7 +16,7 @@ import { CULTIVATION_IMAGES } from "./wuxia-sheet.mjs";
 import Ruleset from "../../../systems/ruleset.mjs";
 import { CULTIVATION_RANKS, STAGES_POR_RANK, PT_POR_ESTAGIO, RUPTURA_CD, rankInfo, essenciaMax, custoRuptura } from "../../../systems/cultivation-data.mjs";
 import { BODY_PATH, SOUL_PATH, pathRequirement } from "../../../systems/caminhos-data.mjs";
-import { cultivationUpdate, essenceGoal, cultivationDifficulty, cultivationPointUpdates, tribulationWoundsUpdate, cultivationAdvanceState, cultivationBlocked, cultivationTribulationDice } from "../../../systems/cultivation.mjs";
+import { cultivationUpdate, essenceGoal, cultivationDifficulty, cultivationPointLock, cultivationPointUpdates, tribulationWoundsUpdate, cultivationAdvanceState, cultivationBlocked, cultivationTribulationDice } from "../../../systems/cultivation.mjs";
 import { getZoneLimit } from "./qi-zone.mjs";
 const clamp = (n,min,max) => Math.min(max,Math.max(min,n));
 const escape = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -25,6 +25,20 @@ export function cultivationPoints(actor) {
   const c=actor.system.curseResources??{};
   return Math.max(0,(c.trainingPoints??0)+(c.narratorTrainingPoints??0)-(c.lostTrainingPoints??0)-(c.spentTrainingPoints??0));
 }
+function cultivationPointAccess(sheet) {
+  const editable = Ruleset.isV2() && sheet.isEditable && sheet.actor.isOwner && !sheet.actor.limited;
+  const gm = !!game.user?.isGM;
+  const lock = cultivationPointLock(sheet.actor);
+  return {
+    canEditPoints: editable && (gm || !lock),
+    canTogglePointsLock: editable && gm && lock !== "world",
+    pointsLocked: !!lock,
+    pointsLockHint: lock === "world" && gm ? "Bloqueio ativo nas configurações do mundo." :
+      gm ? (lock ? "Liberar a edição de PC nesta ficha" : "Bloquear a edição de PC nesta ficha") :
+      "O Narrador bloqueou a edição manual de PC."
+  };
+}
+
 export function prepareCultivationContext(context, options) {
     const c = this.actor.system.cultivation ?? { rank: 1, stage: 1, essence: 0 };
     const rank = clamp(c.rank ?? 1, 1, CULTIVATION_RANKS.length);
@@ -94,6 +108,7 @@ export function prepareCultivationContext(context, options) {
       breakthroughCost: btCost,
       breakthroughAfford: pt >= btCost,
       breakthroughCD: rankAdvance.cd,
+      ...cultivationPointAccess(this),
       canEditNarrative: this.isEditable && this.actor.isOwner && !!game.user?.isGM,
       combatCost, combatAdvanceEligible: !toxinBlocked && essFull && !atStageMax && pt >= combatCost,
       persistentInjuries: Math.max(0,Number(c.persistentInjuries)||0),
@@ -299,6 +314,11 @@ export const cultivationActions = {
   ...rankBenefitActions,
   ...bodyPathActions,
   ...soulPathActions,
+  cultivationTogglePointsLock: async function() {
+    const {canTogglePointsLock, pointsLocked} = cultivationPointAccess(this);
+    if (!canTogglePointsLock) return;
+    await this.actor.setFlag("Immortals-system", "cultivationPointsLocked", !pointsLocked);
+  },
   cultivationAdvanceCombat: function(){return advance(this,"combat");},
   cultivationRecordEncounter: function(){return recordFoundation(this);},
   cultivationRecordReclusion: function(){return recordFoundation(this,true);},
@@ -343,9 +363,35 @@ export function bindCultivationSheet(sheet) {
     });
   }
   show(sheet._cultSubtab??"cultivo");
-  for(const b of tab.querySelectorAll(".cult-subtab-btn")){if(b.dataset.bound)continue;b.dataset.bound="1";b.addEventListener("click",()=>show(b.dataset.subtab));}
+  for (const button of tab.querySelectorAll(".cult-subtab-btn")) {
+    if (button.dataset.bound) continue;
+    button.dataset.bound = "1";
+    button.addEventListener("click", () => {
+      if (button.dataset.subtab === sheet._cultSubtab) return;
+      show(button.dataset.subtab);
+      tab.scrollTop = 0;
+    });
+  }
   const pointInput=tab.querySelector("[data-cult-points]");
-  if(pointInput&&!pointInput.dataset.bound){pointInput.dataset.bound="1";pointInput.disabled=!sheet.isEditable||!sheet.actor.isOwner||!game.user?.isGM;pointInput.addEventListener("change",event=>{event.stopPropagation();if(sheet.isEditable&&sheet.actor.isOwner&&game.user?.isGM)return sheet.actor.update({"system.cultivation.points":Math.max(0,Math.floor(Number(pointInput.value)||0))});});}
+  if (pointInput) pointInput.disabled = !cultivationPointAccess(sheet).canEditPoints;
+  if (pointInput && !pointInput.dataset.bound) {
+    pointInput.dataset.bound = "1";
+    pointInput.addEventListener("change", async event => {
+      event.stopPropagation();
+      const raw = pointInput.value.trim();
+      const value = Number(raw);
+      const current = cultivationPoints(sheet.actor);
+      if (!cultivationPointAccess(sheet).canEditPoints || !raw || !Number.isSafeInteger(value) || value < 0 || value === current) {
+        pointInput.value = String(current);
+        return;
+      }
+      try {
+        await sheet.actor.update({"system.cultivation.points": value});
+      } finally {
+        pointInput.value = String(cultivationPoints(sheet.actor));
+      }
+    });
+  }
   const fields={"manual-rarity":"manualRarity","manual-class":"manualClass","manual-essence":"manualEssencePerDay","manual-mantra":"mantraText"};
   for(const [attr,key] of Object.entries(fields))for(const el of tab.querySelectorAll("[data-"+attr+"]")){
     if(el.dataset.bound)continue;el.dataset.bound="1";const mantraIndex=divineManualState(sheet.actor).activeMantraSlot;el.addEventListener("change",async()=>{if(!sheet.isEditable||!sheet.actor.isOwner||sheet.actor.limited)return;

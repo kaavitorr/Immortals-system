@@ -12,13 +12,13 @@
     },
     "quantity": 1,
     "description": {
-      "value": "<p><strong>Nível do produto:</strong> 1. <strong>Qualidade:</strong> Inferior.</p><h3>PÍLULA DA CONDENSAÇÃO ELEMENTAL DE X (ELEMENTO ESPECÍFICO)</h3>\n<table><tbody><tr><td>Multiplicador de Toxina: x 1</td><td>Nível: 1 a 10</td><td>Classe de Dificuldade: 16</td></tr></tbody></table>\n<p>Uma pílula capaz de ajudar você a entender um conceito elemental com mais facilidade. A cada uma dessas que você consumir, você reduz a CD do seu treinamento elemental para o próximo nível em -1.</p>\n<p>Elas só têm efeitos no mesmo nível que seu conceito elemental se encontra. Por exemplo: Se você for conceito do fogo de nível 4, então você precisa consumir pílulas de nível 4 para diminuir a CD do nível 5.</p>\n<table><tbody><tr><td>Custo de criação</td><td>Soma dos ingredientes desta receita.</td></tr><tr><td>Valor de Venda</td><td>200% do valor de criação / cada</td></tr><tr><td>Quantidade</td><td>A cada refinamento, você consegue gerar uma pílula, não importa a qualidade.</td></tr></tbody></table><p><strong>Resolução:</strong> Aplicar o efeito descrito no uso da pílula e conferir Rank, duração e restrições com o mestre. A posse da pílula não ativa seus efeitos. A qualidade da pílula é determinada somente pela margem do teste de Criação; os testes exigidos ainda precisam passar. O consumo usa uma unidade da pilha e registra as toxinas. Resolva o efeito descrito com o narrador, incluindo requisitos, duração e eventuais benefícios ou consequências permanentes. Possuir a pílula não concede seus efeitos.</p><p data-iw-recipe-pricing=\"2\">Escolha o elemento para consultar o custo de criação e a venda.</p><section data-iw-recipe=\"1\" class=\"iw-material-recipe\"><header><strong>Receita de preparo</strong><span>Nível 1</span></header><p>Escolha o elemento para ver os ingredientes desta receita.</p></section>"
+      "value": "<p><strong>Nível do produto:</strong> 1. <strong>Qualidade:</strong> Inferior.</p><h3>PÍLULA DA CONDENSAÇÃO ELEMENTAL DE X (ELEMENTO ESPECÍFICO)</h3>\n<table><tbody><tr><td>Multiplicador de Toxina: x 1</td><td>Nível: 1 a 10</td><td>Classe de Dificuldade: 16</td></tr></tbody></table>\n<p>Uma pílula capaz de ajudar você a entender um conceito elemental com mais facilidade. A cada uma dessas que você consumir, você reduz a CD do seu treinamento elemental para o próximo nível em -1.</p>\n<p>Elas só têm efeitos no mesmo nível que seu conceito elemental se encontra. Por exemplo: Se você for conceito do fogo de nível 4, então você precisa consumir pílulas de nível 4 para diminuir a CD do nível 5.</p>\n<table><tbody><tr><td>Custo de criação</td><td>Soma dos ingredientes desta receita.</td></tr><tr><td>Valor de Venda</td><td>200% do valor de criação / cada</td></tr><tr><td>Quantidade</td><td>A cada refinamento, você consegue gerar uma pílula, não importa a qualidade.</td></tr></tbody></table><section data-iw-recipe=\"1\" class=\"iw-material-recipe\"><header><strong>Receita de preparo</strong><span>Nível 1</span></header><p>Os ingredientes e o custo variam conforme o elemento.</p></section>"
     },
     "activities": {
       "387908e09f7aa07e": {
         "_id": "387908e09f7aa07e",
         "type": "utility",
-        "name": "Consumir pílula (resolver efeito)",
+        "name": "Consumir pílula",
         "activation": {
           "type": "",
           "value": 0,
@@ -44,8 +44,8 @@
           ]
         },
         "description": {
-          "value": "<p><strong>Nível do produto:</strong> 1. <strong>Qualidade:</strong> Inferior.</p><h3>PÍLULA DA CONDENSAÇÃO ELEMENTAL DE X (ELEMENTO ESPECÍFICO)</h3>\n<table><tbody><tr><td>Multiplicador de Toxina: x 1</td><td>Nível: 1 a 10</td><td>Classe de Dificuldade: 16</td></tr></tbody></table>\n<p>Uma pílula capaz de ajudar você a entender um conceito elemental com mais facilidade. A cada uma dessas que você consumir, você reduz a CD do seu treinamento elemental para o próximo nível em -1.</p>\n<p>Elas só têm efeitos no mesmo nível que seu conceito elemental se encontra. Por exemplo: Se você for conceito do fogo de nível 4, então você precisa consumir pílulas de nível 4 para diminuir a CD do nível 5.</p>\n<table><tbody><tr><td>Custo de criação</td><td>Soma dos ingredientes desta receita.</td></tr><tr><td>Valor de Venda</td><td>200% do valor de criação / cada</td></tr><tr><td>Quantidade</td><td>A cada refinamento, você consegue gerar uma pílula, não importa a qualidade.</td></tr></tbody></table><p><strong>Resolução:</strong> Aplicar o efeito descrito no uso da pílula e conferir Rank, duração e restrições com o mestre. A posse da pílula não ativa seus efeitos. A qualidade da pílula é determinada somente pela margem do teste de Criação; os testes exigidos ainda precisam passar. O consumo usa uma unidade da pilha e registra as toxinas. Resolva o efeito descrito com o narrador, incluindo requisitos, duração e eventuais benefícios ou consequências permanentes. Possuir a pílula não concede seus efeitos.</p><p data-iw-recipe-pricing=\"2\">Escolha o elemento para consultar o custo de criação e a venda.</p><section data-iw-recipe=\"1\" class=\"iw-material-recipe\"><header><strong>Receita de preparo</strong><span>Nível 1</span></header><p>Escolha o elemento para ver os ingredientes desta receita.</p></section>",
-          "chatFlavor": "Pílula da Condensação Elemental de X — Consumir pílula (resolver efeito)"
+          "value": "<p><strong>Nível do produto:</strong> 1. <strong>Qualidade:</strong> Inferior.</p><h3>PÍLULA DA CONDENSAÇÃO ELEMENTAL DE X (ELEMENTO ESPECÍFICO)</h3>\n<table><tbody><tr><td>Multiplicador de Toxina: x 1</td><td>Nível: 1 a 10</td><td>Classe de Dificuldade: 16</td></tr></tbody></table>\n<p>Uma pílula capaz de ajudar você a entender um conceito elemental com mais facilidade. A cada uma dessas que você consumir, você reduz a CD do seu treinamento elemental para o próximo nível em -1.</p>\n<p>Elas só têm efeitos no mesmo nível que seu conceito elemental se encontra. Por exemplo: Se você for conceito do fogo de nível 4, então você precisa consumir pílulas de nível 4 para diminuir a CD do nível 5.</p>\n<table><tbody><tr><td>Custo de criação</td><td>Soma dos ingredientes desta receita.</td></tr><tr><td>Valor de Venda</td><td>200% do valor de criação / cada</td></tr><tr><td>Quantidade</td><td>A cada refinamento, você consegue gerar uma pílula, não importa a qualidade.</td></tr></tbody></table><section data-iw-recipe=\"1\" class=\"iw-material-recipe\"><header><strong>Receita de preparo</strong><span>Nível 1</span></header><p>Os ingredientes e o custo variam conforme o elemento.</p></section>",
+          "chatFlavor": "Pílula da Condensação Elemental de X — Consumir pílula"
         },
         "duration": {
           "value": "",
@@ -102,7 +102,7 @@
         },
         "roll": {
           "formula": "",
-          "name": "Consumir pílula (resolver efeito)",
+          "name": "Consumir pílula",
           "visible": false,
           "prompt": false
         },

@@ -1,5 +1,5 @@
 import {requestBeastEssenceSelections} from "../../shared/beast-essence-selection-editor.mjs";
-import {beastEssenceArchetypeFeatures,beastEssenceSelectionPending} from "../../../systems/beast-essence-selections.mjs";
+import {beastEssenceArchetypeFeatures, beastEssenceSelectionPending, ESSENCE_SELECTION_FIELDS} from "../../../systems/beast-essence-selections.mjs";
 import {requestBeastEssenceGrowth} from "../../shared/beast-essence-growth-editor.mjs";
 import {essenceState, ESSENCE_GROWTH} from "../../../systems/beast-essence-rules.mjs";
 import {queueBeastEssenceIntegration, activateBeastEssence, deactivateBeastEssence, setBeastEssenceToken, removeBeastEssence, setBeastEssenceGrowth, setBeastEssenceSelections} from "../../../systems/beast-essence-runtime.mjs";
@@ -12,6 +12,10 @@ const GROWTH_LABELS = Object.fromEntries(Object.entries(ESSENCE_GROWTH).map(([id
 const growthReceiptLabel = definition => definition?.growthOverride ? "Alterado pelo Narrador" : definition?.growthOrigin==="divine" ? "Besta Divina"
   : Number.isInteger(definition?.growthRoll) ? `1d100 · ${definition.growthRoll}` : "Definido pelo Narrador";
 const ABILITY_LABELS = {str: "Força", dex: "Agilidade", con: "Constituição", int: "Intelecto", wis: "Sabedoria", cha: "Presença"};
+const GRANT_LABELS = {
+  naturalWeapon: "Arma natural", taxonomy: "Taxonomia", archetype: "Arquétipo",
+  feature: "Habilidade adicional", attack: "Ataque especial"
+};
 const busy = new Set();
 const editable = sheet => !!sheet.isEditable && !!sheet.actor?.isOwner && !sheet.actor.limited;
 const visible = actor => !!actor?.isOwner && !actor.limited;
@@ -54,22 +58,37 @@ function nativeSummary(definition) {
   return parts.join(" · ");
 }
 
-function formView(essence, mode, currentMode, effectiveLevel, costsPending) {
+function lineageView(lineage, features, effectiveLevel, showSummary) {
+  return {
+    name: lineage?.name,
+    summary: showSummary ? nativeSummary(lineage) : "",
+    traits: features.map(record => ({...recordView(record), level: record.level, locked: Number(record.level) > effectiveLevel}))
+  };
+}
+
+function formView(state, mode, taxonomy) {
+  const {essence, effectiveLevel, attackCostsPending} = state;
   const normal = mode === "normal";
   const featureKeys = new Set(list(normal ? essence.normalFeatures : essence.weakenedFeatures));
   const attackKeys = new Set(list(normal ? essence.normalAttacks : essence.weakenedAttacks));
-  const taxonomies = [essence.taxonomy, essence.archetype].filter(Boolean);
-  const archetypeFeatures=beastEssenceArchetypeFeatures(essence,mode);
-  const traits = [...list(essence.taxonomy?.features),...archetypeFeatures].map(record => ({...recordView(record), level:record.level, locked:Number(record.level)>effectiveLevel}));
-  traits.push(...list(essence.features).filter(record => featureKeys.has(record.key)).map(recordView));
+  const archetype = lineageView(essence.archetype, beastEssenceArchetypeFeatures(essence, mode), effectiveLevel, normal);
+  const extras = list(essence.features).filter(record => featureKeys.has(record.key)).map(recordView);
+  const archetypeLimit = ESSENCE_SELECTION_FIELDS[mode + "ArchetypeFeatures"].maximum;
   return {
-    mode, label: normal ? "Forma normal" : "Forma enfraquecida", current: currentMode === mode,
-    archetypeCount:archetypeFeatures.length,archetypeLimit:normal?5:1,
-    lineages: taxonomies.map(taxonomy => ({name: taxonomy.name, summary:!normal&&taxonomy===essence.archetype?"":nativeSummary(taxonomy)})),
-    traits,
+    mode, label: normal ? "Forma normal" : "Forma enfraquecida", current: state.mode === mode,
+    archetypeCount: archetype.traits.length, archetypeLimit,
+    traits: [...(taxonomy?.traits ?? []), ...archetype.traits, ...extras],
+    groups: [
+      ...(essence.archetype ? [{...archetype, label: "Arquétipo", limit: archetypeLimit}] : []),
+      {label: "Habilidades adicionais", traits: extras, limit: ESSENCE_SELECTION_FIELDS[mode + "Features"].maximum}
+    ],
+    attackLimit: ESSENCE_SELECTION_FIELDS[mode + "Attacks"].maximum,
     attacks: list(essence.attacks).filter(record => attackKeys.has(record.key)).map(record => ({
-      ...recordView(record), costPending:costsPending || record.effectQi==null, actionsLabel: numberLabel(record.actions), actionsNoun: Number(record.actions) === 1 ? "ação" : "ações", areaLabel: record.area ? "Área" : "Alvo único",
-      damageLabel: numberLabel(record.damageInstances), damageNoun: Number(record.damageInstances) === 1 ? "instância" : "instâncias", effectQiLabel: numberLabel(record.effectQi)
+      ...recordView(record),
+      actionsLabel: numberLabel(record.actions), actionsNoun: Number(record.actions) === 1 ? "ação" : "ações",
+      areaLabel: record.area ? "Área" : "Alvo único",
+      damageLabel: numberLabel(record.damageInstances), damageNoun: Number(record.damageInstances) === 1 ? "instância" : "instâncias",
+      effectQiLabel: record.effectQi == null ? null : numberLabel(record.effectQi), costPending: attackCostsPending || record.effectQi == null
     }))
   };
 }
@@ -84,6 +103,8 @@ export function prepareBeastEssenceContext(context, _options) {
   const state = essenceState(actor);
   const stored = flags(actor);
   const essence = state.essence;
+  const taxonomy = essence?.taxonomy
+    ? lineageView(essence.taxonomy, list(essence.taxonomy.features), state.effectiveLevel, true) : null;
   const owned = items(actor);
   const grantedIds = new Set(list(stored.transformation?.grantedItemIds));
   const ownedEssences = owned.flatMap(item => {
@@ -95,17 +116,21 @@ export function prepareBeastEssenceContext(context, _options) {
       pending: itemId(item) === stored.pendingItemId}];
   });
   const grantedItems = owned.filter(item => grantedIds.has(itemId(item))).map(item => ({
-    id: itemId(item), name: item.name, img: item.img, type: item.type === "weapon" ? "Arma natural" : "Característica / habilidade"
+    id: itemId(item), name: item.name, img: item.img,
+    type: GRANT_LABELS[item.flags?.[SCOPE]?.beastEssenceGrant?.kind] ?? (item.type === "weapon" ? "Arma natural" : "Habilidade")
   }));
   const pendingEssence = ownedEssences.find(item => item.pending);
+  const pastGrowthLimit = state.rank >= state.limitRank + 2;
   const modeLabel = {normal: "Forma normal", weakened: "Forma enfraquecida", dormant: "Essência inativa", none: "Sem essência"}[state.mode] ?? "Sem essência";
   const abilityLabel = globalThis.CONFIG?.JUJUTSU?.abilities?.[state.ability]
     ? nativeLabel(globalThis.CONFIG.JUJUTSU.abilities, state.ability)
     : ABILITY_LABELS[state.ability] ?? "Atributo não informado";
   context.beastEssence = {
     ...state, hidden: false, editable: editable(this), canEditGrowth: editable(this) && globalThis.game?.user?.isGM===true, canEditSelections:editable(this)&&globalThis.game?.user?.isGM===true, archetypeSelectionPending:beastEssenceSelectionPending(essence), hasEssence: !!essence, modeLabel,
-    dormantDescription: state.rank<1 ? "Alcance Condensação de Qi para despertar os benefícios desta essência." : "Seu cultivo está dois reinos acima do limite desta essência. A transformação e todos os benefícios estão suspensos.",
-    activeLabel: state.mode==="dormant" ? "Essência inativa" : state.active ? "Transformação ativa" : "Transformação encerrada", dormant: state.mode === "dormant",
+    dormantDescription: state.rank < 1 ? "Alcance Condensação de Qi para despertar os benefícios desta essência."
+      : pastGrowthLimit ? "Seu cultivo supera o limite da essência em dois reinos ou mais. A transformação e os benefícios estão suspensos."
+      : "Seu destino atual impede o uso desta essência. Confira os requisitos de Linhagem Divina na aba Cultivo.",
+    activeLabel: state.mode === "dormant" ? "Essência inativa" : state.active ? "Transformação ativa" : "Integrada", dormant: state.mode === "dormant",
     canActivate: editable(this) && !!essence && !state.active && ["normal", "weakened"].includes(state.mode),
     canDeactivate: editable(this) && !!state.active,
     name: essence?.name ?? "Nenhuma essência integrada", img: essence?.img || FALLBACK_ART,
@@ -118,7 +143,7 @@ export function prepareBeastEssenceContext(context, _options) {
       {mode:"normal",label:"Forma normal",realm:`Até ${rankLabel(state.limitRank)}`},
       ...(state.limitRank<10?[{mode:"weakened",label:"Enfraquecida",realm:rankLabel(state.limitRank+1)}]:[]),
       ...(state.limitRank+2<=10?[{mode:"dormant",label:"Inativa",realm:`A partir de ${rankLabel(state.limitRank+2)}`}]:[])
-    ].map(step=>({...step,current:state.rank>=1 && step.mode===state.mode})) : [],
+    ].map(step => ({...step, current: state.rank >= 1 && step.mode === state.mode && (step.mode !== "dormant" || pastGrowthLimit)})) : [],
     growthTable: Object.entries(ESSENCE_GROWTH).map(([id,value])=>({id,label:value.label,
       range:value.rollMin===value.rollMax?String(value.rollMin):`${value.rollMin}–${value.rollMax}`,limit:rankLabel(value.limitRank),selected:essence?.growth===id})),
     qiBonusPending: !!essence && (state.qiBonus === null || state.qiBonus === undefined),
@@ -128,7 +153,8 @@ export function prepareBeastEssenceContext(context, _options) {
     elements: list(state.mode==="dormant" ? essence?.elements : state.elements).map(element => ({id: typeof element === "string" ? element : element.id,
       label: typeof element === "string" ? CONCEITO_POR_ID[element]?.label ?? element : element.label ?? CONCEITO_POR_ID[element.id]?.label ?? element.id})),
     naturalWeapons: list(essence?.naturalWeapons).map(recordView),
-    forms: essence ? [formView(essence, "normal", state.mode, state.effectiveLevel, state.attackCostsPending), formView(essence, "weakened", state.mode, state.effectiveLevel)] : [],
+    taxonomy,
+    forms: essence ? ["normal", "weakened"].map(mode => formView(state, mode, taxonomy)) : [],
     tokenTexture: tokenTextureValue(stored, essence, state.active),
     tokenPreview: tokenTextureValue(stored, essence, state.active) || essence?.tokenTexture || essence?.img || FALLBACK_ART,
     ownedEssences, pendingEssence, pendingMissing: !!stored.pendingItemId && !pendingEssence,

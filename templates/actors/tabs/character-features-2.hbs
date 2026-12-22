@@ -11,6 +11,10 @@
     {{> "systems/Immortals-system/templates/actors/parts/practice-evolution.hbs" }}
   {{/if}}
   {{> "systems/Immortals-system/templates/inventory/inventory.hbs" iwFeatures=true }}
+  <p class="iw-list-status iw-features-status" role="status">
+    <span class="iw-no-entries">Nenhuma característica adicionada.</span>
+    <span class="iw-no-results">Nenhuma característica encontrada. Limpe a busca e os filtros para ver todas.</span>
+  </p>
   {{#unless practiceEvolution.pendingCount}}
     {{> "systems/Immortals-system/templates/actors/parts/practice-evolution.hbs" }}
   {{/unless}}

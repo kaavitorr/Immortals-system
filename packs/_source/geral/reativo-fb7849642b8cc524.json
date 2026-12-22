@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Combate Veloz.</p><h2>Reativo</h2><p><strong>Requisito:</strong> Aceleração Súbita</p><p>Uma vez por rodada, você pode ativar uma habilidade, característica ou técnica com palavra-chave de “Reação” consumindo 1 Ponto de Ação [1 ação] a menos, mas apenas em reações contra ataques, condições e efeitos direcionados a você.</p>"
+      "value": "<h2>Reativo</h2><p><strong>Requisito:</strong> Aceleração Súbita</p><p>Uma vez por rodada, você pode ativar uma habilidade, característica ou técnica com palavra-chave de “Reação” consumindo 1 Ponto de Ação [1 ação] a menos, mas apenas em reações contra ataques, condições e efeitos direcionados a você.</p>"
     },
     "activities": {}
   },

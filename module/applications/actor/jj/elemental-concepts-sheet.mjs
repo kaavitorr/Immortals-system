@@ -26,6 +26,7 @@ import {startGeneralTrainingUpdate,cultivationTalentExchange} from '../../../sys
 import {syncElementalFeatures} from '../../../systems/elemental-feature-sync.mjs';
 import {NUMERIC_DAMAGE_TYPES} from '../../../systems/legacy2-resistances.mjs';
 const scope='Immortals-system',labels={basico:'Básicos',intermediario:'Intermediários',avancado:'Avançados'};
+const conceptCategories={basico:'Básico',intermediario:'Intermediário',avancado:'Avançado'};
 const tiers=['Não aprendida','Inicial','Dominada','Perfeição'];
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inlineAction='<svg class="iw-inline-action" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M7 3h10l5 9-5 9H7l-5-9Z"/></svg>';
@@ -37,12 +38,14 @@ const ownedAbility=(actor,element,ability)=>Array.from(actor.items??[]).find(ite
 export function prepareElementalConceptsContext(context){
  const actor=this.actor,pt=cultivationPoints(actor),editable=!!this.isEditable&&!!actor.isOwner,flags=saved(actor);
  const groups=Object.entries(labels).map(([id,label])=>({id,label,elements:[]}));
+ const focus=elementalSpecialization(actor);
  const selected=CONCEITO_POR_ID[this._elementSelected]?this._elementSelected:CONCEITOS_ELEMENTOS.find(e=>actor.system.conceitos?.[e.id]?.level>0)?.id??'madeira';
  this._elementSelected=selected;
  const elements=[];let count=0,unique=0;
  for(const definition of CONCEITOS_ELEMENTOS){
-  const state=conceptTrainingState(actor,definition.id,{points:pt}),illuminated=conceptTrainingState(actor,definition.id,{points:pt,piSpent:Math.max(0,Number(actor.system.cultivation?.illumination)||0)});
-  const resistance=Object.entries(definition.resistencia).map(([key,value])=>(NUMERIC_DAMAGE_TYPES.find(t=>t.key===key)?.label??key)+' +'+value+' por nível').join('; ');
+  const state=conceptTrainingState(actor,definition.id,{points:pt});
+  const gains=Object.entries(definition.resistencia).map(([key,value])=>(NUMERIC_DAMAGE_TYPES.find(t=>t.key===key)?.label??key)+' +'+value);
+  const resistance=actor.type==='npc' ? gains.map(gain=>gain+' por nível').join('; ') : gains.join(' · ');
   const abilities=ELEMENT_ABILITIES[definition.id].map(ability=>{
    const learned=elementalAbilityState(actor,definition.id,ability.id);if(learned.tier>0){count++;if(ability.level10)unique++;}
    const owned=ownedAbility(actor,definition.id,ability.id),automation=owned?.flags?.[scope]?.elementalAutomation;
@@ -59,12 +62,20 @@ export function prepareElementalConceptsContext(context){
     tierLabel:ability.level10&&learned.tier?'Única':tiers[learned.tier],actionLabel:learned.tier===0?'Aprender':learned.tier===1?'Dominar':'Atingir perfeição',
     descriptions:[{label:ability.level10?'Habilidade única':'Inicial',html:abilityHtml(ability.desc),active:learned.tier>=1},...(ability.dominado?[{label:'Dominada',html:abilityHtml(ability.dominado),active:learned.tier>=2}]:[]),...(ability.perfeicao?[{label:'Perfeição',html:abilityHtml(ability.perfeicao),active:learned.tier>=3}]:[])]};
   });
-  const element={...state,id:definition.id,label:definition.label,category:labels[definition.raridade],selected:selected===definition.id,resistance,abilities,
-   canTrain:editable&&(state.canPrepare||illuminated.canPrepare),segments:Array.from({length:10},(_,i)=>i<state.level),spent:abilities[0].spent,available:abilities[0].available,
-   hint:state.atMax?'Conceito completo.':state.reason||'Treinar para o nível '+state.nextLevel};
+  // Read the PC balance before "available" becomes the concept's unspent ability points.
+  const missingPC=state.ptCost-state.available;
+  const minimumPI=missingPC>0 ? Math.ceil(missingPC/3) : 0;
+  const canUsePI=editable&&minimumPI>0&&minimumPI<=state.illumination
+    &&conceptTrainingState(actor,definition.id,{points:pt,piSpent:minimumPI}).canPrepare;
+  const element={...state,id:definition.id,label:definition.label,category:(actor.type==='npc'?labels:conceptCategories)[definition.raridade],selected:selected===definition.id,resistance,abilities,
+   specialized:focus===definition.id, minimumPI:canUsePI?minimumPI:0,
+   trainingDays:!state.job?'':state.job.remainingDays===1?'1 dia restante':state.job.remainingDays+' dias restantes',
+   failuresLabel:state.failCount===1?'1 falha':state.failCount+' falhas',
+   canTrain:editable&&(state.canPrepare||canUsePI),segments:Array.from({length:10},(_,i)=>i<state.level),spent:abilities[0].spent,available:abilities[0].available,
+   hint:state.atMax?'Conceito completo.':!editable?'Ficha em modo de leitura.':state.reason||'Treinar para o nível '+state.nextLevel};
   elements.push(element);groups.find(g=>g.id===definition.raridade).elements.push(element);
  }
- const entries=Object.values(actor.system.conceitos??{}),focus=elementalSpecialization(actor),mode=flags.elementalState?.damageMode??'';
+ const entries=Object.values(actor.system.conceitos??{}),mode=flags.elementalState?.damageMode??'';
  const modeElements=[['fogo','qiFlamejante'],['relampago','qiEletrico'],['gelo','frioCongelante']].filter(([id,ability])=>(actor.system.elementAbilities?.[id]?.[ability]??0)>0);
  const prisonUpkeep=Object.values(flags.elementalPrisonUpkeep??{}).filter(entry=>entry.active&&!entry.pending).map(entry=>({...entry,label:entry.eternal?'Prisão eterna':'Prisão de gelo',permanent:entry.eternal||entry.investedQi>=500}));
  const timeZones=Object.values(flags.elementalCalendarEffects??{}).filter(r=>r.kind==='timeDilation'&&r.status!=='ended'&&r.expiresAt>(game.time?.worldTime??0)).map(r=>({...r,flowLabel:r.direction==='quick'?'Aceleração':'Desaceleração',occupantCount:r.memberActorUuids?.length??0,canManage:!!game.user?.isGM}));

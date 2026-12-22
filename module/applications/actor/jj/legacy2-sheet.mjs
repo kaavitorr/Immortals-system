@@ -179,8 +179,12 @@ export function buildLegacy2Context(actor, config, ruleset) {
       const ability = key === "inv" && ["wis", "int"].includes(system.skills?.[key]?.ability)
         ? system.skills[key].ability : defaultAbility;
       const rank = rankOf(ruleset.skillRank?.(actor, key) ?? l2.skills?.[key]);
-      return { key, label, ability, icon: WUXIA_SKILL_ICONS[key], description: WUXIA_SKILLS[key]?.description, tooltip: wuxiaSkillTooltip(key), abilityAbbr: abilityConfig[ability]?.abbreviation ?? ability,
-        grantedRank: npcProficiencyBonus(actor, "skills", key)+(key==="ath"?ruleset.bodyBenefits?.(actor)?.athletics??0:0),
+      const bodyGrant = key === "ath" ? ruleset.bodyBenefits?.(actor)?.athletics ?? 0 : 0;
+      return { key, label, ability, icon: WUXIA_SKILL_ICONS[key], description: WUXIA_SKILLS[key]?.description, tooltip: wuxiaSkillTooltip(key),
+        abilityAbbr: abilityConfig[ability]?.abbreviation ?? ability,
+        abilityLabel: abilityConfig[ability]?.label ?? abilityConfig[ability]?.abbreviation ?? ability,
+        grantedByBody: bodyGrant > 0,
+        grantedRank: npcProficiencyBonus(actor, "skills", key) + bodyGrant,
         rank, rankLabel: ruleset.rankLabel(rank),
         total: Number(system.abilities[ability]?.value ?? 1) + ruleset.rankBonus(rank) + (ruleset.elementalSkillBonus?.(actor,key) ?? 0) };
     })

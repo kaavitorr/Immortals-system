@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Corpo de Guerreiro.</p><h2>Entrada Impactante</h2><p><strong>Requisito:</strong> Punho Devastador</p><p>No início de cada encontro, ao chegar ao seu turno, você pode escolher uma criatura posicionada abaixo de você na ordem de Iniciativa e se mover em sua direção, desferindo um golpe devastador que aplica automaticamente a condição Atordoado ao alvo.</p><p>Além disso, você sempre possui 1 Vantagem contra criaturas posicionadas abaixo de você na Iniciativa Dinâmica.</p><p><strong>Resolução:</strong> Resolva o deslocamento e o golpe com o narrador; a condição Atordoado pertence ao golpe inicial, sem dano ou alcance inventados.</p>"
+      "value": "<h2>Entrada Impactante</h2><p><strong>Requisito:</strong> Punho Devastador</p><p>No início de cada encontro, ao chegar ao seu turno, você pode escolher uma criatura posicionada abaixo de você na ordem de Iniciativa e se mover em sua direção, desferindo um golpe devastador que aplica automaticamente a condição Atordoado ao alvo.</p><p>Além disso, você sempre possui 1 Vantagem contra criaturas posicionadas abaixo de você na Iniciativa Dinâmica.</p>"
     },
     "activities": {
       "f67751c781e4fa83": {
@@ -43,7 +43,7 @@
           ]
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Corpo de Guerreiro.</p><h2>Entrada Impactante</h2><p><strong>Requisito:</strong> Punho Devastador</p><p>No início de cada encontro, ao chegar ao seu turno, você pode escolher uma criatura posicionada abaixo de você na ordem de Iniciativa e se mover em sua direção, desferindo um golpe devastador que aplica automaticamente a condição Atordoado ao alvo.</p><p>Além disso, você sempre possui 1 Vantagem contra criaturas posicionadas abaixo de você na Iniciativa Dinâmica.</p><p><strong>Resolução:</strong> Resolva o deslocamento e o golpe com o narrador; a condição Atordoado pertence ao golpe inicial, sem dano ou alcance inventados.</p>",
+          "value": "<h2>Entrada Impactante</h2><p><strong>Requisito:</strong> Punho Devastador</p><p>No início de cada encontro, ao chegar ao seu turno, você pode escolher uma criatura posicionada abaixo de você na ordem de Iniciativa e se mover em sua direção, desferindo um golpe devastador que aplica automaticamente a condição Atordoado ao alvo.</p><p>Além disso, você sempre possui 1 Vantagem contra criaturas posicionadas abaixo de você na Iniciativa Dinâmica.</p>",
           "chatFlavor": "Entrada Impactante — Entrada Impactante"
         },
         "duration": {

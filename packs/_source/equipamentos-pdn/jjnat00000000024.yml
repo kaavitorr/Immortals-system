@@ -13,7 +13,7 @@ system:
       usado no ataque.</p><p>Adiciona 1 dado do mesmo tipo da escala a cada 4 NDs completos.</p><p><strong>Ao
       atingir:</strong> aplica Envenenado, com a duração indicada no efeito.</p><p>Este ataque custa 1 Ponto de Ação
       adicional em relação ao ataque natural comum.</p><p><strong>Custo:</strong> 3 Pontos de Ação. Não consome Energia
-      Gerada; gastos opcionais de energia são configurados no uso.</p>
+      Gerada.</p>
     chat: ''
   quantity: 1
   weight:

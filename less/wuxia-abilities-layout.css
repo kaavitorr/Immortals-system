@@ -9,9 +9,7 @@
     border: 0;
 
     .jj2-skills-heading { flex: none; flex-wrap: wrap; }
-    .jj2-skills-points-count > span, .jj2-skills-points-caption > span,
-    .iw-skill-columns > span { color: var(--iw-color-accent-bright); font-size: var(--iw-list-note); }
-    .jj2-skills-points-caption strong { font-size: var(--iw-list-copy); }
+    .jj2-skills-points-count > span, .iw-skill-columns > span { color: var(--iw-color-accent-bright); font-size: var(--iw-list-note); }
     .jj2-skill-groups {
       flex: none;
       gap: 12px;
@@ -96,49 +94,6 @@
     .item-recovery .condensed, .iw-defects-count { font-size: var(--iw-list-note); }
     .item .name .title, .item-description > .wrapper { font-size: var(--iw-list-copy); overflow-wrap: anywhere; }
     .items-section > .items-header > h3 { white-space: normal; overflow-wrap: anywhere; font-size: var(--iw-list-name); }
-    /* The Defeitos drop target already includes its own, actionable empty state. */
-    [data-jj2-customization="jj-flaws"] > .item-list + .iw-feature-empty { display: none; }
-    .iw-practice {
-      flex: none;
-      margin-bottom: 0;
-      :is(.iw-practice-state, .iw-practice-heading p, .iw-practice-benefits small, .iw-practice-footer,
-          .iw-practice-rules, .iw-practice-rules p) { font-size: var(--iw-list-note); }
-      :is(.iw-practice-benefits strong, .iw-practice-state button) { font-size: var(--iw-list-copy); }
-      .iw-practice-benefits button { overflow-wrap: anywhere; }
-    }
-    .iw-character-profile {
-      flex: none;
-      min-width: 0;
-      border: 1px solid var(--iw-color-line);
-      background: var(--iw-color-panel);
-      h3 {
-        display: flex;
-        gap: 8px;
-        align-items: center;
-        margin: 0;
-        padding: 8px 12px;
-        border: 0;
-        border-bottom: 1px solid var(--iw-color-bronze-shadow);
-        color: var(--iw-color-text);
-        background: var(--iw-color-raised);
-        font: 600 var(--iw-list-name)/1.5 "Segoe UI", Arial, sans-serif;
-      }
-      h3 .jj2-icon { color: var(--iw-color-bronze-light); }
-    }
-    .iw-profile-fields {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      padding: 12px;
-      gap: 10px 14px;
-      @container iw-features (max-width: 450px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      label { display: grid; gap: 2px; overflow-wrap: anywhere; }
-      label > span:first-child { font-size: var(--iw-list-note); color: var(--iw-color-accent-bright); }
-      input, label > span:last-child { min-width: 0; width: 100%; font-size: var(--iw-list-copy); }
-    }
-    .iw-profile-story { padding: 12px; overflow-wrap: anywhere; font-size: var(--iw-list-copy); }
-    .iw-profile-story > p { margin: 0; color: var(--iw-color-accent-bright); }
-    .iw-profile-story .editor-content { line-height: 1.6; overflow-x: auto; }
-    .iw-profile-story prose-mirror { display: flex; flex-direction: column; height: 16em; }
   }
 
   .tab[data-tab="biography"]:not(.jj2-personalization) {
@@ -162,5 +117,275 @@
   --iw-list-name: 16px;
   .tab.jj2-skills[data-tab="skills"] .jj2-skill-groups {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, max(342px, 45%)), 1fr));
+  }
+}
+
+/* Perícias. Keep totals in the roll target and grades in a separate control. */
+.application.dnd5e2.sheet.actor.character.iw-wuxia.jj2-ruptura .window-content .tab-body > .tab.jj2-skills[data-tab="skills"] {
+  --tinta-edge-size: 20px;
+  padding: 0 0 12px;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+
+  .jj2-skills-heading {
+    padding: 0;
+    border: 0;
+    gap: 6px 12px;
+    h2 { flex: 0 1 auto; }
+    &::before {
+      display: block;
+      height: var(--tinta-divider-size, 1px);
+      background: var(--tinta-accent);
+      mask: var(--tinta-stroke, none) center / 100% 100% no-repeat;
+      opacity: .5;
+    }
+  }
+  .jj2-skills-points {
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    gap: 2px 9px;
+    margin-left: auto;
+    color: var(--tinta-text);
+    font-size: var(--iw-list-copy);
+    .jj2-skills-points-count > span { color: var(--tinta-muted); }
+    output {
+      min-width: 0;
+      height: auto;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+      background: none;
+      color: var(--tinta-accent);
+      font-size: calc(var(--iw-list-name) + 5px);
+    }
+  }
+  .jj2-skill-groups { gap: 10px; }
+  :is(.jj2-skill-group,.jj2-weapons-panel) {
+    background-image: none !important;
+    padding: 0 9px 3px;
+  }
+  :is(.jj2-skill-group-heading,.jj2-proficiency-row) {
+    grid-template-columns: 32px minmax(0, 1fr) 44px clamp(96px, 30%, 162px);
+    padding: 4px 1px;
+    gap: 6px;
+  }
+  .jj2-skill-group-heading {
+    min-height: 38px;
+    border-bottom-color: var(--tinta-line) !important;
+    background: none !important;
+    box-shadow: none;
+    h3 > .jj2-icon { color: var(--tinta-accent); }
+    .iw-skill-columns > span { display: block; color: var(--tinta-muted); }
+  }
+  .jj2-proficiency-row {
+    min-height: 47px;
+    background: transparent;
+    border-bottom-color: var(--tinta-line);
+    &:is(:hover, :focus-within) { background: var(--tinta-hover); }
+  }
+  .jj2-proficiency-icon {
+    padding: 0;
+    border-color: var(--tinta-line);
+    border-radius: 4px;
+    .iw-skill-art { filter: saturate(.68); }
+  }
+  .iw-rank-caption { color: var(--tinta-muted); }
+  .jj2-proficiency-bonus {
+    padding: 0;
+    font-size: calc(var(--iw-list-name) + 3px);
+    color: var(--iw-color-accent-bright);
+    &::before, &::after { content: none; }
+  }
+  .iw-skill-roll:is(:hover, :focus-visible) {
+    color: var(--tinta-accent);
+    background: none;
+    .iw-skill-art { filter: none; }
+    .jj2-proficiency-info > strong { color: var(--iw-color-accent-bright); }
+  }
+
+  /* The caption shares the four hit areas without intercepting clicks. */
+  .jj2-proficiency-progress {
+    display: grid;
+    grid-area: 1 / 4;
+    .jj2-dots, .iw-skill-rank { grid-area: 1 / 1; }
+    .jj2-dots::before, .jj2-dots::after { content: none; }
+    .iw-skill-rank {
+      align-self: end;
+      padding-bottom: 2px;
+      color: var(--tinta-muted);
+      font-size: var(--iw-list-note);
+      line-height: 1.25;
+      text-align: center;
+      pointer-events: none;
+    }
+    .jj2-dot {
+      height: 38px;
+      padding-bottom: 16px;
+      > span {
+        flex: 0 0 calc(100% - 3px);
+        height: 6px;
+        border: 0;
+        border-radius: 1px;
+        box-shadow: none;
+        background: var(--iw-color-line-strong);
+        transform: skewX(-15deg);
+      }
+      &.filled > span { background: var(--tinta-accent); }
+      &.selected > span { background: var(--iw-color-accent-bright); }
+      &:enabled:is(:hover, :focus-visible) > span { background: var(--tinta-text); }
+    }
+  }
+  :is(.iw-skill-roll, .jj2-dot, summary, input):focus-visible {
+    outline: 1px solid var(--tinta-accent);
+    outline-offset: -1px;
+  }
+  .jj2-training-config {
+    padding: 0 12px;
+    summary {
+      padding: 10px 0;
+      &::marker { color: var(--tinta-accent); }
+      &:hover { color: var(--iw-color-accent-bright); }
+    }
+    .iw-training-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 8px 24px;
+      padding: 10px 0;
+      border-top: 1px solid var(--tinta-line);
+    }
+    label { margin: 0; grid-template-columns: minmax(0, 1fr) 64px; }
+    input { text-align: center; font-size: var(--iw-list-copy); border-radius: 3px; }
+  }
+  @container iw-skills (max-width: 313px) {
+    :is(.jj2-skill-group-heading,.jj2-proficiency-row) { grid-template-columns: 32px minmax(0, 1fr) 44px; row-gap: 0; }
+    .jj2-skill-group-heading .iw-skill-columns > span:last-child { display: none; }
+    .jj2-proficiency-progress { grid-area: 2 / 2 / auto / -1; }
+  }
+}
+
+/* Character features use the same search and item rows as the inventory. */
+.application.dnd5e2.sheet.actor.character.iw-wuxia.jj2-ruptura .window-content .tab-body > .tab.jj2-features[data-tab="features"] {
+  --iw-row-body: var(--iw-list-copy);
+  --iw-row-note: var(--iw-list-note);
+  --iw-row-heading: var(--iw-list-name);
+
+  .jj2-features-heading {
+    &::before { display: block; }
+    h2 { flex: 0 1 auto; }
+    .iw-features-actions { display: flex; width: auto; margin-left: auto; }
+    .iw-features-actions button { font-size: var(--iw-list-copy); padding: 5px 10px; font-weight: 600; }
+    .iw-features-map {
+      border: 1px solid var(--iw-color-line-strong);
+      border-radius: 3px;
+      background: var(--tinta-head);
+      color: var(--tinta-text);
+      box-shadow: none;
+    }
+    @container iw-features (max-width: 463px) {
+      &:has(.iw-features-add) .iw-features-actions {
+        width: 100%;
+        button { flex: 1; }
+      }
+    }
+  }
+  .items-list { gap: 10px; }
+  .items-section.card {
+    &.jj-drag-over { outline: 1px solid var(--tinta-accent); outline-offset: -2px; }
+    .items-header {
+      background: none !important;
+      border-bottom-color: var(--tinta-line) !important;
+      box-shadow: none;
+      .iw-feature-category-icon { color: var(--tinta-accent); }
+      .jj-collapse-icon { right: 7px; color: var(--tinta-muted); }
+      &:hover :is(h3,.jj-collapse-icon) { color: var(--tinta-accent); }
+    }
+    /* Keep the add button in the controls column without moving Usos and Recuperação. */
+    .iw-defects-add {
+      position: absolute;
+      top: 50%;
+      right: 30px;
+      transform: translateY(-50%);
+      margin: 0;
+      border-radius: 3px;
+      color: var(--tinta-accent);
+      background: var(--tinta-canvas);
+    }
+    .iw-defects-count {
+      border: 0;
+      padding: 0;
+      color: var(--tinta-muted);
+      strong { color: var(--tinta-accent); font-size: var(--iw-list-copy); }
+    }
+    [data-column-id="recovery"] {
+      width: 96px;
+      .condensed { min-width: 0; overflow-wrap: anywhere; color: var(--tinta-muted); }
+    }
+    &:not(:has(.item-detail.item-uses:not(.empty))) [data-column-id="uses"],
+    &:not(:has(.item-detail.item-recovery:not(.empty))) [data-column-id="recovery"] { display: none; }
+    .item:not(.collapsed) .item-description > .wrapper { padding: 0; background: transparent; }
+    &:is(.jj-collapsed,:not(:has(.item:not([hidden])))) {
+      padding-block: 2px;
+      .items-header { border-bottom: 0; }
+      .item-header { display: none; }
+      h3.item-name { padding-right: 65px; }
+    }
+    .iw-feature-empty { padding: 0 4px 8px; color: var(--tinta-muted); }
+    @container iw-features (min-width: 510px) {
+      &:not([data-jj2-customization],:has(.item:not([hidden]))) .iw-feature-empty {
+        position: absolute;
+        top: 50%;
+        right: 42px;
+        transform: translateY(-50%);
+        padding: 0;
+        pointer-events: none;
+      }
+    }
+  }
+  .iw-character-profile {
+    flex: none;
+    min-width: 0;
+    padding: 10px 14px 12px;
+    overflow-wrap: anywhere;
+    font-size: var(--iw-list-copy);
+    .iw-profile-fields {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);
+      padding: 10px 0 14px;
+      gap: 10px 16px;
+      @container iw-features (max-width: 590px) {
+        grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+      }
+      label { display: grid; min-width: 0; gap: 4px; align-content: start; }
+      label > span:first-child { color: var(--tinta-muted); font-size: var(--iw-list-note); }
+      input, label > span:last-child { min-width: 0; width: 100%; font-size: var(--iw-list-copy); color: var(--tinta-text); }
+      label > span:last-child { font-weight: 600; }
+      input {
+        height: 30px;
+        padding-inline: 8px;
+        background: var(--tinta-canvas);
+        border: 1px solid var(--tinta-line);
+        border-radius: 3px;
+        box-shadow: none;
+        &:is(:hover,:focus-visible) { border-color: var(--iw-color-accent-muted); }
+      }
+    }
+    .iw-profile-story {
+      padding: 9px 0 0;
+      color: var(--tinta-text);
+      > p { margin: 0; text-align: center; color: var(--tinta-muted); }
+      .editor-content { line-height: 1.6; overflow-x: auto; }
+      .editor-content > :first-child { margin-top: 0; }
+      .editor-content > :last-child { margin-bottom: 0; }
+      prose-mirror {
+        display: flex;
+        flex-direction: column;
+        height: 16em;
+        background: var(--tinta-canvas);
+        border: 1px solid var(--tinta-line);
+        border-radius: 3px;
+        &:focus-within { border-color: var(--iw-color-accent-muted); }
+        .editor-content { padding: 8px 10px; }
+      }
+    }
   }
 }

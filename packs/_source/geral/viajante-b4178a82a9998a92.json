@@ -1,0 +1,25 @@
+{
+  "_id": "b4178a82a9998a92",
+  "name": "Viajante",
+  "img": "icons/tools/navigation/map-nautical-compass.webp",
+  "type": "feat",
+  "folder": "4712eae82f754baa",
+  "system": {
+    "identifier": "desvantagem-viajante",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você não é bom com responsabilidades e não consegue ficar muito tempo no mesmo lugar, como se fazer isso tornasse sua vida insuportável. Você abandona pessoas com quem se importa sem olhar pra trás e recusa qualquer trabalho que o faça ficar preso em um lugar.</p><p>Caso você passe mais de 1 mês no mesmo lugar, com exceção estar em Treinamento Intenso, você recebe desvantagem em todas as rolagens que realizar.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 5
+    }
+  },
+  "_key": "!items!b4178a82a9998a92"
+}

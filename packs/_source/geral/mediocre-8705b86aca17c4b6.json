@@ -1,0 +1,25 @@
+{
+  "_id": "8705b86aca17c4b6",
+  "name": "Medíocre",
+  "img": "icons/sundries/gaming/chess-pawn-gray.webp",
+  "type": "feat",
+  "folder": "4712eae82f754baa",
+  "system": {
+    "identifier": "desvantagem-mediocre",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Seu personagem não se destaca em nada do que faz, vivendo constantemente à sombra da mediocridade e sendo incapaz de brilhar nos momentos mais decisivos. Você nunca recebe os efeitos de acertos críticos em jogadas com o d20.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 5
+    }
+  },
+  "_key": "!items!8705b86aca17c4b6"
+}

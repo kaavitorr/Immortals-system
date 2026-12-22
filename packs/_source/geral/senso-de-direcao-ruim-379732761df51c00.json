@@ -1,0 +1,98 @@
+{
+  "_id": "379732761df51c00",
+  "name": "Senso de Direção Ruim",
+  "img": "icons/tools/navigation/compass-worn-copper.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-senso-de-direcao-ruim",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você é tão ruim com senso de direção que pode se perder em um corredor sem portas ou janelas e não importa se seus amigos estiverem de olho em você, no primeiro deslize, você some da vista deles, como mágica.</p><p>Sempre que você não estiver em uma batalha e se deslocar de um lugar para o outro, andando ou correndo, você deve jogar um d6. Em um resultado 3 ou menor, você se perde e pode parar a até 500 metros de distância do ponto de partida. Caso você esteja acompanhado, você pode jogar o d6 duas vezes e escolher o resultado.</p>"
+    },
+    "activities": {
+      "15cc47a5584f9fcb": {
+        "name": "Orientação",
+        "type": "utility",
+        "roll": {
+          "formula": "1d6",
+          "name": "Orientação",
+          "prompt": false,
+          "visible": true
+        },
+        "_id": "15cc47a5584f9fcb",
+        "img": "icons/tools/navigation/compass-worn-copper.webp",
+        "activation": {
+          "type": "",
+          "value": 0
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {
+            "units": "m"
+          },
+          "prompt": false
+        },
+        "description": {
+          "value": "<p>Você é tão ruim com senso de direção que pode se perder em um corredor sem portas ou janelas e não importa se seus amigos estiverem de olho em você, no primeiro deslize, você some da vista deles, como mágica.</p><p>Sempre que você não estiver em uma batalha e se deslocar de um lugar para o outro, andando ou correndo, você deve jogar um d6. Em um resultado 3 ou menor, você se perde e pode parar a até 500 metros de distância do ponto de partida. Caso você esteja acompanhado, você pode jogar o d6 duas vezes e escolher o resultado.</p>",
+          "chatFlavor": "Senso de Direção Ruim — Orientação"
+        }
+      },
+      "ffe2dbae4963b89c": {
+        "name": "Orientação com companhia",
+        "type": "utility",
+        "roll": {
+          "formula": "2d6kh1",
+          "name": "Orientação com companhia",
+          "prompt": false,
+          "visible": true
+        },
+        "_id": "ffe2dbae4963b89c",
+        "img": "icons/tools/navigation/compass-worn-copper.webp",
+        "activation": {
+          "type": "",
+          "value": 0
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {
+            "units": "m"
+          },
+          "prompt": false
+        },
+        "description": {
+          "value": "<p>Você é tão ruim com senso de direção que pode se perder em um corredor sem portas ou janelas e não importa se seus amigos estiverem de olho em você, no primeiro deslize, você some da vista deles, como mágica.</p><p>Sempre que você não estiver em uma batalha e se deslocar de um lugar para o outro, andando ou correndo, você deve jogar um d6. Em um resultado 3 ou menor, você se perde e pode parar a até 500 metros de distância do ponto de partida. Caso você esteja acompanhado, você pode jogar o d6 duas vezes e escolher o resultado.</p>",
+          "chatFlavor": "Senso de Direção Ruim — Orientação com companhia"
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!379732761df51c00"
+}

@@ -1,4 +1,5 @@
 import { loadingTooltip } from "../../utils.mjs";
+import { bindRollBreakdown } from "../../dice/roll-details.mjs";
 
 /**
  * @import { ChatMessageDataModelMetadata } from "./_types.mjs";
@@ -144,7 +145,7 @@ export default class ChatMessageDataModel extends foundry.abstract.TypeDataModel
       });
     }
     for ( const popover of element.querySelectorAll(".roll-breakdown[popover]") ) {
-      popover.previousElementSibling.popoverTargetElement = popover;
+      bindRollBreakdown(popover);
     }
     for ( const summary of element.querySelectorAll(".card-summary[data-message-id]") ) {
       game.messages.get(summary.dataset.messageId)?.system?._onRender(summary, { summary: true });

@@ -30,7 +30,7 @@ export function prepareBeastCoreChanges(item,changed={}){
 /** Build a private, unowned world Item only from the Narrator's explicit material selection. */
 export function createBeastCoreItemData({elementId,rank,source}={}){
  const definition=validate(elementId,rank),img=definition.img;
- const description='<p>Um núcleo físico de besta: uma esfera de cristal perfeitamente redonda, '+(definition.elementId?'da cor do elemento '+definition.label+'.':'sem afinidade elemental.')+'</p><p>O núcleo é um material consumível, distinto da Essência de Besta que contém a alma da criatura. Consulte o elemento e o reino nos detalhes deste item para verificar os requisitos de treinamentos e receitas.</p><p>Use Consumir núcleo somente quando uma regra exigir seu consumo. Cada uso remove uma unidade; possuir o núcleo não concede afinidade, transformação ou PEQ automaticamente.</p>';
+ const description='<p>Um núcleo físico de besta: uma esfera de cristal perfeitamente redonda, '+(definition.elementId?'da cor do elemento '+definition.label+'.':'sem afinidade elemental.')+'</p><p>O núcleo é um material consumível, distinto da Essência de Besta que contém a alma da criatura.</p>';
  const activityId='iwCoreConsume001';
  return {name:'Núcleo de Besta — '+definition.label+(source?' · '+definition.realmName:''),type:'consumable',img,ownership:{default:0},effects:[],
  system:{identifier:'nucleo-de-besta-'+definition.id,type:{value:BEAST_CORE_TYPE,subtype:definition.id},beastCore:{rank:definition.rank},quantity:1,equipped:false,

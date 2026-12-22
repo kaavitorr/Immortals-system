@@ -1,0 +1,25 @@
+{
+  "_id": "826868dd9745d8c5",
+  "name": "Fantasioso",
+  "img": "icons/magic/perception/orb-crystal-ball-scrying.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-fantasioso",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você acredita ser alguém ou alguma coisa que não é, ou acha que pode fazer alguma coisa de que não é capaz. Fantasias são sustentadas pelas convicções do personagem, portanto não é uma boa ideia tentar o contrariar.</p><p>Sempre que alguém for contrário ou não acreditar na sua fantasia, você recebe a condição “Enfurecido” e ataca a criatura que discordou da sua fantasia.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!826868dd9745d8c5"
+}

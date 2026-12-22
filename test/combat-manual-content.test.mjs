@@ -43,7 +43,8 @@ test('fixed damage and alternate attacks are fully paid choices with distinct na
 test('attack riders use the separate native condition save while Wok Shake uses only its single printed damage save',()=>{
  const palm=activity('mao-do-perdao');assert.equal(palm.type,'attack');assert.deepEqual(palm.conditions.map(c=>[c.condition,c.save]),[['jj-estremecido','con']]);
  assert.deepEqual(activity('arremesso-pesado').conditions.map(c=>[c.condition,c.save]),[['jj-caido','str']]);
- const shake=activity('wok-shake');assert.equal(shake.type,'save');assert.deepEqual(shake.save.ability,['dex']);assert.equal(shake.damage.onSave,'half');assert.deepEqual(shake.conditions,[]);assert.match(shake.description.value,/mesma salvaguarda/i);
+ const shake=activity('wok-shake');assert.equal(shake.type,'save');assert.deepEqual(shake.save.ability,['dex']);assert.equal(shake.damage.onSave,'half');assert.deepEqual(shake.conditions,[]);assert.match(shake.description.value,/Salvaguarda de Agilidade.*Caído.*metade/i);
+ assert.match(item('wok-shake').flags[scope].combatManualTechnique.manualResolution.join(' '),/mesma salvaguarda/i);
  assert.equal(activity('wok-bash').type,'save');assert.equal(activity('wok-bash').damage.parts.length,0);
 });
 
@@ -55,7 +56,20 @@ test('auxiliary movement, protection of allies and conditional counters do not g
 });
 
 test('the catalog preserves source descriptions and flags corrections without creating manual or talent assignments',()=>{
- const fan=item('corte-de-papel');assert.match(fan.system.description.value,/leque/i);assert.match(fan.system.description.value,/Cítara.*Leque|Citara.*Leque/i);assert.equal(fan.flags[scope].combatManualTechnique.weapon,'Leque');
+ for(const doc of documents().filter(d=>d.type==='spell')){
+  assert.match(doc.system.description.value,/<table>.*<th>Custo<\/th>.*<\/table><p>/);
+  assert.doesNotMatch(doc.system.description.value,/Observações|confirme com o narrador/i);
+  for(const a of Object.values(doc.system.activities))assert.equal(a.description.value,doc.system.description.value);
+ }
+ for(const id of ['corte-de-papel','laminas-de-vento']){
+  const fan=item(id);
+  assert.match(fan.system.description.value,/<th>Arma<\/th><td>Leque<\/td>/);
+  assert.doesNotMatch(fan.system.description.value,/C[ií]tara/i);
+  assert.match(fan.flags[scope].combatManualTechnique.sourceCorrections.join(' '),/C[ií]tara.*Leque/i);
+  assert.equal(fan.flags[scope].combatManualTechnique.weapon,'Leque');
+ }
+ assert.match(item('tiro-de-advertencia').system.description.value,/<th>Alcance<\/th><td>Alcance do arco utilizado/);
+ assert.match(item('marca-do-cacador').system.description.value,/<th>Alcance<\/th><td>Até 12 metros/);
  assert.match(item('rage-kick').system.description.value,/1,5 metros/);assert.match(item('rage-kick').system.description.value,/10 de dano extra/);
  const first=item('golpe-interno');first.system.activities={};first.flags[scope].combatManualTechnique.manualResolution.push('test mutation');assert(Object.keys(item('golpe-interno').system.activities).length>0);assert(!item('golpe-interno').flags[scope].combatManualTechnique.manualResolution.includes('test mutation'));
  assert.throws(()=>item('missing'),RangeError);

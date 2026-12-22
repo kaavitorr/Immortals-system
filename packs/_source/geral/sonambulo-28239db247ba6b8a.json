@@ -1,0 +1,65 @@
+{
+  "_id": "28239db247ba6b8a",
+  "name": "Sonâmbulo",
+  "img": "icons/magic/nature/moon-crescent.webp",
+  "type": "feat",
+  "folder": "4d12f45ab4daa824",
+  "system": {
+    "identifier": "desvantagem-sonambulo",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você pode começar a andar e falar enquanto dorme. Você pode até lutar e agir como se estivesse consciente, mas acorda se sofrer qualquer dano e não se lembra de nada que tenha acontecido enquanto estava sonâmbulo.</p><p>Ao final de cada descanso, você deve fazer um Teste de Constituição CD 15 para saber se conseguiu descansar. Em caso de falha, você não se beneficia de nenhuma característica de um descanso longo.</p>"
+    },
+    "activities": {
+      "8308aac26fe9953a": {
+        "type": "check",
+        "name": "Descanso",
+        "check": {
+          "ability": "con",
+          "associated": [],
+          "dc": {
+            "calculation": "",
+            "formula": "15"
+          },
+          "visible": true
+        },
+        "_id": "8308aac26fe9953a",
+        "img": "icons/magic/nature/moon-crescent.webp",
+        "activation": {
+          "type": "",
+          "value": 0
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {
+            "units": "m"
+          },
+          "prompt": false
+        },
+        "description": {
+          "value": "<p>Você pode começar a andar e falar enquanto dorme. Você pode até lutar e agir como se estivesse consciente, mas acorda se sofrer qualquer dano e não se lembra de nada que tenha acontecido enquanto estava sonâmbulo.</p><p>Ao final de cada descanso, você deve fazer um Teste de Constituição CD 15 para saber se conseguiu descansar. Em caso de falha, você não se beneficia de nenhuma característica de um descanso longo.</p>",
+          "chatFlavor": "Sonâmbulo — Descanso"
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 3
+    }
+  },
+  "_key": "!items!28239db247ba6b8a"
+}

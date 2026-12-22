@@ -1,5 +1,6 @@
 import RollConfigurationDialog from "../applications/dice/roll-configuration-dialog.mjs";
 import BasicDie from "./basic-die.mjs";
+import { COMPACT_ROLL_TEMPLATE } from "./roll-details.mjs";
 
 const { DiceTerm, NumericTerm, PoolTerm, RollTerm } = foundry.dice.terms;
 
@@ -300,7 +301,13 @@ export default class BasicRoll extends Roll {
   /* -------------------------------------------- */
 
   async _prepareChatRenderContext(options) {
-    const context = await super._prepareChatRenderContext(options);
+    // Foundry renders a provisional result before the system replaces it with a compact card.
+    // Avoid preparing the native tooltip in either pass. Other templates still need it.
+    const compact = options.message?.system?.constructor?.ROLL_TEMPLATE === COMPACT_ROLL_TEMPLATE;
+    const context = compact ? {
+      total: options.isPrivate ? "?" : Math.round(this.total * 100) / 100,
+      rollIndex: options.rollIndex
+    } : await super._prepareChatRenderContext(options);
     context.classes = "";
     context.icons = [];
     context.isPrivate = options.isPrivate;

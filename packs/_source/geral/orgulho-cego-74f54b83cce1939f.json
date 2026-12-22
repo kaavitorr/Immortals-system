@@ -1,0 +1,25 @@
+{
+  "_id": "74f54b83cce1939f",
+  "name": "Orgulho Cego",
+  "img": "icons/commodities/treasure/mask-jeweled-gold.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-orgulho-cego",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você é incapaz de ignorar provocações e insultos de qualquer tipo direcionados a você, seus companheiros ou entes queridos, independentemente do quão a situação seja inapropriada para isso, podendo partir para a violência caso fique muito irritado.</p><p>Você falha automaticamente em Salvaguardas contra Testes de Atributo de Provocação.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!74f54b83cce1939f"
+}

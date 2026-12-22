@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Controle de Qi.</p><h2>Manipulação Eficiente</h2><p><strong>Requisito:</strong> Gestos: Flecha e Linha</p><p>Ao executar uma técnica, você gastar um Ponto de Ação [1 ação] adicional e 2 PQ para ativar um dos seguintes efeitos:</p><ul><li>Você pode impor duas desvantagens em uma Salvaguarda contra a técnica;</li><li>Você pode receber duas vantagens na rolagem de acerto da técnica.</li></ul><p><strong>Resolução:</strong> Esta atividade paga apenas o acréscimo do talento. Aplique a alteração à técnica ou ataque escolhido e pague normalmente sua ativação; nenhuma cópia ou segundo dano é criado.</p>"
+      "value": "<h2>Manipulação Eficiente</h2><p><strong>Requisito:</strong> Gestos: Flecha e Linha</p><p>Ao executar uma técnica, você gastar um Ponto de Ação [1 ação] adicional e 2 PQ para ativar um dos seguintes efeitos:</p><ul><li>Você pode impor duas desvantagens em uma Salvaguarda contra a técnica;</li><li>Você pode receber duas vantagens na rolagem de acerto da técnica.</li></ul>"
     },
     "activities": {
       "36b4aa8313c41c1f": {
@@ -43,7 +43,7 @@
           ]
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Controle de Qi.</p><h2>Manipulação Eficiente</h2><p><strong>Requisito:</strong> Gestos: Flecha e Linha</p><p>Ao executar uma técnica, você gastar um Ponto de Ação [1 ação] adicional e 2 PQ para ativar um dos seguintes efeitos:</p><ul><li>Você pode impor duas desvantagens em uma Salvaguarda contra a técnica;</li><li>Você pode receber duas vantagens na rolagem de acerto da técnica.</li></ul><p><strong>Resolução:</strong> Esta atividade paga apenas o acréscimo do talento. Aplique a alteração à técnica ou ataque escolhido e pague normalmente sua ativação; nenhuma cópia ou segundo dano é criado.</p>",
+          "value": "<h2>Manipulação Eficiente</h2><p><strong>Requisito:</strong> Gestos: Flecha e Linha</p><p>Ao executar uma técnica, você gastar um Ponto de Ação [1 ação] adicional e 2 PQ para ativar um dos seguintes efeitos:</p><ul><li>Você pode impor duas desvantagens em uma Salvaguarda contra a técnica;</li><li>Você pode receber duas vantagens na rolagem de acerto da técnica.</li></ul>",
           "chatFlavor": "Manipulação Eficiente — Impor duas desvantagens na salvaguarda"
         },
         "duration": {
@@ -131,7 +131,7 @@
           ]
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Controle de Qi.</p><h2>Manipulação Eficiente</h2><p><strong>Requisito:</strong> Gestos: Flecha e Linha</p><p>Ao executar uma técnica, você gastar um Ponto de Ação [1 ação] adicional e 2 PQ para ativar um dos seguintes efeitos:</p><ul><li>Você pode impor duas desvantagens em uma Salvaguarda contra a técnica;</li><li>Você pode receber duas vantagens na rolagem de acerto da técnica.</li></ul><p><strong>Resolução:</strong> Esta atividade paga apenas o acréscimo do talento. Aplique a alteração à técnica ou ataque escolhido e pague normalmente sua ativação; nenhuma cópia ou segundo dano é criado.</p>",
+          "value": "<h2>Manipulação Eficiente</h2><p><strong>Requisito:</strong> Gestos: Flecha e Linha</p><p>Ao executar uma técnica, você gastar um Ponto de Ação [1 ação] adicional e 2 PQ para ativar um dos seguintes efeitos:</p><ul><li>Você pode impor duas desvantagens em uma Salvaguarda contra a técnica;</li><li>Você pode receber duas vantagens na rolagem de acerto da técnica.</li></ul>",
           "chatFlavor": "Manipulação Eficiente — Receber duas vantagens no acerto"
         },
         "duration": {

@@ -1,0 +1,25 @@
+{
+  "_id": "731282a242c9df96",
+  "name": "Depressivo",
+  "img": "icons/magic/air/weather-clouds-rain.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-depressivo",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você pode subitamente perder a motivação de viver ou de prosseguir em sua empreitada pelos seus sonhos, não há hora ou lugar para a tristeza profunda te atingir, podendo ser desde durante uma refeição e até no meio de uma batalha decisiva.</p><p>Sempre que houver um encontro contra inimigos, sua primeira jogada de ataque será feita com 6 desvantagens, mesmo que você possua vantagem para fazer o ataque.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!731282a242c9df96"
+}

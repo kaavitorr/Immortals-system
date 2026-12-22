@@ -698,7 +698,7 @@ export default class NPCActorSheet extends PreserveSheetScrollMixin(FeiticoSheet
     this.element.classList.toggle("iw-wuxia", modern);
     if (modern) {
       mountWuxiaSheet(this);
-      mountLegacy2Layout(this.element);
+      mountLegacy2Layout(this.element, this.actor);
       this._toggleSidebar(this.element.classList.contains("sidebar-collapsed"));
       injectJJConditions(this.element, this.actor);
     }

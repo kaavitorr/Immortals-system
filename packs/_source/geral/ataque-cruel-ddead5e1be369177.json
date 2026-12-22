@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Corpo de Guerreiro.</p><h2>Ataque Cruel</h2><p><strong>Requisito:</strong> Ira do Berserker</p><p>Você reduz em 2 a margem necessária para obter um Acerto Crítico excedente com seus Ataques Comuns, passando de 10 para 8.</p>"
+      "value": "<h2>Ataque Cruel</h2><p><strong>Requisito:</strong> Ira do Berserker</p><p>Você reduz em 2 a margem necessária para obter um Acerto Crítico excedente com seus Ataques Comuns, passando de 10 para 8.</p>"
     },
     "activities": {}
   },

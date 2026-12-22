@@ -21,7 +21,7 @@
   "system": {
     "identifier": "dao",
     "description": {
-      "value": "<p>Sabre de um gume com lâmina curva.</p><p><strong>Configuração pendente:</strong> dano, tipo de dano, alcance, peso e preço serão definidos pelo Narrador.</p>",
+      "value": "<p>Sabre de um gume com lâmina curva.</p>",
       "chat": ""
     },
     "source": {

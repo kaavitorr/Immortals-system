@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Corpo de Guerreiro.</p><h2>Ira do Berserker</h2><p><strong>Requisito:</strong> Ataque Potencializado</p><p>A cada 25 Pontos de Vida perdidos, você recebe +1 de dano adicional em suas Rolagens de Ataque, sejam Comuns ou de Técnica, até um bônus máximo igual ao seu Atributo Principal.</p><p>Esse bônus é reduzido na mesma proporção conforme você recupera Pontos de Vida.</p>"
+      "value": "<h2>Ira do Berserker</h2><p><strong>Requisito:</strong> Ataque Potencializado</p><p>A cada 25 Pontos de Vida perdidos, você recebe +1 de dano adicional em suas Rolagens de Ataque, sejam Comuns ou de Técnica, até um bônus máximo igual ao seu Atributo Principal.</p><p>Esse bônus é reduzido na mesma proporção conforme você recupera Pontos de Vida.</p>"
     },
     "activities": {}
   },

@@ -21,7 +21,7 @@
   "system": {
     "identifier": "guandao",
     "description": {
-      "value": "<p>Arma de haste com grande lâmina curva.</p><p><strong>Configuração pendente:</strong> dano, tipo de dano, alcance, peso e preço serão definidos pelo Narrador.</p>",
+      "value": "<p>Arma de haste com grande lâmina curva.</p>",
       "chat": ""
     },
     "source": {

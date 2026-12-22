@@ -78,21 +78,17 @@ export default class DamageMessageData extends RollMessageData {
 
   /* -------------------------------------------- */
 
+  // Apply the same per-type minimum to both the displayed total and its detail.
+  getDisplayRolls() {
+    return CONFIG.DND5E.aggregateDamageDisplay ? aggregateDamageRolls(this.parent.rolls) : this.parent.rolls;
+  }
+
   /** @override */
   async _prepareContext(options) {
-    const aggregate = CONFIG.DND5E.aggregateDamageDisplay;
-    const rolls = aggregate ? aggregateDamageRolls(this.parent.rolls) : this.parent.rolls;
-    const isPrivate = !this.parent.isContentVisible;
+    if ( !this.parent.isContentVisible ) return { isPrivate: true };
     const activity = this.parent.getAssociatedActivity();
     const context = {
-      isPrivate,
-      formula: rolls.map(r => aggregate ? r.formula : ` + ${r.formula}`).join("").replace(/^ \+ /, ""),
-      parts: rolls.map(roll => {
-        const part = roll.aggregateTerms();
-        part.config = CONFIG.DND5E.damageTypes[part.type] ?? CONFIG.DND5E.healingTypes[part.type] ?? null;
-        part.label = part.config?.labelShort ?? part.config?.label ?? "";
-        return part;
-      }),
+      isPrivate: false,
       rows: {
         properties: {
           entries: this._getDamageProperties(activity),
@@ -100,17 +96,17 @@ export default class DamageMessageData extends RollMessageData {
           label: "DND5E.CHATMESSAGE.Row.Properties"
         }
       },
-      showTray: (game.user.isGM || dnd5e.settings.allowPlayerDamageTray) && !isPrivate,
-      total: rolls.reduce((total, roll) => total + Math.max(0, roll.total), 0)
+      showTray: game.user.isGM || dnd5e.settings.allowPlayerDamageTray,
+      total: this.getDisplayRolls().reduce((total, roll) => total + Math.max(0, roll.total), 0)
     };
 
     const item = this.parent.getAssociatedItem();
-    if ( !isPrivate && item ) context.header = {
+    if ( item ) context.header = {
       item,
       activity: this.activity,
       subtitle: [this.activity.name, activity?.damageFlavor].filterJoin(" • ")
     };
-    if ( !isPrivate && this.onSave ) {
+    if ( this.onSave ) {
       context.onSave = _loc(`DND5E.SAVE.FIELDS.damage.onSave.${this.onSave.capitalize()}`);
     }
 

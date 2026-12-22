@@ -12,7 +12,7 @@
     },
     "quantity": 1,
     "description": {
-      "value": "<p>Ferramentas de Alquimista: 1 Livro de Técnicas de Controle do Fogo, 1 Forno de Alquimia, 1 Conjunto de Reagentes, 1 Enciclopédia de Ervas.</p><p><strong>Resolução:</strong> Ferramenta ou suprimento da profissão; não concede talento, perícia, receita ou proficiência automaticamente. A fonte não define uma receita de fabricação para este objeto.</p>"
+      "value": "<p>Ferramentas de Alquimista: 1 Livro de Técnicas de Controle do Fogo, 1 Forno de Alquimia, 1 Conjunto de Reagentes, 1 Enciclopédia de Ervas.</p>"
     },
     "activities": {},
     "equipped": false,

@@ -1,6 +1,7 @@
 import {professionRecipeHtml,professionRecipePricing,professionRecipePricingHtml,recipeCostDescription} from './profession-material-recipes.mjs';
 import {RECIPE_PRODUCTS} from './profession-material-recipes-data.mjs';
 import {nativeMarketPrice} from './material-economy.mjs';
+import {cleanEquipmentDescription} from './equipment-description.mjs';
 const SCOPE='Immortals-system';
 const equalPrice=(a,b)=>a?.value===b?.value&&a?.denomination===b?.denomination;
 const strip=html=>String(html??'').replace(/<section data-iw-recipe="1"[^>]*>[\s\S]*?<\/section>/g,'').replace(/<p data-iw-recipe-pricing="2">[\s\S]*?<\/p>/g,'').replace(/<p><strong>Custo de criação \(somente materiais\):<\/strong>[\s\S]*?<\/p>/g,'').replace(/<p><strong>Preço de referência:<\/strong> cotação de mercado necessária para o nível \d+\.<\/p>/g,'');
@@ -20,7 +21,10 @@ export function prepareProfessionRecipeUpdate(item,prior={}){
  const update={_id:source._id??item.id};
  const quote=professionRecipePricing(config.id,config.level,config.element);
  if(JSON.stringify(prior['flags.'+SCOPE+'.professionProductPricing']??source.flags[SCOPE].professionProductPricing)!==JSON.stringify(quote))update['flags.'+SCOPE+'.professionProductPricing']=quote;
- const revise=(path,current)=>{const before=prior[path]??current;if(typeof before!=='string')return;const after=recipeCostDescription(strip(before),config.id)+professionRecipePricingHtml(quote)+html;if(after!==before)update[path]=after;};
+ const recipe=cleanEquipmentDescription(professionRecipePricingHtml(quote)+html);
+ // Foundry removes empty class attributes when saving recipe lists.
+ const normalize=value=>value.replaceAll('<li class="">','<li>');
+ const revise=(path,current)=>{const before=prior[path]??current;if(typeof before!=='string')return;const after=recipeCostDescription(strip(before),config.id)+recipe;if(normalize(after)!==normalize(before))update[path]=after;};
  revise('system.description.value',source.system?.description?.value);
  for(const [id,a] of Object.entries(source.system?.activities??{}))if(/^[A-Za-z0-9]{1,64}$/.test(id)&&!['constructor','prototype'].includes(id)&&a.flags?.[SCOPE]?.professionProductActivity?.productId===config.id)revise('system.activities.'+id+'.description.value',a.description?.value);
  if(source.flags?.[SCOPE]?.professionRecipeVersion!==2)update['flags.'+SCOPE+'.professionRecipeVersion']=2;

@@ -21,7 +21,7 @@
   "system": {
     "identifier": "laminas-borboleta",
     "description": {
-      "value": "<p>Par de espadas curtas de lâminas largas e guardas fechadas.</p><p><strong>Configuração pendente:</strong> dano, tipo de dano, alcance, peso e preço serão definidos pelo Narrador.</p>",
+      "value": "<p>Par de espadas curtas de lâminas largas e guardas fechadas.</p>",
       "chat": ""
     },
     "source": {

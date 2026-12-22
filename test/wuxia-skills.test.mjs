@@ -23,6 +23,17 @@ test('skill cards use CON for Qi Control and WIS for Creation while retaining tr
  assert(qi.description?.includes('Qi'));assert(creation.description?.includes('profissão'));
  assert.deepEqual(a.system.skills,{arc:{ability:'int'},ani:{ability:'wis'}});
 });
+test('displayed skill attributes follow the chosen ability and only trained Body grants Athletics',()=>{
+ const a=actor();
+ for(const [level,ability,label,granted] of [[3,'int','Intelecto',0],[4,'wis','Sabedoria',1]]){
+  a.system.cultivation={bodyCultivation:level};
+  a.system.skills.inv={ability};
+  const {skills}=buildLegacy2Context(a,config,Ruleset);
+  assert.equal(skills.find(s=>s.key==='inv').abilityLabel,label);
+  assert.equal(skills.find(s=>s.key==='ath').grantedRank,granted);
+  assert.deepEqual(skills.filter(s=>s.grantedByBody).map(s=>s.key),granted?['ath']:[]);
+ }
+});
 test('character and NPC clicks roll the prescribed abilities even on older skill source data',()=>{
  for(const file of ['module/applications/actor/character-sheet.mjs','module/applications/actor/npc-sheet.mjs']){
   class Base{_roll(){throw Error('Unexpected native fallback');}}

@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Habilidades Básicas.</p><h2>Mensagem de Qi</h2><p>Você pode gastar 1 Ponto de Qi para enviar uma mensagem para uma criatura dentro do seu alcance de 10 metros + 5 metros por nível de Cultivo. A mensagem pode ter até 20 palavras e a criatura deve ter essa habilidade para que possa responde-lo.</p><p>Você também pode gastar 10 Pontos de Qi para falar à vontade com a criatura por 5 minutos.</p><p><strong>Resolução:</strong> A mensagem ou conversa é resolvida pela mesa; a resposta exige que a outra criatura possua Mensagem de Qi.</p>"
+      "value": "<h2>Mensagem de Qi</h2><p>Você pode gastar 1 Ponto de Qi para enviar uma mensagem para uma criatura dentro do seu alcance de 10 metros + 5 metros por nível de Cultivo. A mensagem pode ter até 20 palavras e a criatura deve ter essa habilidade para que possa responde-lo.</p><p>Você também pode gastar 10 Pontos de Qi para falar à vontade com a criatura por 5 minutos.</p>"
     },
     "activities": {
       "5e44d6960ea7fdee": {
@@ -43,7 +43,7 @@
           ]
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Habilidades Básicas.</p><h2>Mensagem de Qi</h2><p>Você pode gastar 1 Ponto de Qi para enviar uma mensagem para uma criatura dentro do seu alcance de 10 metros + 5 metros por nível de Cultivo. A mensagem pode ter até 20 palavras e a criatura deve ter essa habilidade para que possa responde-lo.</p><p>Você também pode gastar 10 Pontos de Qi para falar à vontade com a criatura por 5 minutos.</p><p><strong>Resolução:</strong> A mensagem ou conversa é resolvida pela mesa; a resposta exige que a outra criatura possua Mensagem de Qi.</p>",
+          "value": "<h2>Mensagem de Qi</h2><p>Você pode gastar 1 Ponto de Qi para enviar uma mensagem para uma criatura dentro do seu alcance de 10 metros + 5 metros por nível de Cultivo. A mensagem pode ter até 20 palavras e a criatura deve ter essa habilidade para que possa responde-lo.</p><p>Você também pode gastar 10 Pontos de Qi para falar à vontade com a criatura por 5 minutos.</p>",
           "chatFlavor": "Mensagem de Qi — Enviar mensagem de até 20 palavras"
         },
         "duration": {
@@ -131,7 +131,7 @@
           ]
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Habilidades Básicas.</p><h2>Mensagem de Qi</h2><p>Você pode gastar 1 Ponto de Qi para enviar uma mensagem para uma criatura dentro do seu alcance de 10 metros + 5 metros por nível de Cultivo. A mensagem pode ter até 20 palavras e a criatura deve ter essa habilidade para que possa responde-lo.</p><p>Você também pode gastar 10 Pontos de Qi para falar à vontade com a criatura por 5 minutos.</p><p><strong>Resolução:</strong> A mensagem ou conversa é resolvida pela mesa; a resposta exige que a outra criatura possua Mensagem de Qi.</p>",
+          "value": "<h2>Mensagem de Qi</h2><p>Você pode gastar 1 Ponto de Qi para enviar uma mensagem para uma criatura dentro do seu alcance de 10 metros + 5 metros por nível de Cultivo. A mensagem pode ter até 20 palavras e a criatura deve ter essa habilidade para que possa responde-lo.</p><p>Você também pode gastar 10 Pontos de Qi para falar à vontade com a criatura por 5 minutos.</p>",
           "chatFlavor": "Mensagem de Qi — Conversar por Qi"
         },
         "duration": {

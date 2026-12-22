@@ -1,0 +1,50 @@
+{
+  "_id": "0f1c143862934520",
+  "name": "Ruim com Nomes",
+  "img": "icons/sundries/documents/document-symbol-person-brown.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-ruim-com-nomes",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você tem um sério problema com nomes, e vive trocando ou falando o nome das pessoas de forma errada, muitas vezes atraindo sua raiva.</p><p>Você recebe -1 em qualquer Teste de Atributo de Presença.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [
+    {
+      "_id": "45fd46bcc1dd460e",
+      "type": "base",
+      "name": "Ruim com Nomes",
+      "img": "icons/sundries/documents/document-symbol-person-brown.webp",
+      "disabled": false,
+      "transfer": true,
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "_id": "155a5f87e417adf5",
+            "priority": 100,
+            "phase": "initial",
+            "key": "check",
+            "type": "dnd5e.bonus",
+            "value": "-1",
+            "conditions": "[{\"k\":\"roll.ability\",\"o\":\"exact\",\"v\":\"cha\"}]"
+          }
+        ],
+        "magical": false
+      },
+      "_key": "!items.effects!0f1c143862934520.45fd46bcc1dd460e"
+    }
+  ],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!0f1c143862934520"
+}

@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Combate Veloz.</p><h2>Ataque Cadenciado</h2><p><strong>Requisito:</strong> Evasão de Contra-Ataque</p><p>Quanto mais ataques você acerta, mais se entrega ao fervor da batalha. A cada ataque bem-sucedido contra uma criatura, você recebe +1 vantagem contra ela de forma cumulativa.</p><p>Esse efeito é reiniciado quando você erra uma Rolagem de Ataque ou muda de alvo.</p>"
+      "value": "<h2>Ataque Cadenciado</h2><p><strong>Requisito:</strong> Evasão de Contra-Ataque</p><p>Quanto mais ataques você acerta, mais se entrega ao fervor da batalha. A cada ataque bem-sucedido contra uma criatura, você recebe +1 vantagem contra ela de forma cumulativa.</p><p>Esse efeito é reiniciado quando você erra uma Rolagem de Ataque ou muda de alvo.</p>"
     },
     "activities": {}
   },

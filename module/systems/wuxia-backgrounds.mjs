@@ -26,9 +26,8 @@ function featureDocument(entry){
  else if(f.roll)activities.push(activity(entry,{formula:f.roll,consumeItem:!!period}));
  if(entry.key==="comerciante")activities.push(activity(entry,{key:"sale",name:"Bônus da venda bem-sucedida",formula:"3d10 * 10"}));
  if(entry.key==="pescador")activities.push(activity(entry,{key:"species",name:"Nova espécie — após pescar o peixe",formula:"1d20"}));
- const manual=f.manualRecovery?"<p><em>Controle de uso: uma vez por "+(f.manualRecovery==="week"?"semana":"mês")+". Reponha o uso manualmente quando esse período terminar no calendário da campanha.</em></p>":"";
  return {_id:id("bacc2000",entry.key),name:f.name,type:"feat",img:backgroundImage(entry.key,{feature:true}),folder:BACKGROUND_FEATURE_FOLDER_ID,
-  system:{identifier:"antecedente-"+entry.key,type:{value:"background"},description:{value:paragraphs(f.description)+manual},uses:uses(period),activities:Object.fromEntries(activities.map(a=>[a._id,a]))},
+  system:{identifier:"antecedente-"+entry.key,type:{value:"background"},description:{value:paragraphs(f.description)},uses:uses(period),activities:Object.fromEntries(activities.map(a=>[a._id,a]))},
   effects:[],flags:{[scope]:{backgroundFeature:entry.key,backgroundRuleVersion:1,featureSection:"jj-origin"}}};
 }
 /** Native backgrounds and their linked features; choices and narrative consequences remain explicit. */

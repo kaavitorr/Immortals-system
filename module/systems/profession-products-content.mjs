@@ -4,6 +4,7 @@ import {professionProductImage} from "./profession-product-art.mjs";
 import {PROFESSION_PRODUCTS} from './profession-products-data.mjs';
 import {professionProductConfiguration,professionProductNativeData,professionProductStableId} from './profession-products-activities.mjs';
 import {refinedEquipmentProfile} from './refined-equipment.mjs';
+import {cleanEquipmentDescription} from './equipment-description.mjs';
 const SCOPE='Immortals-system';
 export const PROFESSION_PRODUCTS_CONTENT_VERSION=2;
 export const PROFESSION_PRODUCTS_FOLDER_ID=professionProductStableId('profession-products:folder:root');
@@ -37,11 +38,9 @@ export function professionProductDocument(id,configuration={}){
  const config=professionProductConfiguration(id,configuration),product=PROFESSION_PRODUCTS.find(entry=>entry.id===id),native=professionProductNativeData(id,config),category=PROFESSION_PRODUCT_CATEGORIES.find(entry=>entry.kind===product.kind),physical=physicalType(product);
  const img=professionProductImage(product);
  const configurationText=[config.level===null?'':'<strong>Nível do produto:</strong> '+config.level,config.quality?'<strong>Qualidade:</strong> '+qualityLabels[config.quality]:'',config.element?'<strong>Elemento:</strong> '+escape(config.element):''].filter(Boolean).join('. ');
- const manual=native.manual.length?'<p><strong>Resolução:</strong> '+native.manual.map(escape).join(' ')+'</p>':'';
- const pending=native.pending.length?'<p><strong>Pendente:</strong> '+native.pending.map(escape).join(' ')+'</p>':'';
  const pricing=professionProductPricing(product,config.level,config.element);
- const description=(configurationText?'<p>'+configurationText+'.</p>':'')+bookHtml(product.kind==='tool'?product.descriptionHTML:recipeCostDescription(product.descriptionHTML,product))+manual+pending+professionRecipePricingHtml(pricing)+professionRecipeHtml(id,config.level,config.element);
- for(const activity of Object.values(native.activities)){activity.img=img;activity.description.value=description;activity.description.chatFlavor=product.name+' — '+activity.name;const meta=activity.flags[SCOPE].professionProductActivity;if(meta.pendingCost||meta.pendingResolution)activity.description.value+='<p><strong>Uso bloqueado — pendente:</strong> '+escape(meta.pendingCost??meta.pendingResolution)+'</p>';}
+ const description=cleanEquipmentDescription((configurationText?'<p>'+configurationText+'.</p>':'')+bookHtml(product.kind==='tool'?product.descriptionHTML:recipeCostDescription(product.descriptionHTML,product))+professionRecipePricingHtml(pricing)+professionRecipeHtml(id,config.level,config.element));
+ for(const activity of Object.values(native.activities)){activity.img=img;activity.description.value=description;activity.description.chatFlavor=product.name+' — '+activity.name;}
  const system={identifier:'profession-product-'+id,type:{value:physical.subtype},quantity:1,description:{value:description},...(['loot'].includes(physical.type)?{}:{activities:native.activities})};
  if(product.id==='tesouro-arma'){system.refinement={rarityLevel:config.level};system.damage={base:{number:1,denomination:refinedEquipmentProfile(config.level).weapon.denomination,bonus:'',types:[]}};}
  if(product.id==='tesouro-armadura')system.armor={rarityLevel:config.level};

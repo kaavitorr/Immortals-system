@@ -44,7 +44,10 @@ test('Light Blast creates real native radiant damage at every orb tier using the
 
 test('Light Blast uses no extra Qi, one existing orb and a narrator boundary for specific attack modifications',()=>{
  const {item,b}=fixture();assert.deepEqual(b.consumption.targets.map(t=>[t.type,t.value]),[['itemUses','1']]);
- assert.match(item.system.description.value,/modificaç[õo]es específicas.*ataque padrão.*narrador/i);assert.match(item.system.description.value,/PdN.*configurar.*dano/i);
+ const notes=item.flags['Immortals-system'].elementalAutomation.manual.join(' ');
+ assert.match(notes,/modificaç[õo]es específicas.*ataque padrão.*narrador/i);assert.match(notes,/PdN.*configurar.*dano/i);
+ assert.match(item.system.description.value,/Light Blast:.*ataque padrão como dano de Energia/i);
+ assert.doesNotMatch(item.system.description.value,/configurar.*dano/i);
 });
 
 test('unknown NPC default damage is blocked in the actual consume flow before orb or action spending',async()=>{

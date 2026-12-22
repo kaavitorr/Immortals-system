@@ -1,0 +1,25 @@
+{
+  "_id": "b3940bd13b7b47af",
+  "name": "Narcisista",
+  "img": "icons/sundries/survival/mirror-plain.webp",
+  "type": "feat",
+  "folder": "4d12f45ab4daa824",
+  "system": {
+    "identifier": "desvantagem-narcisista",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você ama a si mesmo e está sempre cuidando da própria aparência com grande afinco. Sua aparência reflete no desempenho de suas performances, caso não esteja arrumado e se sentindo belo ou esteja sujo, mesmo as batalhas não serão travadas com grande vontade.</p><p>Quando você não está arrumado ou sujo, todos os seus Testes de Atributo de Sabedoria sofrem -1 de penalidade.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 3
+    }
+  },
+  "_key": "!items!b3940bd13b7b47af"
+}

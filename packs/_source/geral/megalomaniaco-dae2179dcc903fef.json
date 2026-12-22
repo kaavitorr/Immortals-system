@@ -1,0 +1,50 @@
+{
+  "_id": "dae2179dcc903fef",
+  "name": "Megalomaníaco",
+  "img": "icons/magic/control/control-influence-crown-gold.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-megalomaniaco",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você acredita ser invencível, imortal, alguém destinado a realizar um grande objetivo e acha que ninguém jamais conseguirá detê-lo. Você com frequência ignora perigos que poderiam matá-lo. Nunca recusa um desafio, nunca se rende, nunca foge e sempre luta até o fim.</p><p>Você recebe -2 em Testes de Atributo de Persuasão.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [
+    {
+      "_id": "3cbf0bc92207d6b1",
+      "type": "base",
+      "name": "Megalomaníaco",
+      "img": "icons/magic/control/control-influence-crown-gold.webp",
+      "disabled": false,
+      "transfer": true,
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "_id": "65adde8a2c52455a",
+            "priority": 100,
+            "phase": "initial",
+            "key": "check",
+            "type": "dnd5e.bonus",
+            "value": "-2",
+            "conditions": "[{\"k\":\"roll.skill\",\"o\":\"exact\",\"v\":\"per\"}]"
+          }
+        ],
+        "magical": false
+      },
+      "_key": "!items.effects!dae2179dcc903fef.3cbf0bc92207d6b1"
+    }
+  ],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!dae2179dcc903fef"
+}

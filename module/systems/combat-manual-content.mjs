@@ -34,12 +34,14 @@ function template(entry){
  return {type,size:type?(text.match(/\d+(?:[,.]\d+)?/)?.[0]??'').replace(',','.'):'',width:'',units:'m'};
 }
 function description(entry){
- const category=categoryOf(entry),m=entry.mechanics;
- const rows=[['Categoria',category.name],['Técnica',entry.auxiliary?'Auxiliar':entry.grade+'º Grau'],['Custo',entry.qi+' PQ de Qi Refinado'],['Ações',entry.actions+(entry.reaction?' · Reação':'')],['Alcance',entry.sourceCard.range],['Duração',entry.sourceCard.duration],['Arma',entry.weapon]];
- if(entry.sourceCard.requirements&&!['-','Nenhum'].includes(entry.sourceCard.requirements))rows.push(['Requisito do quadro',entry.sourceCard.requirements]);
+ const category=categoryOf(entry),configured=entry.mechanics.range;
+ // Keep the original printed card in flags. Display the actual bow range and fan requirement.
+ const reach=configured?.special??(configured?.units==='m'&&entry.mechanics.corrections?.length?'Até '+configured.value+' metros':entry.sourceCard.range);
+ const requirement=entry.weapon==='Leque'&&entry.sourceCard.requirements==='Citara'?entry.weapon:entry.sourceCard.requirements;
+ const rows=[['Categoria',category.name],['Técnica',entry.auxiliary?'Auxiliar':entry.grade+'º Grau'],['Custo',entry.qi+' PQ de Qi Refinado'],['Ações',entry.actions+(entry.reaction?' · Reação':'')],['Alcance',reach],['Duração',entry.sourceCard.duration],['Arma',entry.weapon]];
+ if(requirement&&!['-','Nenhum'].includes(requirement))rows.push(['Requisito do quadro',requirement]);
  if(entry.sourceCard.combinedAttack!==null)rows.push(['Ataque Combinado',entry.sourceCard.combinedAttack?'Possível':'Impossível']);
- const notes=[...(m.corrections??[]),...(m.manual??[])];
- return '<table><tbody>'+rows.map(([label,value])=>'<tr><th>'+escape(label)+'</th><td>'+escape(value)+'</td></tr>').join('')+'</tbody></table>'+entry.description.map(text=>'<p>'+escape(text.replace(/\s*\[⬢+\]/gu,''))+'</p>').join('')+(notes.length?'<h3>Observações</h3>'+notes.map(text=>'<p>'+escape(text)+'</p>').join(''):'');
+ return '<table><tbody>'+rows.map(([label,value])=>'<tr><th>'+escape(label)+'</th><td>'+escape(value)+'</td></tr>').join('')+'</tbody></table>'+entry.description.map(text=>'<p>'+escape(text.replace(/\s*\[⬢+\]/gu,''))+'</p>').join('');
 }
 function nativeActivity(entry,key='main',options={}){
  const m={...entry.mechanics,...options},category=categoryOf(entry),type=m.type;

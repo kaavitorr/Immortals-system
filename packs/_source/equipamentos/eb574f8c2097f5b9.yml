@@ -21,7 +21,7 @@
   "system": {
     "identifier": "leque-de-ferro",
     "description": {
-      "value": "<p>Leque dobrável com varetas de ferro e painéis claros.</p><p><strong>Configuração pendente:</strong> dano, tipo de dano, alcance, peso e preço serão definidos pelo Narrador.</p>",
+      "value": "<p>Leque dobrável com varetas de ferro e painéis claros.</p>",
       "chat": ""
     },
     "source": {

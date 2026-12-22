@@ -55,7 +55,7 @@
       }
     },
     "description": {
-      "value": "<table><tbody><tr><th>Categoria</th><td>Leque</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>2</td></tr><tr><th>Alcance</th><td>Até 15 metros, Linha</td></tr><tr><th>Duração</th><td>Até o início do seu próximo turno.</td></tr><tr><th>Arma</th><td>Leque</td></tr><tr><th>Requisito do quadro</th><td>Leque</td></tr></tbody></table><p>Você balança seu leque formando um pequeno tornado a sua frente potencializado pelo seu Qi. Todas as criaturas, com exceção de você, a até 9 metros de raio do tornado devem realizar uma Salvaguarda de Força para não serem puxadas por 12 metros na direção do tornado.</p><h3>Observações</h3><p>Posicione o tornado a até 15 metros. Exclua o usuário e resolva uma salvaguarda de Força de cada criatura no raio de 9 metros; na falha, puxe-a 12 metros em direção ao tornado. O narrador move os tokens.</p>"
+      "value": "<table><tbody><tr><th>Categoria</th><td>Leque</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>2</td></tr><tr><th>Alcance</th><td>Até 15 metros, Linha</td></tr><tr><th>Duração</th><td>Até o início do seu próximo turno.</td></tr><tr><th>Arma</th><td>Leque</td></tr><tr><th>Requisito do quadro</th><td>Leque</td></tr></tbody></table><p>Você balança seu leque formando um pequeno tornado a sua frente potencializado pelo seu Qi. Todas as criaturas, com exceção de você, a até 9 metros de raio do tornado devem realizar uma Salvaguarda de Força para não serem puxadas por 12 metros na direção do tornado.</p>"
     },
     "activities": {
       "c6d0be62a2d2fe5a": {
@@ -88,7 +88,7 @@
           ]
         },
         "description": {
-          "value": "<table><tbody><tr><th>Categoria</th><td>Leque</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>2</td></tr><tr><th>Alcance</th><td>Até 15 metros, Linha</td></tr><tr><th>Duração</th><td>Até o início do seu próximo turno.</td></tr><tr><th>Arma</th><td>Leque</td></tr><tr><th>Requisito do quadro</th><td>Leque</td></tr></tbody></table><p>Você balança seu leque formando um pequeno tornado a sua frente potencializado pelo seu Qi. Todas as criaturas, com exceção de você, a até 9 metros de raio do tornado devem realizar uma Salvaguarda de Força para não serem puxadas por 12 metros na direção do tornado.</p><h3>Observações</h3><p>Posicione o tornado a até 15 metros. Exclua o usuário e resolva uma salvaguarda de Força de cada criatura no raio de 9 metros; na falha, puxe-a 12 metros em direção ao tornado. O narrador move os tokens.</p>",
+          "value": "<table><tbody><tr><th>Categoria</th><td>Leque</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>2</td></tr><tr><th>Alcance</th><td>Até 15 metros, Linha</td></tr><tr><th>Duração</th><td>Até o início do seu próximo turno.</td></tr><tr><th>Arma</th><td>Leque</td></tr><tr><th>Requisito do quadro</th><td>Leque</td></tr></tbody></table><p>Você balança seu leque formando um pequeno tornado a sua frente potencializado pelo seu Qi. Todas as criaturas, com exceção de você, a até 9 metros de raio do tornado devem realizar uma Salvaguarda de Força para não serem puxadas por 12 metros na direção do tornado.</p>",
           "chatFlavor": "Little Twist"
         },
         "duration": {

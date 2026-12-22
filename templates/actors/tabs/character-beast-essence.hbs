@@ -6,90 +6,202 @@
   </header>
 
   {{#if beastEssence.hasEssence}}
-  <article class="iw-essence-integrated">
-    <div class="iw-essence-portrait"><img src="{{beastEssence.img}}" alt="{{beastEssence.name}}" width="136" height="160"></div>
+  <article class="iw-essence-integrated iw-essence-frame">
+    <div class="iw-essence-portrait"><img src="{{beastEssence.img}}" alt="" width="122" height="122"></div>
     <div class="iw-essence-identity">
-      <div class="iw-essence-title"><h3>{{beastEssence.name}}</h3><span class="iw-essence-growth">Crescimento {{beastEssence.growthLabel}}</span></div>
-      <p class="iw-essence-origin">Origem: {{beastEssence.sourceRankLabel}}</p>
-      <div class="iw-essence-controls">
-        {{#if beastEssence.canEditSelections}}<button type="button" class="iw-essence-button" data-action="beastEssenceEditSelections">Escolher habilidades</button>{{/if}}
-        {{#if beastEssence.canActivate}}<button type="button" class="iw-essence-button iw-essence-primary" data-action="beastEssenceActivate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 5v8l-8 5-8-5V8l8-5Z"/><path d="m9 8 6 4-6 4V8Z"/></svg>Iniciar transformação</button>{{/if}}
-        {{#if beastEssence.canDeactivate}}<button type="button" class="iw-essence-button iw-essence-primary" data-action="beastEssenceDeactivate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7a8 8 0 1 1-1 8M5 3v5h5"/></svg>Encerrar transformação</button>{{/if}}
-        {{#unless beastEssence.dormant}}<span class="iw-essence-upkeep">1 ação para transformar · {{beastEssence.upkeepQiLabel}} Qi Refinado na ativação e por turno</span>{{/unless}}
+      <div class="iw-essence-title">
+        <h3>{{beastEssence.name}}</h3>
+        <span class="iw-essence-growth">Rank {{beastEssence.growthLabel}}</span>
       </div>
-      <dl class="iw-essence-progression">
-        <div><dt>Seu cultivo</dt><dd>{{beastEssence.rankLabel}}</dd></div>
-        <div><dt>Limite de crescimento</dt><dd>{{beastEssence.limitRankLabel}}</dd></div>
-        <div><dt>Forma disponível</dt><dd>{{beastEssence.modeLabel}}</dd></div>
-        <div><dt>Cultivo da essência</dt><dd>{{beastEssence.effectiveCultivationLabel}}</dd></div>
-      </dl>
+      <p class="iw-essence-origin">{{#unless beastEssence.dormant}}<strong>{{beastEssence.modeLabel}}</strong> · {{/unless}}Reino de origem <b>{{beastEssence.sourceRankLabel}}</b></p>
     </div>
+    {{#if beastEssence.dormant}}
+    <p class="iw-essence-upkeep">{{beastEssence.dormantDescription}}</p>
+    {{else}}
+    <p class="iw-essence-upkeep"><strong>1 ação</strong> para transformar · <strong>{{beastEssence.upkeepQiLabel}} Qi Refinado</strong> na ativação e por turno</p>
+    {{/if}}
+    <div class="iw-essence-controls">
+      {{#if beastEssence.canActivate}}<button type="button" class="iw-essence-button iw-essence-primary" data-action="beastEssenceActivate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 5v8l-8 5-8-5V8l8-5Z"/><path d="m9 8 6 4-6 4V8Z"/></svg>Iniciar transformação</button>{{/if}}
+      {{#if beastEssence.canDeactivate}}<button type="button" class="iw-essence-button iw-essence-primary" data-action="beastEssenceDeactivate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7a8 8 0 1 1-1 8M5 3v5h5"/></svg>Encerrar transformação</button>{{/if}}
+      {{#if beastEssence.canEditSelections}}<button type="button" class="iw-essence-button" data-action="beastEssenceEditSelections">Escolher habilidades</button>{{/if}}
+    </div>
+
+    <section class="iw-essence-benefits" aria-label="Benefícios da essência integrada">
+      <div class="iw-essence-benefit">
+        <span>Qi máximo</span>
+        <strong>{{#if beastEssence.dormant}}Suspenso{{else}}{{#unless beastEssence.qiBonusPending}}+{{/unless}}{{beastEssence.qiBonusLabel}}{{/if}}</strong>
+        <small>Da integração</small>
+      </div>
+      <div class="iw-essence-benefit">
+        <span>{{beastEssence.abilityLabel}}</span>
+        <strong>{{#if beastEssence.dormant}}Suspenso{{else}}+{{beastEssence.abilityBonusLabel}} <small>até {{beastEssence.abilityCapLabel}}</small>{{/if}}</strong>
+        <small>Na transformação</small>
+      </div>
+      <div class="iw-essence-benefit iw-essence-affinities">
+        <span>Afinidades elementais</span>
+        <div>{{#each beastEssence.elements}}<span class="iw-essence-element">{{label}}</span>{{else}}Nenhum elemento registrado{{/each}}</div>
+        {{#if beastEssence.elements}}
+        <small>{{#if beastEssence.dormant}}Afinidades suspensas{{else if beastEssence.affinityPending}}Desconto em definição{{else}}Aprendizado até o nível {{beastEssence.affinityLevelLabel}}{{/if}}</small>
+        {{/if}}
+      </div>
+    </section>
   </article>
-  {{#if beastEssence.archetypeSelectionPending}}<p class="iw-essence-notice">O narrador pode selecionar até 5 habilidades de arquétipo na forma normal e 1 na enfraquecida pelo botão Escolher habilidades.</p>{{/if}}
-  {{#if beastEssence.dormant}}<p class="iw-essence-notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg>{{beastEssence.dormantDescription}}</p>{{/if}}
+  {{#if beastEssence.archetypeSelectionPending}}<p class="iw-essence-notice">O Narrador pode escolher até 5 habilidades do arquétipo na forma normal e 1 na enfraquecida.</p>{{/if}}
 
-  <section class="iw-essence-panel iw-essence-grants">
-    <header><h3>Concessões temporárias</h3><span>{{#if beastEssence.hasGrantedItems}}Presentes na ficha{{else}}Nenhum item concedido{{/if}}</span></header>
-    {{#if beastEssence.hasGrantedItems}}<ul class="iw-essence-grant-list">{{#each beastEssence.grantedItems}}<li>{{#if img}}<img src="{{img}}" alt="" width="32" height="32" loading="lazy">{{/if}}<div><button type="button" class="iw-essence-item-link always-interactive" data-action="beastEssenceOpenItem" data-item-id="{{id}}">{{name}}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14M10 3H3v18h18v-7"/></svg></button><span>{{type}}</span></div></li>{{/each}}</ul>{{else}}<p class="iw-essence-empty-line">{{#if beastEssence.dormant}}As concessões ficam suspensas enquanto a essência estiver inativa.{{else if beastEssence.active}}Nenhum item temporário disponível para esta forma.{{else}}Inicie a transformação para receber as armas e habilidades desta essência.{{/if}}</p>{{/if}}
+  {{#if beastEssence.hasGrantedItems}}
+  <section class="iw-essence-frame iw-essence-grants">
+    <header><h3>Concessões temporárias</h3><span>Abra um item para usá-lo</span></header>
+    <ul class="iw-essence-grant-list">
+      {{#each beastEssence.grantedItems}}
+      <li>
+        <button type="button" class="iw-essence-item-link always-interactive" data-action="beastEssenceOpenItem" data-item-id="{{id}}">
+          {{#if img}}<img src="{{img}}" alt="" width="32" height="32" loading="lazy">{{/if}}
+          <span>{{name}}<small>{{type}}</small></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14M10 3H3v18h18v-7"/></svg>
+        </button>
+      </li>
+      {{/each}}
+    </ul>
   </section>
-  <section class="iw-essence-growth-panel" aria-label="Crescimento da essência">
-    <header><h3>Crescimento da essência</h3><span>{{beastEssence.growthReceiptLabel}}</span>{{#if beastEssence.canEditGrowth}}<button type="button" class="iw-essence-button" data-action="beastEssenceEditGrowth">Alterar Rank</button>{{/if}}</header>
-    <ol class="iw-essence-growth-stages">{{#each beastEssence.growthStages}}<li class="{{#if current}}is-current{{/if}}" {{#if current}}aria-current="step"{{/if}}><span class="iw-essence-growth-mark" aria-hidden="true"></span><div><strong>{{label}}</strong><span>{{realm}}</span></div></li>{{/each}}</ol>
-  </section>
-  <section class="iw-essence-benefits" aria-label="Benefícios da essência integrada">
-    <div class="iw-essence-benefit"><span>Qi máximo</span><strong>{{#unless beastEssence.qiBonusPending}}+{{/unless}}{{beastEssence.qiBonusLabel}}</strong><small>{{#if beastEssence.dormant}}Benefício suspenso{{else}}{{#if beastEssence.qiBonusPending}}Benefício aguardando definição{{else}}Da essência integrada{{/if}}{{/if}}</small></div>
-    <div class="iw-essence-benefit"><span>{{beastEssence.abilityLabel}}</span><strong>+{{beastEssence.abilityBonusLabel}}{{#unless beastEssence.dormant}} <small>até {{beastEssence.abilityCapLabel}}</small>{{/unless}}</strong><small>{{#if beastEssence.dormant}}Benefício suspenso{{else}}Durante a transformação{{/if}}</small></div>
-    <div class="iw-essence-benefit iw-essence-affinities"><span>Afinidades elementais</span><div>{{#each beastEssence.elements}}<span class="iw-essence-element">{{label}}</span>{{else}}<span class="iw-essence-no-elements">Nenhum elemento registrado</span>{{/each}}</div><small>{{#if beastEssence.dormant}}Afinidades suspensas{{else}}{{#if beastEssence.affinityPending}}Desconto de afinidade em definição{{else}}Aprendizado com afinidade até o nível {{beastEssence.affinityLevelLabel}}{{/if}}{{/if}}</small></div>
+  {{else if beastEssence.active}}
+  <p class="iw-essence-empty-line iw-essence-grants">Nenhum item temporário disponível para esta forma.</p>
+  {{/if}}
+
+  <section class="iw-essence-frame iw-essence-growth-panel" aria-label="Crescimento da essência">
+    <header>
+      <h3>Crescimento da essência</h3>
+      <span>{{beastEssence.growthReceiptLabel}}</span>
+      {{#if beastEssence.canEditGrowth}}<button type="button" class="iw-essence-button" data-action="beastEssenceEditGrowth">Alterar Rank</button>{{/if}}
+    </header>
+    <dl class="iw-essence-progression">
+      <div><dt>Seu cultivo</dt><dd>{{beastEssence.rankLabel}}</dd></div>
+      <div><dt>Cultivo da essência</dt><dd>{{beastEssence.effectiveCultivationLabel}}</dd></div>
+      <div><dt>Limite de crescimento</dt><dd>{{beastEssence.limitRankLabel}}</dd></div>
+    </dl>
+    <ol class="iw-essence-growth-stages">
+      {{#each beastEssence.growthStages}}
+      <li class="{{#if current}}is-current{{/if}}" {{#if current}}aria-current="step"{{/if}}>
+        <span class="iw-essence-growth-mark" aria-hidden="true"></span>
+        <div><strong>{{label}}</strong><span>{{realm}}</span></div>
+      </li>
+      {{/each}}
+    </ol>
   </section>
 
-  <div class="iw-essence-workspace">
-    <div class="iw-essence-capabilities">
-      <section class="iw-essence-panel iw-essence-weapons">
-        <header><h3>Armas naturais</h3><span>Durante a transformação</span></header>
-        <ul class="iw-essence-weapon-list">{{#each beastEssence.naturalWeapons}}<li>{{#if img}}<img src="{{img}}" alt="" width="28" height="28" loading="lazy">{{/if}}<span>{{name}}</span></li>{{else}}<li class="iw-essence-empty-line">Esta essência não possui armas naturais.</li>{{/each}}</ul>
-      </section>
-      <div class="iw-essence-form-grid" aria-label="Características e ataques por forma">
-        {{#each beastEssence.forms}}
-        <section class="iw-essence-panel iw-essence-form {{#if current}}is-current{{/if}}">
-          <header><h3>{{label}}</h3>{{#if current}}<span class="iw-essence-current-label">Disponível agora</span>{{/if}}</header>
-          {{#each lineages}}<div class="iw-essence-lineage"><strong>{{name}}</strong>{{#if summary}}<p>{{summary}}</p>{{/if}}</div>{{/each}}
-          <h4>Características e habilidades</h4>
-          <p class="iw-essence-caption">Habilidades de arquétipo · {{archetypeCount}} / {{archetypeLimit}}</p>
-          <ul class="iw-essence-trait-list">{{#each traits}}<li class="{{#if locked}}is-locked{{/if}}">{{name}}{{#if locked}} <small>· Requer nível efetivo {{level}}</small>{{/if}}</li>{{else}}<li class="iw-essence-empty-line">Nenhuma característica selecionada.</li>{{/each}}</ul>
-          <h4>Ataques especiais</h4>
-          <ul class="iw-essence-attack-list">{{#each attacks}}<li><strong>{{name}}</strong><div><span>{{actionsLabel}} {{actionsNoun}}</span><span>{{areaLabel}}</span></div><small>{{damageLabel}} {{damageNoun}} de dano · Efeitos: {{effectQiLabel}} Qi{{#if costPending}} · Custo em definição{{/if}}</small></li>{{else}}<li class="iw-essence-empty-line">Nenhum ataque especial selecionado.</li>{{/each}}</ul>
-        </section>
-        {{/each}}
+  <div class="iw-essence-capabilities">
+    <section class="iw-essence-frame iw-essence-weapons">
+      <header><h3>Nas duas formas</h3>{{#if beastEssence.effectiveLevel}}<span>Nível efetivo {{beastEssence.effectiveLevelLabel}}</span>{{/if}}</header>
+      <div class="iw-essence-weapons-row">
+        <h4>Armas naturais</h4>
+        <ul class="iw-essence-weapon-list">
+          {{#each beastEssence.naturalWeapons}}
+          <li>{{#if img}}<img src="{{img}}" alt="" width="26" height="26" loading="lazy">{{/if}}<span>{{name}}</span></li>
+          {{else}}<li class="iw-essence-empty-line">Nenhuma arma natural.</li>{{/each}}
+        </ul>
       </div>
-      {{#if beastEssence.hasGrantedItems}}<p class="iw-essence-caption">Abra os itens em Concessões temporárias para consultar ou usar as habilidades da transformação.</p>{{/if}}
+      {{#with beastEssence.taxonomy}}
+      <div class="iw-essence-taxonomy">
+        <h4>Taxonomia <strong>{{name}}</strong></h4>
+        {{#if summary}}<p>{{summary}}</p>{{/if}}
+        {{#if traits}}
+        <ul class="iw-essence-trait-list">
+          {{#each traits}}
+          <li class="{{#if locked}}is-locked{{/if}}">{{name}}{{#if locked}} <small>Requer nível efetivo {{level}}</small>{{/if}}</li>
+          {{/each}}
+        </ul>
+        {{/if}}
+      </div>
+      {{/with}}
+    </section>
+    <div class="iw-essence-form-grid" role="group" aria-label="Características e ataques por forma">
+      {{#each beastEssence.forms}}
+      <section class="iw-essence-frame iw-essence-form {{#if current}}is-current{{/if}}">
+        <header>
+          <h3>{{label}}</h3>
+          {{#if current}}<span class="iw-essence-current-label">{{#if @root.beastEssence.active}}Em uso{{else}}Disponível{{/if}}</span>{{/if}}
+        </header>
+        {{#each groups}}
+        <div class="iw-essence-lineage">
+          <h4>{{label}} <span>{{traits.length}} / {{limit}}</span></h4>
+          {{#if name}}<strong>{{name}}</strong>{{/if}}
+          {{#if summary}}<p>{{summary}}</p>{{/if}}
+          <ul class="iw-essence-trait-list">
+            {{#each traits}}
+            <li class="{{#if locked}}is-locked{{/if}}">{{name}}{{#if locked}} <small>Requer nível efetivo {{level}}</small>{{/if}}</li>
+            {{else}}<li class="iw-essence-empty-line">Nenhuma habilidade selecionada.</li>{{/each}}
+          </ul>
+        </div>
+        {{/each}}
+        <h4>Ataques especiais <span>{{attacks.length}} / {{attackLimit}}</span></h4>
+        <ul class="iw-essence-attack-list">
+          {{#each attacks}}
+          <li>
+            <div><strong>{{name}}</strong><span>{{actionsLabel}} {{actionsNoun}}</span></div>
+            <small>{{areaLabel}} · {{damageLabel}} {{damageNoun}} de dano</small>
+            <small>{{#if effectQiLabel}}{{effectQiLabel}} Qi em efeitos{{#if costPending}} · Total a definir{{/if}}{{else}}Custo em definição{{/if}}</small>
+          </li>
+          {{else}}<li class="iw-essence-empty-line">Nenhum ataque selecionado.</li>{{/each}}
+        </ul>
+      </section>
+      {{/each}}
     </div>
-
-    <aside class="iw-essence-panel iw-essence-token">
-      <header><h3>Token da transformação</h3></header>
-      <div class="iw-essence-token-preview"><img src="{{beastEssence.tokenPreview}}" alt="Imagem do token da transformação" width="104" height="104" loading="lazy"></div>
-      <p>A imagem será aplicada durante a transformação.</p>
-      {{#if beastEssence.editable}}
-      <label class="iw-essence-token-field"><span>Caminho da imagem</span><input type="text" value="{{beastEssence.tokenTexture}}" data-beast-essence-token placeholder="Caminho ou URL da imagem" aria-label="Caminho da imagem do token da transformação" autocomplete="off"></label>
-      <div class="iw-essence-token-actions"><button type="button" class="iw-essence-button" data-action="beastEssencePickToken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2 2h9v11H3V7Zm0 0V4h7l2 3"/></svg>Escolher imagem</button><button type="button" class="iw-essence-button" data-action="beastEssenceSaveToken">Salvar caminho</button></div>
-      <small>Deixe o campo vazio para usar a imagem padrão da essência.</small>
-      {{/if}}
-    </aside>
   </div>
 
+  <aside class="iw-essence-frame iw-essence-token">
+    <div class="iw-essence-token-preview"><img src="{{beastEssence.tokenPreview}}" alt="Imagem do token da transformação" width="86" height="86" loading="lazy"></div>
+    <div>
+      <h3>Token da transformação</h3>
+      {{#if beastEssence.editable}}
+      <div class="iw-essence-token-actions">
+        <input type="text" value="{{beastEssence.tokenTexture}}" data-beast-essence-token placeholder="Caminho ou URL da imagem" aria-label="Caminho da imagem do token da transformação" autocomplete="off">
+        <button type="button" class="iw-essence-button" data-action="beastEssencePickToken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2 2h9v11H3V7Zm0 0V4h7l2 3"/></svg>Escolher imagem</button>
+        <button type="button" class="iw-essence-button" data-action="beastEssenceSaveToken">Salvar caminho</button>
+      </div>
+      <small>Salve o campo vazio para voltar à imagem padrão da essência.</small>
+      {{else}}<p>Esta imagem aparece durante a transformação.</p>{{/if}}
+    </div>
+  </aside>
+
   {{else}}
-  <article class="iw-essence-empty-hero">
-    <img src="{{beastEssence.img}}" alt="" width="156" height="156">
-    <div><h3>Nenhuma essência integrada</h3><p>Prepare uma essência no inventário abaixo. A tentativa de integração ocorre ao fim do próximo descanso longo.</p></div>
+  <article class="iw-essence-frame iw-essence-empty-hero">
+    <img src="{{beastEssence.img}}" alt="" width="94" height="94">
+    <div>
+      <h3>Nenhuma essência integrada</h3>
+      {{#if beastEssence.pendingEssence}}<p>A tentativa de integrar <strong>{{beastEssence.pendingEssence.name}}</strong> acontece ao fim do próximo descanso longo.</p>
+      {{else}}<p>Prepare uma essência do inventário. A tentativa de integração acontece ao fim do próximo descanso longo.</p>{{/if}}
+    </div>
   </article>
   {{/if}}
 
-  <section class="iw-essence-inventory" data-beast-essence-drop aria-label="Essências no inventário">
-    <header><div><h3>Essências no inventário</h3>{{#if beastEssence.hasEssence}}<p>Escolha uma essência para preparar a integração no próximo descanso longo.</p>{{/if}}</div></header>
-    {{#if beastEssence.pendingEssence}}<p class="iw-essence-pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15.5A8 8 0 0 1 8.5 4a8 8 0 1 0 11.5 11.5Z"/></svg><span><strong>{{beastEssence.pendingEssence.name}}</strong> preparada. A tentativa será realizada ao fim do próximo descanso longo.{{#if beastEssence.hasEssence}} O sucesso substituirá sua essência atual.{{/if}}</span></p>{{/if}}
-    {{#if beastEssence.pendingMissing}}<p class="iw-essence-notice">A essência preparada não está mais no inventário. Prepare outra essência para o descanso longo.</p>{{/if}}
-    <ul class="iw-essence-owned-list">{{#each beastEssence.ownedEssences}}<li class="{{#if pending}}is-pending{{/if}}"><img src="{{img}}" alt="" width="46" height="46" loading="lazy"><div class="iw-essence-owned-copy"><button type="button" class="iw-essence-item-link always-interactive" data-action="beastEssenceOpenItem" data-item-id="{{id}}">{{name}}</button><span>Crescimento {{growthLabel}} · Limite: {{limitRankLabel}}</span><small>{{growthReceiptLabel}} · Antes de integrar: Condensação de Qi</small></div>
-      <div class="iw-essence-owned-actions">{{#if @root.beastEssence.canEditSelections}}<button type="button" class="iw-essence-button" data-action="beastEssenceEditSelections" data-item-id="{{id}}">Escolher habilidades</button>{{/if}}{{#if @root.beastEssence.canEditGrowth}}<button type="button" class="iw-essence-button" data-action="beastEssenceEditGrowth" data-item-id="{{id}}">Alterar Rank</button>{{/if}}{{#if pending}}<span class="iw-essence-pending-label">Preparada</span>{{else}}{{#if @root.beastEssence.editable}}<button type="button" class="iw-essence-button" data-action="beastEssencePrepareIntegration" data-item-id="{{id}}">Preparar integração</button>{{/if}}{{/if}}</div>
-    </li>{{else}}<li class="iw-essence-drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg><div><strong>Nenhuma essência no inventário</strong><p>Arraste para a ficha um item de essência recebido do Narrador. Se ele estiver em um compêndio, importe o item e adicione-o ao inventário.</p></div></li>{{/each}}</ul>
+  <section class="iw-essence-inventory iw-essence-frame" data-beast-essence-drop aria-label="Essências no inventário">
+    <header><h3>Essências no inventário</h3>{{#if beastEssence.ownedEssences}}<span>{{beastEssence.ownedEssences.length}}</span>{{/if}}</header>
+    {{#if beastEssence.hasEssence}}{{#if beastEssence.pendingEssence}}<p class="iw-essence-pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15.5A8 8 0 0 1 8.5 4a8 8 0 1 0 11.5 11.5Z"/></svg><span><strong>{{beastEssence.pendingEssence.name}}</strong> preparada para o próximo descanso longo. Se a integração der certo, ela substituirá sua essência atual.</span></p>{{/if}}{{/if}}
+    {{#if beastEssence.pendingMissing}}<p class="iw-essence-notice">A essência preparada saiu do inventário. Prepare outra para o descanso longo.</p>{{/if}}
+    <ul class="iw-essence-owned-list">
+      {{#each beastEssence.ownedEssences}}
+      <li class="{{#if pending}}is-pending{{/if}}">
+        <img src="{{img}}" alt="" width="46" height="46" loading="lazy">
+        <div class="iw-essence-owned-copy">
+          <button type="button" class="iw-essence-item-link always-interactive" data-action="beastEssenceOpenItem" data-item-id="{{id}}">{{name}}</button>
+          <span>Rank {{growthLabel}} · {{growthReceiptLabel}}</span>
+          <small>Limite de crescimento · {{limitRankLabel}}</small>
+        </div>
+        <div class="iw-essence-owned-actions">
+          {{#if @root.beastEssence.canEditSelections}}<button type="button" class="iw-essence-button" data-action="beastEssenceEditSelections" data-item-id="{{id}}">Escolher habilidades</button>{{/if}}
+          {{#if @root.beastEssence.canEditGrowth}}<button type="button" class="iw-essence-button" data-action="beastEssenceEditGrowth" data-item-id="{{id}}">Alterar Rank</button>{{/if}}
+          {{#if pending}}<span class="iw-essence-pending-label">Preparada</span>
+          {{else if @root.beastEssence.editable}}<button type="button" class="iw-essence-button iw-essence-primary" data-action="beastEssencePrepareIntegration" data-item-id="{{id}}">Preparar integração</button>{{/if}}
+        </div>
+      </li>
+      {{else}}
+      <li class="iw-essence-drop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg>
+        <div><strong>Nenhuma essência no inventário</strong>
+          {{#if beastEssence.editable}}<p>Arraste uma essência para a ficha. Se ela estiver em um compêndio, importe o item primeiro.</p>{{/if}}
+        </div>
+      </li>
+      {{/each}}
+    </ul>
   </section>
   <details class="iw-essence-growth-guide">
     <summary>Ranks de crescimento · 1d100</summary>
@@ -97,6 +209,6 @@
     <table><thead><tr><th>Resultado</th><th>Rank</th><th>Limite de crescimento</th></tr></thead><tbody>{{#each beastEssence.growthTable}}<tr class="{{#if selected}}is-selected{{/if}}"><td>{{range}}</td><td>{{label}}</td><td>{{limit}}</td></tr>{{/each}}</tbody></table>
   </details>
 
-  {{#if beastEssence.hasEssence}}{{#if beastEssence.editable}}<footer class="iw-essence-footer"><p>A integração bem-sucedida de outra essência substituirá a atual.</p><button type="button" class="iw-essence-button iw-essence-remove" data-action="beastEssenceRemove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>Remover essência</button></footer>{{/if}}{{/if}}
+  {{#if beastEssence.hasEssence}}{{#if beastEssence.editable}}<footer class="iw-essence-footer"><p>A essência removida não volta ao inventário.</p><button type="button" class="iw-essence-button iw-essence-remove" data-action="beastEssenceRemove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>Remover essência</button></footer>{{/if}}{{/if}}
   {{/unless}}
 </section>

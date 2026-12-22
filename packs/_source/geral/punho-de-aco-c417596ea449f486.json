@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Corpo de Guerreiro.</p><h2>Punho de Aço</h2><p><strong>Requisito:</strong> Entrada Impactante</p><p>Você treinou seus golpes a ponto de extrair o máximo potencial de cada ataque. O dano base de seus ataques desarmados passa a ser d8. Caso seu dano natural já seja d8 ou superior, ele aumenta em um passo de dano, até o máximo de d12.</p><p>Se seu dano natural já for d12, você recebe +1 de dano em vez de aumentar o dado.</p>"
+      "value": "<h2>Punho de Aço</h2><p><strong>Requisito:</strong> Entrada Impactante</p><p>Você treinou seus golpes a ponto de extrair o máximo potencial de cada ataque. O dano base de seus ataques desarmados passa a ser d8. Caso seu dano natural já seja d8 ou superior, ele aumenta em um passo de dano, até o máximo de d12.</p><p>Se seu dano natural já for d12, você recebe +1 de dano em vez de aumentar o dado.</p>"
     },
     "activities": {}
   },

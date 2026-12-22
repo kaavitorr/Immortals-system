@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Combate Veloz.</p><h2>Dispersar Força</h2><p><strong>Requisito:</strong> Movimento Suave</p><p>Quando você for alvo de uma jogada de ataque (Comum ou de Técnica), você pode gastar 1 Ponto de Ação [1 ação] e 2 PQ balançar seus membros emitindo Qi para desviar parte do golpe, reduzindo 2d8 de dano.</p><p>Essa parte desviada pode ser enviada para uma criatura inimiga dentro do alcance do ataque do inimigo.</p><p><strong>Resolução:</strong> A redução vale para o golpe recebido. O narrador resolve se e quanto do golpe desviado alcança uma criatura dentro do alcance do ataque original, sem uma segunda fonte de dano automático.</p>"
+      "value": "<h2>Dispersar Força</h2><p><strong>Requisito:</strong> Movimento Suave</p><p>Quando você for alvo de uma jogada de ataque (Comum ou de Técnica), você pode gastar 1 Ponto de Ação [1 ação] e 2 PQ balançar seus membros emitindo Qi para desviar parte do golpe, reduzindo 2d8 de dano.</p><p>Essa parte desviada pode ser enviada para uma criatura inimiga dentro do alcance do ataque do inimigo.</p>"
     },
     "activities": {
       "15384f4b3419c199": {
@@ -43,7 +43,7 @@
           ]
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Combate Veloz.</p><h2>Dispersar Força</h2><p><strong>Requisito:</strong> Movimento Suave</p><p>Quando você for alvo de uma jogada de ataque (Comum ou de Técnica), você pode gastar 1 Ponto de Ação [1 ação] e 2 PQ balançar seus membros emitindo Qi para desviar parte do golpe, reduzindo 2d8 de dano.</p><p>Essa parte desviada pode ser enviada para uma criatura inimiga dentro do alcance do ataque do inimigo.</p><p><strong>Resolução:</strong> A redução vale para o golpe recebido. O narrador resolve se e quanto do golpe desviado alcança uma criatura dentro do alcance do ataque original, sem uma segunda fonte de dano automático.</p>",
+          "value": "<h2>Dispersar Força</h2><p><strong>Requisito:</strong> Movimento Suave</p><p>Quando você for alvo de uma jogada de ataque (Comum ou de Técnica), você pode gastar 1 Ponto de Ação [1 ação] e 2 PQ balançar seus membros emitindo Qi para desviar parte do golpe, reduzindo 2d8 de dano.</p><p>Essa parte desviada pode ser enviada para uma criatura inimiga dentro do alcance do ataque do inimigo.</p>",
           "chatFlavor": "Dispersar Força — Dispersar Força"
         },
         "duration": {

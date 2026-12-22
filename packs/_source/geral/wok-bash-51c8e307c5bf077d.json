@@ -55,7 +55,7 @@
       }
     },
     "description": {
-      "value": "<table><tbody><tr><th>Categoria</th><td>Wok</td></tr><tr><th>Técnica</th><td>1º Grau</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>3</td></tr><tr><th>Alcance</th><td>Toque</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Wok</td></tr><tr><th>Requisito do quadro</th><td>Wok</td></tr><tr><th>Ataque Combinado</th><td>Impossível</td></tr></tbody></table><p>Você dá um pulo e desfere um golpe com o Wok na cabeça da criatura inimiga após infundi-lo com seu Qi. A criatura deve realizar uma Salvaguarda de Constituição para não receber a condição “Estremecido” até o fim do próximo turno dela.</p><h3>Observações</h3><p>A técnica não causa dano. Aplique Estremecido somente se a criatura falhar em Constituição; a condição termina no fim do próximo turno dela.</p>"
+      "value": "<table><tbody><tr><th>Categoria</th><td>Wok</td></tr><tr><th>Técnica</th><td>1º Grau</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>3</td></tr><tr><th>Alcance</th><td>Toque</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Wok</td></tr><tr><th>Requisito do quadro</th><td>Wok</td></tr><tr><th>Ataque Combinado</th><td>Impossível</td></tr></tbody></table><p>Você dá um pulo e desfere um golpe com o Wok na cabeça da criatura inimiga após infundi-lo com seu Qi. A criatura deve realizar uma Salvaguarda de Constituição para não receber a condição “Estremecido” até o fim do próximo turno dela.</p>"
     },
     "activities": {
       "085f58f4ef998748": {
@@ -88,7 +88,7 @@
           ]
         },
         "description": {
-          "value": "<table><tbody><tr><th>Categoria</th><td>Wok</td></tr><tr><th>Técnica</th><td>1º Grau</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>3</td></tr><tr><th>Alcance</th><td>Toque</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Wok</td></tr><tr><th>Requisito do quadro</th><td>Wok</td></tr><tr><th>Ataque Combinado</th><td>Impossível</td></tr></tbody></table><p>Você dá um pulo e desfere um golpe com o Wok na cabeça da criatura inimiga após infundi-lo com seu Qi. A criatura deve realizar uma Salvaguarda de Constituição para não receber a condição “Estremecido” até o fim do próximo turno dela.</p><h3>Observações</h3><p>A técnica não causa dano. Aplique Estremecido somente se a criatura falhar em Constituição; a condição termina no fim do próximo turno dela.</p>",
+          "value": "<table><tbody><tr><th>Categoria</th><td>Wok</td></tr><tr><th>Técnica</th><td>1º Grau</td></tr><tr><th>Custo</th><td>2 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>3</td></tr><tr><th>Alcance</th><td>Toque</td></tr><tr><th>Duração</th><td>Instantâneo</td></tr><tr><th>Arma</th><td>Wok</td></tr><tr><th>Requisito do quadro</th><td>Wok</td></tr><tr><th>Ataque Combinado</th><td>Impossível</td></tr></tbody></table><p>Você dá um pulo e desfere um golpe com o Wok na cabeça da criatura inimiga após infundi-lo com seu Qi. A criatura deve realizar uma Salvaguarda de Constituição para não receber a condição “Estremecido” até o fim do próximo turno dela.</p>",
           "chatFlavor": "Wok Bash"
         },
         "duration": {

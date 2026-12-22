@@ -55,7 +55,7 @@
       }
     },
     "description": {
-      "value": "<table><tbody><tr><th>Categoria</th><td>Cítara</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>4 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>2</td></tr><tr><th>Alcance</th><td>Até 30 metros, Emanação</td></tr><tr><th>Duração</th><td>Até o fim do turno atual</td></tr><tr><th>Arma</th><td>Cítara</td></tr><tr><th>Requisito do quadro</th><td>Citara</td></tr></tbody></table><p>Você toca uma única nota que se espalha como uma ondulação pelo local. Todas as criaturas (à sua escolha) a até 30 metros recebem 1d6 para utilizar em uma rolagem no d20.</p><h3>Observações</h3><p>Escolha as criaturas na emanação de 30 metros. Cada uma pode usar 1d6 em uma rolagem no d20 até o fim do turno atual; aplique esse dado somente à rolagem escolhida.</p>"
+      "value": "<table><tbody><tr><th>Categoria</th><td>Cítara</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>4 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>2</td></tr><tr><th>Alcance</th><td>Até 30 metros, Emanação</td></tr><tr><th>Duração</th><td>Até o fim do turno atual</td></tr><tr><th>Arma</th><td>Cítara</td></tr><tr><th>Requisito do quadro</th><td>Citara</td></tr></tbody></table><p>Você toca uma única nota que se espalha como uma ondulação pelo local. Todas as criaturas (à sua escolha) a até 30 metros recebem 1d6 para utilizar em uma rolagem no d20.</p>"
     },
     "activities": {
       "8745f58509db5755": {
@@ -88,7 +88,7 @@
           ]
         },
         "description": {
-          "value": "<table><tbody><tr><th>Categoria</th><td>Cítara</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>4 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>2</td></tr><tr><th>Alcance</th><td>Até 30 metros, Emanação</td></tr><tr><th>Duração</th><td>Até o fim do turno atual</td></tr><tr><th>Arma</th><td>Cítara</td></tr><tr><th>Requisito do quadro</th><td>Citara</td></tr></tbody></table><p>Você toca uma única nota que se espalha como uma ondulação pelo local. Todas as criaturas (à sua escolha) a até 30 metros recebem 1d6 para utilizar em uma rolagem no d20.</p><h3>Observações</h3><p>Escolha as criaturas na emanação de 30 metros. Cada uma pode usar 1d6 em uma rolagem no d20 até o fim do turno atual; aplique esse dado somente à rolagem escolhida.</p>",
+          "value": "<table><tbody><tr><th>Categoria</th><td>Cítara</td></tr><tr><th>Técnica</th><td>Auxiliar</td></tr><tr><th>Custo</th><td>4 PQ de Qi Refinado</td></tr><tr><th>Ações</th><td>2</td></tr><tr><th>Alcance</th><td>Até 30 metros, Emanação</td></tr><tr><th>Duração</th><td>Até o fim do turno atual</td></tr><tr><th>Arma</th><td>Cítara</td></tr><tr><th>Requisito do quadro</th><td>Citara</td></tr></tbody></table><p>Você toca uma única nota que se espalha como uma ondulação pelo local. Todas as criaturas (à sua escolha) a até 30 metros recebem 1d6 para utilizar em uma rolagem no d20.</p>",
           "chatFlavor": "Som Inspirador"
         },
         "duration": {

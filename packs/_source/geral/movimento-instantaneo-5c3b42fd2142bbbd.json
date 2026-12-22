@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Corpo de Guerreiro.</p><h2>Movimento Instantâneo</h2><p><strong>Requisito:</strong> Ataque Cruel ou Aceleração Súbita</p><p>Você pode utilizar seu Deslocamento para alcançar instantaneamente qualquer ponto que esteja dentro da distância que poderia percorrer normalmente, ignorando quaisquer Reações que seriam desencadeadas por esse movimento.</p><p>Caso se mova 5 metros ou mais dessa forma antes de realizar um ataque, essa rolagem de ataque recebe 2 vantagens.</p><p><strong>Resolução:</strong> Escolha o destino dentro do deslocamento disponível e mova o token. Não há teletransporte ou ataque automático.</p>"
+      "value": "<h2>Movimento Instantâneo</h2><p><strong>Requisito:</strong> Ataque Cruel ou Aceleração Súbita</p><p>Você pode utilizar seu Deslocamento para alcançar instantaneamente qualquer ponto que esteja dentro da distância que poderia percorrer normalmente, ignorando quaisquer Reações que seriam desencadeadas por esse movimento.</p><p>Caso se mova 5 metros ou mais dessa forma antes de realizar um ataque, essa rolagem de ataque recebe 2 vantagens.</p>"
     },
     "activities": {
       "c011f2dd41f836dd": {
@@ -33,7 +33,7 @@
           "targets": []
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Corpo de Guerreiro.</p><h2>Movimento Instantâneo</h2><p><strong>Requisito:</strong> Ataque Cruel ou Aceleração Súbita</p><p>Você pode utilizar seu Deslocamento para alcançar instantaneamente qualquer ponto que esteja dentro da distância que poderia percorrer normalmente, ignorando quaisquer Reações que seriam desencadeadas por esse movimento.</p><p>Caso se mova 5 metros ou mais dessa forma antes de realizar um ataque, essa rolagem de ataque recebe 2 vantagens.</p><p><strong>Resolução:</strong> Escolha o destino dentro do deslocamento disponível e mova o token. Não há teletransporte ou ataque automático.</p>",
+          "value": "<h2>Movimento Instantâneo</h2><p><strong>Requisito:</strong> Ataque Cruel ou Aceleração Súbita</p><p>Você pode utilizar seu Deslocamento para alcançar instantaneamente qualquer ponto que esteja dentro da distância que poderia percorrer normalmente, ignorando quaisquer Reações que seriam desencadeadas por esse movimento.</p><p>Caso se mova 5 metros ou mais dessa forma antes de realizar um ataque, essa rolagem de ataque recebe 2 vantagens.</p>",
           "chatFlavor": "Movimento Instantâneo — Movimento Instantâneo"
         },
         "duration": {

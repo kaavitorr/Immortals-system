@@ -1,0 +1,68 @@
+{
+  "_id": "e4f481d1081af18f",
+  "name": "Distraído",
+  "img": "icons/magic/air/weather-clouds.webp",
+  "type": "feat",
+  "folder": "4712eae82f754baa",
+  "system": {
+    "identifier": "desvantagem-distraido",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você tem dificuldade para se concentrar em alguma coisa. Consequentemente, seu personagem geralmente não possui o conhecimento necessário em várias situações.</p><p>Você recebe -2 em Testes de Atributo de Sabedoria (Percepção) e Intelecto (História e Investigação).</p>"
+    },
+    "activities": {}
+  },
+  "effects": [
+    {
+      "_id": "dd0978759b537e21",
+      "type": "base",
+      "name": "Distraído",
+      "img": "icons/magic/air/weather-clouds.webp",
+      "disabled": false,
+      "transfer": true,
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "_id": "14f897861d3f0f2a",
+            "priority": 100,
+            "phase": "initial",
+            "key": "check",
+            "type": "dnd5e.bonus",
+            "value": "-2",
+            "conditions": "[{\"k\":\"roll.skill\",\"o\":\"exact\",\"v\":\"prc\"},{\"k\":\"roll.ability\",\"o\":\"exact\",\"v\":\"wis\"}]"
+          },
+          {
+            "_id": "15f89919dff1bd67",
+            "priority": 100,
+            "phase": "initial",
+            "key": "check",
+            "type": "dnd5e.bonus",
+            "value": "-2",
+            "conditions": "[{\"k\":\"roll.skill\",\"o\":\"exact\",\"v\":\"his\"},{\"k\":\"roll.ability\",\"o\":\"exact\",\"v\":\"int\"}]"
+          },
+          {
+            "_id": "12f8946097d9b2b0",
+            "priority": 100,
+            "phase": "initial",
+            "key": "check",
+            "type": "dnd5e.bonus",
+            "value": "-2",
+            "conditions": "[{\"k\":\"roll.skill\",\"o\":\"exact\",\"v\":\"inv\"},{\"k\":\"roll.ability\",\"o\":\"exact\",\"v\":\"int\"}]"
+          }
+        ],
+        "magical": false
+      },
+      "_key": "!items.effects!e4f481d1081af18f.dd0978759b537e21"
+    }
+  ],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 5
+    }
+  },
+  "_key": "!items!e4f481d1081af18f"
+}

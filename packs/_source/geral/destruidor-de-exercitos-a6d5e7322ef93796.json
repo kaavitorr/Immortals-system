@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades Especiais. <strong>Caminho:</strong> Cultivo do Corpo.</p><h2>Destruidor de Exércitos</h2><p><strong>Requisito:</strong> 2º Portão</p><p>Sempre que realizar um Ataque Comum ou de Técnica, você pode gastar 2 Pontos de Ação [2 ações] adicionais e 2 PQ para transformar o ataque em uma poderosa pressão de ar, fazendo com que ele atinja todas as criaturas em um Cone de 25 metros.</p><p>Caso utilize esse efeito em uma Técnica, ela perde 1 passo de dano e causa 1 Dado de Dano a menos.</p><p><strong>Resolução:</strong> Esta atividade paga apenas o acréscimo do talento. Aplique a alteração à técnica ou ataque escolhido e pague normalmente sua ativação; nenhuma cópia ou segundo dano é criado. A técnica perde um passo de dano e um dado; o cone tem 25 metros.</p>"
+      "value": "<h2>Destruidor de Exércitos</h2><p><strong>Requisito:</strong> 2º Portão</p><p>Sempre que realizar um Ataque Comum ou de Técnica, você pode gastar 2 Pontos de Ação [2 ações] adicionais e 2 PQ para transformar o ataque em uma poderosa pressão de ar, fazendo com que ele atinja todas as criaturas em um Cone de 25 metros.</p><p>Caso utilize esse efeito em uma Técnica, ela perde 1 passo de dano e causa 1 Dado de Dano a menos.</p>"
     },
     "activities": {
       "86dd1ad2a2b7bde4": {
@@ -43,7 +43,7 @@
           ]
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Habilidades Especiais. <strong>Caminho:</strong> Cultivo do Corpo.</p><h2>Destruidor de Exércitos</h2><p><strong>Requisito:</strong> 2º Portão</p><p>Sempre que realizar um Ataque Comum ou de Técnica, você pode gastar 2 Pontos de Ação [2 ações] adicionais e 2 PQ para transformar o ataque em uma poderosa pressão de ar, fazendo com que ele atinja todas as criaturas em um Cone de 25 metros.</p><p>Caso utilize esse efeito em uma Técnica, ela perde 1 passo de dano e causa 1 Dado de Dano a menos.</p><p><strong>Resolução:</strong> Esta atividade paga apenas o acréscimo do talento. Aplique a alteração à técnica ou ataque escolhido e pague normalmente sua ativação; nenhuma cópia ou segundo dano é criado. A técnica perde um passo de dano e um dado; o cone tem 25 metros.</p>",
+          "value": "<h2>Destruidor de Exércitos</h2><p><strong>Requisito:</strong> 2º Portão</p><p>Sempre que realizar um Ataque Comum ou de Técnica, você pode gastar 2 Pontos de Ação [2 ações] adicionais e 2 PQ para transformar o ataque em uma poderosa pressão de ar, fazendo com que ele atinja todas as criaturas em um Cone de 25 metros.</p><p>Caso utilize esse efeito em uma Técnica, ela perde 1 passo de dano e causa 1 Dado de Dano a menos.</p>",
           "chatFlavor": "Destruidor de Exércitos — Destruidor de Exércitos"
         },
         "duration": {

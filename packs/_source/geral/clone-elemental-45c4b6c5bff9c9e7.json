@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades Especiais. <strong>Caminho:</strong> Cultivo da Alma.</p><h2>Clone Elemental</h2><p><strong>Requisito:</strong> 3º Revolução</p><p>Você pode gastar 6 Pontos de Ação [6 ações] e 20 PQ para colocar seu Avatar dentro de um corpo feito de Qi Elemental. Dessa forma, você ganha um corpo elemental perfeito para lutar ao seu lado, mas ele não pode recuperar vida e tem uma quantidade de Qi igual ao que você escolher passar para ele.</p><p>O Corpo Elemental causa os tipos de dano que puderem ser causados com seu corpo elemental e todas as técnicas marciais tem seu dano alterado para o do corpo elemental.</p><p><strong>Resolução:</strong> As estatísticas do clone e a quantidade de Qi transferida exigem resolução com o Narrador. O narrador cria e configura o corpo elemental do Avatar, os PV, as estatísticas e o Qi transferido. Esta atividade paga somente os 20 Qi e 6 ações explícitos; não duplica atores nem transfere Qi automaticamente.</p>"
+      "value": "<h2>Clone Elemental</h2><p><strong>Requisito:</strong> 3º Revolução</p><p>Você pode gastar 6 Pontos de Ação [6 ações] e 20 PQ para colocar seu Avatar dentro de um corpo feito de Qi Elemental. Dessa forma, você ganha um corpo elemental perfeito para lutar ao seu lado, mas ele não pode recuperar vida e tem uma quantidade de Qi igual ao que você escolher passar para ele.</p><p>O Corpo Elemental causa os tipos de dano que puderem ser causados com seu corpo elemental e todas as técnicas marciais tem seu dano alterado para o do corpo elemental.</p>"
     },
     "activities": {
       "dd2c5431e8418519": {
@@ -43,7 +43,7 @@
           ]
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Habilidades Especiais. <strong>Caminho:</strong> Cultivo da Alma.</p><h2>Clone Elemental</h2><p><strong>Requisito:</strong> 3º Revolução</p><p>Você pode gastar 6 Pontos de Ação [6 ações] e 20 PQ para colocar seu Avatar dentro de um corpo feito de Qi Elemental. Dessa forma, você ganha um corpo elemental perfeito para lutar ao seu lado, mas ele não pode recuperar vida e tem uma quantidade de Qi igual ao que você escolher passar para ele.</p><p>O Corpo Elemental causa os tipos de dano que puderem ser causados com seu corpo elemental e todas as técnicas marciais tem seu dano alterado para o do corpo elemental.</p><p><strong>Resolução:</strong> As estatísticas do clone e a quantidade de Qi transferida exigem resolução com o Narrador. O narrador cria e configura o corpo elemental do Avatar, os PV, as estatísticas e o Qi transferido. Esta atividade paga somente os 20 Qi e 6 ações explícitos; não duplica atores nem transfere Qi automaticamente.</p>",
+          "value": "<h2>Clone Elemental</h2><p><strong>Requisito:</strong> 3º Revolução</p><p>Você pode gastar 6 Pontos de Ação [6 ações] e 20 PQ para colocar seu Avatar dentro de um corpo feito de Qi Elemental. Dessa forma, você ganha um corpo elemental perfeito para lutar ao seu lado, mas ele não pode recuperar vida e tem uma quantidade de Qi igual ao que você escolher passar para ele.</p><p>O Corpo Elemental causa os tipos de dano que puderem ser causados com seu corpo elemental e todas as técnicas marciais tem seu dano alterado para o do corpo elemental.</p>",
           "chatFlavor": "Clone Elemental — Criar Clone Elemental"
         },
         "duration": {

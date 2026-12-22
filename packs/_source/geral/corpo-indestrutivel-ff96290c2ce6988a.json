@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Corpo de Guerreiro.</p><h2>Corpo Indestrutível</h2><p><strong>Requisito:</strong> Potencialização Extrema</p><p>Uma vez por Descanso Longo, você pode negar o dano que sofreria, reduzindo-o a 0. Caso o dano seja superior a 160, você reduz esse dano em 160 e sofre normalmente apenas o valor excedente.</p>"
+      "value": "<h2>Corpo Indestrutível</h2><p><strong>Requisito:</strong> Potencialização Extrema</p><p>Uma vez por Descanso Longo, você pode negar o dano que sofreria, reduzindo-o a 0. Caso o dano seja superior a 160, você reduz esse dano em 160 e sofre normalmente apenas o valor excedente.</p>"
     },
     "activities": {
       "e8fad0177a9b0ca3": {
@@ -43,7 +43,7 @@
           ]
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Adaptação Física. <strong>Caminho:</strong> Corpo de Guerreiro.</p><h2>Corpo Indestrutível</h2><p><strong>Requisito:</strong> Potencialização Extrema</p><p>Uma vez por Descanso Longo, você pode negar o dano que sofreria, reduzindo-o a 0. Caso o dano seja superior a 160, você reduz esse dano em 160 e sofre normalmente apenas o valor excedente.</p>",
+          "value": "<h2>Corpo Indestrutível</h2><p><strong>Requisito:</strong> Potencialização Extrema</p><p>Uma vez por Descanso Longo, você pode negar o dano que sofreria, reduzindo-o a 0. Caso o dano seja superior a 160, você reduz esse dano em 160 e sofre normalmente apenas o valor excedente.</p>",
           "chatFlavor": "Corpo Indestrutível — Negar até 160 de dano"
         },
         "duration": {

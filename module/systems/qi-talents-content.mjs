@@ -10,7 +10,6 @@ const categories={
  'Habilidades Especiais':{color:'#6f8793',icon:'systems/Immortals-system/icons/svg/items/feature.svg'},
  'Imortalidade':{color:'#bb9e57',icon:'systems/Immortals-system/icons/svg/conceitos/luz.svg'}
 };
-const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const list=value=>Array.isArray(value)?value:value?[String(value)]:[];
 /** Accessible text replaces the action glyph from the supplied source. */
 function bookHtml(html=''){return String(html).replace(/\[(⬢+)\]/gu,(_,actions)=>'['+actions.length+' '+(actions.length===1?'ação':'ações')+']').replace(/⬢/gu,'ação').replace(/★/gu,'');}
@@ -21,10 +20,12 @@ export function qiTalentDocument(id){
  const talent=QI_TALENTS.find(entry=>entry.id===id);if(!talent)throw new RangeError('Talento de Qi desconhecido.');
  const native=qiTalentNativeData(id),img=qiTalentImage(id);
  const manual=[...new Set([...list(talent.manual),...native.manual])],pending=[...new Set([...list(talent.pending),...native.pending])];
- const boundaries=manual.length?'<p><strong>Resolução:</strong> '+manual.map(escape).join(' ')+'</p>':'';
- const unresolved=pending.length?'<p><strong>Pendente:</strong> '+pending.map(escape).join(' ')+'</p>':'';
- const source=bookHtml(talent.descriptionHTML??talent.description),description='<p><strong>Categoria:</strong> '+escape(talent.category)+'. <strong>Caminho:</strong> '+escape(talent.path)+'.</p>'+source+boundaries+unresolved;
- for(const activity of Object.values(native.activities)){activity.img=img;const metadata=activity.flags[SCOPE].qiTalentActivity;activity.description.value=description+(metadata.pendingCost?'<p><strong>Custo pendente — uso bloqueado:</strong> '+escape(metadata.pendingCost)+'</p>':'');activity.description.chatFlavor=talent.name+' — '+activity.name;}
+ const description=bookHtml(talent.descriptionHTML??talent.description);
+ for(const activity of Object.values(native.activities)){
+  activity.img=img;
+  activity.description.value=description;
+  activity.description.chatFlavor=talent.name+' — '+activity.name;
+ }
  return {_id:qiTalentStableId('qi-talents:item:'+id),name:talent.name,type:'feat',folder:qiTalentCategoryFolderId(talent.category),img,effects:native.effects,
   system:{identifier:'qi-talent-'+id,type:{value:'feat'},description:{value:description},activities:native.activities},
   flags:{[SCOPE]:{talentoQi:{id:talent.id,categoria:talent.category,caminho:talent.path,...(talent.paths?{caminhos:[...talent.paths]}:{}),requisitos:[...talent.requirements],...(talent.requirementRules?{requirementRules:structuredClone(talent.requirementRules)}:{}),basic:!!talent.basic},

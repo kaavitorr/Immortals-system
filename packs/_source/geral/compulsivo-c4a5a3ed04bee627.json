@@ -1,0 +1,50 @@
+{
+  "_id": "c4a5a3ed04bee627",
+  "name": "Compulsivo",
+  "img": "icons/magic/time/arrows-circling-pink.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-compulsivo",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Existe algo que você precisa fazer constantemente e que lhe traz alguma gratificação emocional, normalmente um alívio de ansiedade e/ou angústia. São hábitos mal adaptativos que já foram executados inúmeras vezes e acontecem quase automaticamente. É comum que haja um \"gatilho\" ou situações que tragam sua compulsão à tona. Se ignorar uma vez sua compulsão, você perde um Ponto de Ação [⬢] até que a faça novamente. Você recebe -2 em Testes de Atributo de Sabedoria (Investigação).</p>"
+    },
+    "activities": {}
+  },
+  "effects": [
+    {
+      "_id": "c9a148d31fbf451d",
+      "type": "base",
+      "name": "Compulsivo",
+      "img": "icons/magic/time/arrows-circling-pink.webp",
+      "disabled": false,
+      "transfer": true,
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "_id": "6f967200daf93f56",
+            "priority": 100,
+            "phase": "initial",
+            "key": "check",
+            "type": "dnd5e.bonus",
+            "value": "-2",
+            "conditions": "[{\"k\":\"roll.skill\",\"o\":\"exact\",\"v\":\"inv\"},{\"k\":\"roll.ability\",\"o\":\"exact\",\"v\":\"wis\"}]"
+          }
+        ],
+        "magical": false
+      },
+      "_key": "!items.effects!c4a5a3ed04bee627.c9a148d31fbf451d"
+    }
+  ],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!c4a5a3ed04bee627"
+}

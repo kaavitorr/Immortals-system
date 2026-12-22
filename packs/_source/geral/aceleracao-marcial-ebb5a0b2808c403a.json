@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Habilidades Básicas.</p><h2>Aceleração Marcial</h2><p>Você aprendeu a liberar surtos de Qi para acelerar a execução de suas habilidades em troca de danos internos, contabilizados como Pontos de Aceleração. Ao escolher sofrer 4 Pontos de Dano interno, você pode escolher diminuir o custo de uma técnica em 1 Ponto de Ação [1 ação], até um mínimo de 1. Você só pode utilizar 1 Ponto de Aceleração por rodada.</p><ul><li>Você tem 3 Pontos de Aceleração, recebendo 1 adicional para cada 3 Talentos de Qi adquiridos.</li></ul><p><strong>Resolução:</strong> Após gastar um Ponto de Aceleração, registre 4 de dano interno e reduza em 1 ação a técnica escolhida, até o mínimo de 1. O contador não tem recuperação automática porque o texto não informa quando ela ocorre.</p><p><strong>Pendente:</strong> O texto não define quando os Pontos de Aceleração são recuperados.</p>"
+      "value": "<h2>Aceleração Marcial</h2><p>Você aprendeu a liberar surtos de Qi para acelerar a execução de suas habilidades em troca de danos internos, contabilizados como Pontos de Aceleração. Ao escolher sofrer 4 Pontos de Dano interno, você pode escolher diminuir o custo de uma técnica em 1 Ponto de Ação [1 ação], até um mínimo de 1. Você só pode utilizar 1 Ponto de Aceleração por rodada.</p><ul><li>Você tem 3 Pontos de Aceleração, recebendo 1 adicional para cada 3 Talentos de Qi adquiridos.</li></ul>"
     },
     "activities": {
       "31443d52b1d4b798": {
@@ -43,7 +43,7 @@
           ]
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Habilidades Básicas.</p><h2>Aceleração Marcial</h2><p>Você aprendeu a liberar surtos de Qi para acelerar a execução de suas habilidades em troca de danos internos, contabilizados como Pontos de Aceleração. Ao escolher sofrer 4 Pontos de Dano interno, você pode escolher diminuir o custo de uma técnica em 1 Ponto de Ação [1 ação], até um mínimo de 1. Você só pode utilizar 1 Ponto de Aceleração por rodada.</p><ul><li>Você tem 3 Pontos de Aceleração, recebendo 1 adicional para cada 3 Talentos de Qi adquiridos.</li></ul><p><strong>Resolução:</strong> Após gastar um Ponto de Aceleração, registre 4 de dano interno e reduza em 1 ação a técnica escolhida, até o mínimo de 1. O contador não tem recuperação automática porque o texto não informa quando ela ocorre.</p><p><strong>Pendente:</strong> O texto não define quando os Pontos de Aceleração são recuperados.</p>",
+          "value": "<h2>Aceleração Marcial</h2><p>Você aprendeu a liberar surtos de Qi para acelerar a execução de suas habilidades em troca de danos internos, contabilizados como Pontos de Aceleração. Ao escolher sofrer 4 Pontos de Dano interno, você pode escolher diminuir o custo de uma técnica em 1 Ponto de Ação [1 ação], até um mínimo de 1. Você só pode utilizar 1 Ponto de Aceleração por rodada.</p><ul><li>Você tem 3 Pontos de Aceleração, recebendo 1 adicional para cada 3 Talentos de Qi adquiridos.</li></ul>",
           "chatFlavor": "Aceleração Marcial — Usar Ponto de Aceleração"
         },
         "duration": {

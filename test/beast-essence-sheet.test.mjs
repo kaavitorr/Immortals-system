@@ -170,6 +170,38 @@ test("template uses native part metadata, button actions and a nameless token dr
 
 
 const handlebars = Handlebars.create();
+test("shared traits appear once and form choices show the limits and unresolved costs of both forms", async () => {
+  const sheet = owner();
+  const state = sheet.actor.__essenceState;
+  state.attackCostsPending = true;
+  state.essence.taxonomy.features[0].level = 9;
+  const context = prepare.call(sheet, {});
+  const {forms, taxonomy} = context.beastEssence;
+  assert.equal(taxonomy.traits[0].locked, true);
+  assert.deepEqual(forms.map(form => form.groups.map(group => group.limit)), [[5, 2], [1, 1]]);
+  assert.deepEqual(forms.map(form => form.attackLimit), [2, 1]);
+  assert.deepEqual(forms[0].groups.map(group => group.traits.map(t => t.name)), [["Defesa de guardião"], ["Couraça", "Passo leve"]]);
+  assert.ok(forms.every(form => form.attacks.every(attack => attack.costPending)));
+  const render = handlebars.compile(await readFile(new URL("../templates/actors/tabs/character-beast-essence.hbs", import.meta.url), "utf8"));
+  const html = render(context);
+  assert.equal(html.match(/Sentidos de besta/g)?.length, 1);
+  assert.match(html, /Requer nível efetivo 9/);
+  assert.equal(html.match(/Total a definir/g)?.length, 3);
+  assert.match(html, /0 Qi em efeitos/);
+  assert.doesNotMatch(html, /Não selecionada/);
+});
+
+test("granted items show the source of each ability and distinguish special attacks from weapons", () => {
+  const sheet = owner();
+  const grant = sheet.actor.items.find(item => item.id === "grant-a");
+  const type = () => prepare.call(sheet, {}).beastEssence.grantedItems[0].type;
+  assert.equal(type(), "Arma natural");
+  grant.flags = {[scope]: {beastEssenceGrant: {kind: "attack"}}};
+  assert.equal(type(), "Ataque especial");
+  grant.flags[scope].beastEssenceGrant.kind = "archetype";
+  assert.equal(type(), "Arquétipo");
+});
+
 test("Foundry Handlebars renders integrated, empty and private states with escaped content", {skip: !handlebars}, async () => {
   const render=handlebars.compile(await readFile(new URL("../templates/actors/tabs/character-beast-essence.hbs", import.meta.url), "utf8"));
   const sheet=owner(); sheet.actor.__essenceState.essence.name='<script>alert("name")</script>';
@@ -236,6 +268,9 @@ test("dormant previews preserve recorded elements and describe a mortal separate
  assert.match(context.dormantDescription,/dois reinos/);
  sheet.actor.__essenceState.rank=0;context=prepare.call(sheet,{}).beastEssence;
  assert.match(context.dormantDescription,/Condensação de Qi/);assert.equal(context.growthStages.some(s=>s.current),false);
+ sheet.actor.__essenceState.rank=3;context=prepare.call(sheet,{}).beastEssence;
+ assert.match(context.dormantDescription,/Linhagem Divina/);
+ assert.equal(context.growthStages.some(s=>s.current),false);
 });
 
 

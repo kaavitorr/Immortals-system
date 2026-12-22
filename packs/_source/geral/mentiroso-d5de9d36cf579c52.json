@@ -1,0 +1,50 @@
+{
+  "_id": "d5de9d36cf579c52",
+  "name": "Mentiroso",
+  "img": "icons/magic/control/mouth-smile-deception-purple.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-mentiroso",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você sempre tenta se sobressair com suas mentiras, sempre que tiver a oportunidade de parecer melhor do que você realmente é, não há hesitação, mesmo que faça com que um oponente mais poderoso se interesse em tirar sua vida. Chega a mentir tanto que começa a ser desacreditado.</p><p>Você recebe -2 em Testes de Atributo de Enganação.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [
+    {
+      "_id": "3d4415a0f6c536c0",
+      "type": "base",
+      "name": "Mentiroso",
+      "img": "icons/magic/control/mouth-smile-deception-purple.webp",
+      "disabled": false,
+      "transfer": true,
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "_id": "343081fbc86922db",
+            "priority": 100,
+            "phase": "initial",
+            "key": "check",
+            "type": "dnd5e.bonus",
+            "value": "-2",
+            "conditions": "[{\"k\":\"roll.skill\",\"o\":\"exact\",\"v\":\"dec\"}]"
+          }
+        ],
+        "magical": false
+      },
+      "_key": "!items.effects!d5de9d36cf579c52.3d4415a0f6c536c0"
+    }
+  ],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!d5de9d36cf579c52"
+}

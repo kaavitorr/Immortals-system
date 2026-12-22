@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades Especiais. <strong>Caminho:</strong> Cultivo do Corpo.</p><h2>Velocidade Descomunal</h2><p><strong>Requisito:</strong> 3º Portão</p><p>Ao executar uma Técnica corpo a corpo ou à distância, você pode escolher aparecer instantaneamente no limite de seu alcance ao final da execução.</p><p>No caso de Técnicas de Toque, você aparece ao lado do alvo, podendo se deslocar até 10 metros no 1º Grau, com 5 metros adicionais para cada Grau acima do primeiro.</p><p><strong>Resolução:</strong> Escolha o destino e mova o token após a técnica; não crie um novo ataque ou destino automático.</p>"
+      "value": "<h2>Velocidade Descomunal</h2><p><strong>Requisito:</strong> 3º Portão</p><p>Ao executar uma Técnica corpo a corpo ou à distância, você pode escolher aparecer instantaneamente no limite de seu alcance ao final da execução.</p><p>No caso de Técnicas de Toque, você aparece ao lado do alvo, podendo se deslocar até 10 metros no 1º Grau, com 5 metros adicionais para cada Grau acima do primeiro.</p>"
     },
     "activities": {}
   },

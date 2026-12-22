@@ -1,0 +1,25 @@
+{
+  "_id": "6fe3f8d9ec058b63",
+  "name": "Sósia",
+  "img": "icons/magic/control/silhouette-grow-shrink-blue.webp",
+  "type": "feat",
+  "folder": "4b12f1343a40049e",
+  "system": {
+    "identifier": "desvantagem-sosia",
+    "type": {
+      "value": "feat"
+    },
+    "description": {
+      "value": "<p>Você é parecido com a descrição de outra pessoa, o que causa a confusão de identidades. Isso pode provocar inúmeras situações desagradáveis, ou mesmo perigosas, principalmente se o seu \"outro eu\" tiver péssima reputação ou estiver sendo procurado por algum crime.</p>"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "Immortals-system": {
+      "featureSection": "jj-flaws",
+      "defeitoPontos": 1
+    }
+  },
+  "_key": "!items!6fe3f8d9ec058b63"
+}

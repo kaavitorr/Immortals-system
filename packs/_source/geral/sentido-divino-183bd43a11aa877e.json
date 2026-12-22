@@ -11,7 +11,7 @@
       "value": "feat"
     },
     "description": {
-      "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Habilidades Básicas.</p><h2>Sentido Divino</h2><p><strong>Requisito:</strong> Formação de Núcleo</p><p>Através da expansão da sua alma, você pode enviar seus sentidos para fora do seu corpo, permitindo que você possa ver sem olhar, como se tivesse tocando o que seu sentido divino tocar. Podendo até atravessar roupas, carne, rochas, metais e similares e ver através.</p><p>Enquanto estiver com ele ativo, você recebe 2 vantagens em testes de Percepção (Sabedoria) e Investigação (Intelecto) e seu alcance é igual a 5 metros vezes o seu nível de cultivo.</p><p><strong>Resolução:</strong> O narrador resolve as informações percebidas; o texto não fixa custo nem duração de ativação.</p>"
+      "value": "<h2>Sentido Divino</h2><p><strong>Requisito:</strong> Formação de Núcleo</p><p>Através da expansão da sua alma, você pode enviar seus sentidos para fora do seu corpo, permitindo que você possa ver sem olhar, como se tivesse tocando o que seu sentido divino tocar. Podendo até atravessar roupas, carne, rochas, metais e similares e ver através.</p><p>Enquanto estiver com ele ativo, você recebe 2 vantagens em testes de Percepção (Sabedoria) e Investigação (Intelecto) e seu alcance é igual a 5 metros vezes o seu nível de cultivo.</p>"
     },
     "activities": {
       "040dde8f4809f5b5": {
@@ -33,7 +33,7 @@
           "targets": []
         },
         "description": {
-          "value": "<p><strong>Categoria:</strong> Habilidades de Qi. <strong>Caminho:</strong> Habilidades Básicas.</p><h2>Sentido Divino</h2><p><strong>Requisito:</strong> Formação de Núcleo</p><p>Através da expansão da sua alma, você pode enviar seus sentidos para fora do seu corpo, permitindo que você possa ver sem olhar, como se tivesse tocando o que seu sentido divino tocar. Podendo até atravessar roupas, carne, rochas, metais e similares e ver através.</p><p>Enquanto estiver com ele ativo, você recebe 2 vantagens em testes de Percepção (Sabedoria) e Investigação (Intelecto) e seu alcance é igual a 5 metros vezes o seu nível de cultivo.</p><p><strong>Resolução:</strong> O narrador resolve as informações percebidas; o texto não fixa custo nem duração de ativação.</p>",
+          "value": "<h2>Sentido Divino</h2><p><strong>Requisito:</strong> Formação de Núcleo</p><p>Através da expansão da sua alma, você pode enviar seus sentidos para fora do seu corpo, permitindo que você possa ver sem olhar, como se tivesse tocando o que seu sentido divino tocar. Podendo até atravessar roupas, carne, rochas, metais e similares e ver através.</p><p>Enquanto estiver com ele ativo, você recebe 2 vantagens em testes de Percepção (Sabedoria) e Investigação (Intelecto) e seu alcance é igual a 5 metros vezes o seu nível de cultivo.</p>",
           "chatFlavor": "Sentido Divino — Expandir Sentido Divino"
         },
         "duration": {
